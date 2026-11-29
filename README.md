@@ -1,4 +1,4 @@
-# terbear15.github.io
+# terryxu_portfolio
 
 Portfolio of **Terry Boxuan Xu**: urban spatial analytics and architecture. Live at https://terbear15.github.io
 
