@@ -1,6 +1,6 @@
 # terryxu_portfolio
 
-Portfolio of **Terry Boxuan Xu**: urban spatial analytics and architecture. Live at https://terbear15.github.io
+Portfolio of **Terry Boxuan Xu**: urban spatial analytics and architecture. Live at https://terryboxuanxu.github.io/terryxu_portfolio/
 
 Plain HTML/CSS/JS, no build step needed to serve.
 
