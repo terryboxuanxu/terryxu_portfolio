@@ -133,9 +133,9 @@ def hts_chart():
 # =====================================================================
 wheel_items = [
     ("projects/parking.html", '<img src="assets/img2/parking-app.webp" alt="Downtown Parking Footprint app showing St. Louis">', "Spatial · AI · 50 cities", "Downtown Parking Footprint", "Web app"),
-    ("projects/heatscape.html", '<video muted loop playsinline preload="metadata" poster="assets/img2/ui-heat-home.webp" src="assets/media/heatscape-preview.mp4"></video>', "Spatial · Pedestrian routing", "HeatScape", "Web app"),
+    ("projects/heatscape.html", '<video muted loop playsinline preload="metadata" poster="assets/img2/heatscape-demo.webp" src="assets/media/heatscape-preview.mp4"></video>', "Spatial · Pedestrian routing", "HeatScape", "Web app"),
     ("architecture.html#medilink", '<img src="assets/img2/cover-medilink.webp" alt="MediLink exterior render">', "Architecture · Directed research", "MediLink", "Award"),
-    ("spatial.html#dusk", '<img src="assets/img2/dtd-flight.webp" alt="Flight in Light globe">', "Cartography · WebGL", "Dusk Till Dawn", "Interactive"),
+    ("projects/dusk.html", '<img src="assets/img2/dtd-flight.webp" alt="Flight in Light globe">', "Cartography · WebGL", "Dusk Till Dawn", "Interactive"),
     ("architecture.html#convergent", '<img src="assets/img2/cover-convergent.webp" alt="Convergent Axis render">', "Architecture · Transit hub", "Convergent Axis", "Beijing"),
 ]
 def _vt(h):
@@ -225,6 +225,12 @@ maps = [("day02", "Day 02 · Lines", "A way through Philly", "Eight bus routes w
         ("day07", "Day 07 · 10 minutes", "Philly / After Dark", "A night-palette street map of central Philadelphia."),
         ("day01", "Day 01 · Points", "Hungry in Syracuse", "Eight places to start a dinner out in Syracuse.")]
 rail = "".join(f'<figure data-lb="maps" data-full="assets/img2/mapfull-{k}.webp" data-cap="{t} — {c}"><div class="im"><img src="assets/img2/map-{k}.webp" alt="{t}" loading="lazy"></div><figcaption><small>{l}</small><div>{t}</div></figcaption></figure>' for k, l, t, c in maps)
+gallery = "".join(f'<figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-{k}.webp" data-cap="{t}: {c}"><img src="assets/img2/map-{k}.webp" alt="{t}" loading="lazy"><figcaption><small>{l}</small><div>{t}</div></figcaption></figure>' for k, l, t, c in sorted(maps, key=lambda m: m[0]))
+gallery += '<a class="gal-more rv" href="#dusk"><small>Days 17 &amp; 22</small><div>The interactive maps are Dusk Till Dawn, above</div><span>Light / Dark · Flight in Light ↑</span></a>'
+
+def pv(poster, clip, alt):
+    """Poster image that plays a short muted clip on hover (or in view on touch screens)."""
+    return f'<span class="pv"><img src="assets/img2/{poster}" alt="{alt}" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/{clip}"></video><span class="pv-hint">Preview</span></span>'
 
 spatial = f'''
 <header class="page-hero">
@@ -235,16 +241,17 @@ spatial = f'''
   </div>
 </header>
 
-<section class="cover-wrap">
+<section class="cover-wrap" data-tags="landuse data transport">
   <div class="wrap">
-    <div class="cover-feature panel rv">
+    <div class="cover-feature panel rv" data-pv-host>
       <div class="cf-in">
-        <span class="label">Featured · Web app · 50 U.S. downtowns</span>
+        <span class="label">01 · Featured · Web app</span>
         <h2 class="metal" id="cover-title" data-vt-name="vt-parking">Downtown Parking Footprint</h2>
-        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else.</p>
-        <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title">Open case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
+        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else. Measured in 50 cities, screened lot by lot, with an AI model that finds lots missing from the map.</p>
+        <div class="cf-stats"><span><b>50</b>downtowns</span><span><b>13,346</b>lots measured</span><span><b>534</b>found by AI</span></div>
+        <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title">Open case study {ARROW}</a><a class="btn" href="projects/parking.html#demo">Watch the demo</a><a class="btn ghost" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
       </div>
-      <a class="cf-shot" href="https://terryboxuanxu.github.io/downtown-parking-footprint/#/stlouis/footprint" target="_blank" rel="noopener" aria-label="Open St. Louis in the Downtown Parking Footprint app">{browser("terryboxuanxu.github.io/downtown-parking-footprint", '<img src="assets/img2/parking-app.webp" alt="The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking">')}</a>
+      <a class="cf-shot" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo">{browser("terryboxuanxu.github.io/downtown-parking-footprint", pv("parking-app.webp", "parking-preview.mp4", "The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking"))}</a>
     </div>
   </div>
 </section>
@@ -257,50 +264,33 @@ spatial = f'''
     <span class="count"></span>
   </div>
 
-  <!-- 01 Parking -->
-  <article class="show" id="parking" data-tags="landuse data transport">
-    <div class="show-head">
-      <span class="idx rv">01</span>
-      <div><h2 class="metal rv d1" id="t-parking" data-vt-name="vt-parking">Downtown Parking Footprint</h2><p class="rv d2">How much downtown land do U.S. cities give to surface parking, and which lots could become something else? A web app that measures every mapped lot in 50 downtowns, screens each one, and uses a U-Net model to find lots missing from OpenStreetMap.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Python</span><span class="chip">U-Net · TensorFlow.js</span><span class="chip">MapLibre</span><span class="chip">LODES · OSM · NAIP</span><span class="chip">Solo project</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a><a class="btn" href="projects/parking.html" data-vt="#t-parking">Case study {ARROW}</a></div>
-    </div>
-    <div class="show-grid">
-      <div class="rv">{browser("terryboxuanxu.github.io/downtown-parking-footprint", '<video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-parking-intro.webp" src="assets/media/parking-preview.mp4"></video>')}</div>
-      <div class="show-side">
-        <div class="shot rv d1" data-lb="parking" data-full="assets/img2/parking-grid.webp" data-cap="Lots in four downtowns, drawn from the app's data; brighter lots pass more screening checks"><img src="assets/img2/parking-grid.webp" alt="Surface parking lots in four downtowns" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-        <div class="shot rv d2" data-lb="parking" data-full="assets/img2/ui-parking-review.webp" data-cap="Review tool: a person accepts or rejects each AI detection"><img src="assets/img2/ui-parking-review.webp" alt="Detection review tool" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:30% 0"></div>
-      </div>
-    </div>
-    <div class="stats rv"><div><b data-count="50">50</b><span>downtowns, one boundary rule</span></div><div><b data-count="13346">13,346</b><span>surface lots mapped</span></div><div><b data-count="5407">5,407</b><span>acres of surface parking</span></div><div><b data-count="983">983</b><span>unmapped lots found by AI</span></div></div>
-  </article>
-
   <!-- 02 HeatScape -->
   <article class="show" id="heatscape" data-tags="transport data">
     <div class="show-head">
       <span class="idx rv">02</span>
-      <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Building heights and tree crowns come from USGS LiDAR; a time-aware router picks the shadier way in summer and the sunnier one in winter, across twenty U.S. city centres.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app {EXT}</a><a class="btn" href="projects/heatscape.html" data-vt="#t-heatscape">Case study {ARROW}</a></div>
+      <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Building heights and tree crowns come from USGS LiDAR; a time-aware router picks the shadier way in summer and the sunnier one in winter, across thirty U.S. city centres.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="projects/heatscape.html" data-vt="#t-heatscape">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
     </div>
     <div class="show-grid">
-      <div class="rv">{browser("terryboxuanxu.github.io/Geospatial-Heatscape", '<video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-heat-route.webp" src="assets/media/heatscape-preview.mp4"></video>')}</div>
+      <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo">{browser("terryboxuanxu.github.io/Geospatial-Heatscape", pv("heatscape-demo.webp", "heatscape-preview.mp4", "HeatScape comparing the shortest and the shadiest walk from Union Station to Cloud Gate in Chicago"))}</a>
       <div class="show-side">
-        <div class="shot rv d1" data-lb="heat" data-full="assets/img2/ui-heat-home.webp" data-cap="Landing page"><img src="assets/img2/ui-heat-home.webp" alt="HeatScape landing page" loading="lazy"></div>
-        <div class="shot rv d2" data-lb="heat" data-full="assets/img2/ui-heat-cities.webp" data-cap="City chooser: twenty U.S. city centres"><img src="assets/img2/ui-heat-cities.webp" alt="HeatScape city chooser" loading="lazy"></div>
+        <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: the shortest (orange) and the shadiest (green) walk from Union Station to Cloud Gate"><img src="assets/img2/heat-routes.webp" alt="Shortest and shadiest routes in Chicago" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-winter.webp" data-cap="The same trip in January: the sunniest route"><img src="assets/img2/heat-winter.webp" alt="HeatScape in winter mode" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
       </div>
     </div>
-    <div class="stats rv"><div><b data-count="20">20</b><span>U.S. city centres</span></div><div><b>2 m</b><span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
+    <div class="stats rv"><div><b data-count="30">30</b><span>U.S. city centres</span></div><div><b>2 m</b><span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
   </article>
 
   <!-- 03 Dusk Till Dawn -->
   <article class="show" id="dusk" data-tags="carto data">
     <div class="show-head">
       <span class="idx rv">03</span>
-      <div><h2 class="metal rv d1">Dusk Till Dawn</h2><p class="rv d2">Two interactive WebGL maps about light. <b>Light / Dark</b> follows the terminator and NASA Black Marble city lights across the United States; <b>Flight in Light</b> flies New York to Tokyo on a globe that unfolds into flat projections as daylight moves along the route.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">WebGL</span><span class="chip">NASA Black Marble</span><span class="chip">Map projections</span><span class="chip">30 Day Map Challenge</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/earth/index.html" target="_blank" rel="noopener">Light / Dark {EXT}</a><a class="btn" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/flight/index.html" target="_blank" rel="noopener">Flight in Light {EXT}</a></div>
+      <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">Two interactive WebGL maps about light. <b>Light / Dark</b> follows the terminator and NASA Black Marble city lights across North America, Europe and East Asia; <b>Flight in Light</b> flies any nonstop route on a globe that unfolds into flat projections as daylight moves along it.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">WebGL</span><span class="chip">NASA Black Marble</span><span class="chip">Map projections</span><span class="chip">30 Day Map Challenge</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/earth/index.html" target="_blank" rel="noopener">Open it {EXT}</a></div>
     </div>
     <div class="show-grid two">
-      <div class="rv">{browser("30DayMapChallenge2026 · Light / Dark", '<img src="assets/img2/dtd-night.webp" alt="U.S. city lights at night" loading="lazy">')}</div>
-      <div class="rv d1">{browser("30DayMapChallenge2026 · Flight in Light", '<img src="assets/img2/dtd-flight.webp" alt="New York to Tokyo flight on a globe" loading="lazy" style="object-position:35% 50%">')}</div>
+      <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Light / Dark demo">{browser("30DayMapChallenge2026 · Light / Dark", pv("dtd-night.webp", "dusk-lightdark-preview.mp4", "City lights across North America at night"))}</a>
+      <a class="rv d1" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Flight in Light demo">{browser("30DayMapChallenge2026 · Flight in Light", pv("dtd-flight.webp", "dusk-flight-preview.mp4", "New York to Tokyo flight on a globe"))}</a>
     </div>
   </article>
 
@@ -308,10 +298,10 @@ spatial = f'''
   <article class="show" id="maps" data-tags="carto">
     <div class="show-head">
       <span class="idx rv">04</span>
-      <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">One map a day through November 2026, mostly in R with ggplot2 and sf. A practice in finishing: every map has a question, a palette and a title.</p></div>
-      <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/30DayMapChallenge2026" target="_blank" rel="noopener">All maps {EXT}</a></div>
+      <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">The 2026 #30DayMapChallenge with the MUSA community: static maps in R with ggplot2 and sf, plus the interactive Dusk Till Dawn pages. A practice in finishing: every map has a question, a palette and a title.</p></div>
+      <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/30DayMapChallenge2026" target="_blank" rel="noopener">All maps and code {EXT}</a></div>
     </div>
-    <div class="rail rv">{rail}</div>
+    <div class="gallery">{gallery}</div>
   </article>
 
   <!-- Coursework archive (collapsed) -->
@@ -497,8 +487,8 @@ resume = f'''
     <h3>Profile</h3><div class="cv-items"><p style="margin:0;color:var(--text-2);max-width:46em">Urban spatial analytics student with an architecture background. I build spatial analyses and web tools on transportation, land use and the walking environment, and communicate them with a designer's care for drawings and interfaces.</p></div>
 
     <h3>Spatial projects</h3><div class="cv-items">
-      {item("Downtown Parking Footprint", "Web app · Python, U-Net (TensorFlow.js), MapLibre · solo", "Fall 2026", ["Measured surface parking in 50 U.S. downtowns with one job-density boundary rule: 13,346 lots, 5,407 acres.", "Screened each lot on size, core distance, transit access and surrounding density.", "Trained a U-Net on NAIP imagery (held-out IoU 0.32 vs 0.08 baseline) that proposed 983 unmapped lots, with a human review tool."])}
-      {item("HeatScape", "Web app · OSMnx, USGS LiDAR, scikit-learn · MUSA 5500 · solo", "Fall 2026", ["Walking routes compared by minutes in direct sun across 20 U.S. city centres, on a 2 m shade grid every 15 minutes.", "Building heights from LiDAR, with missing heights predicted by a cross-validated random forest; routing runs in the browser."])}
+      {item("Downtown Parking Footprint", "Web app · Python, U-Net (TensorFlow.js), MapLibre · solo", "Fall 2026", ["Measured surface parking in 50 U.S. downtowns with one job-density boundary rule: 13,346 lots, 5,407 acres.", "Screened each lot on size, core distance, transit access and surrounding density.", "Trained a U-Net on NAIP imagery (held-out IoU 0.32 vs 0.08 baseline) to find lots missing from OpenStreetMap; after eight rounds of human review, 534 lots (647 acres) were confirmed."])}
+      {item("HeatScape", "Web app · OSMnx, USGS LiDAR, scikit-learn · MUSA 5500 · solo", "Fall 2026", ["Walking routes compared by minutes in direct sun across 30 U.S. city centres, on a 2 m shade grid every 15 minutes.", "Building heights from LiDAR, with missing heights predicted by a cross-validated random forest; routing runs in the browser."])}
       {item("Household travel survey analysis", "CPLN 5500 · R · with Yogi Patnaik", "Fall 2026", ["Weighted analysis of the DVRPC household travel survey: daily travel time, bicycle share and mode choice by household income."])}
       {item("Public policy analytics", "MUSA 5080 · R, tidycensus, sf", "Fall 2026", ["ACS reliability, poverty-change verification with confidence tests, house price prediction (team), and fairness of a parole risk model."])}
     </div>
@@ -539,17 +529,48 @@ page("resume.html", "Résumé · Terry Boxuan Xu", "Résumé of Terry Boxuan Xu,
 # =====================================================================
 # CASE STUDIES
 # =====================================================================
-def case(path, name, lead, meta, toc, body, nxt, tags):
-    m = "".join(f"<div><span>{k}</span>{v}</div>" for k, v in meta)
+PLAY = '<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>'
+
+def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt):
+    """Product case study: hero over the app itself, a guided demo (sticky video that follows the steps),
+    the live app on demand, then the written case with a table of contents."""
+    path = f"projects/{slug}.html"
+    steps = json.load(open(SITE + f"tools/demo-steps/{slug}.json"))["steps"]
+    m = "".join(f"<span>{k}<b>{v}</b></span>" for k, v in meta)
+    n = "".join(f"<div><b>{v}</b><span>{l}</span></div>" for v, l in nums)
+    st = "".join(f'<li data-at="{x["at"]}"><span class="n">{x["n"]}</span><h3>{x["text"]}</h3><p>{demo["notes"][i]}</p></li>' for i, x in enumerate(steps))
     t = "".join(f'<a href="#{i}">{l}</a>' for i, l in toc)
+    live_html = ""
+    if live:
+        live_html = f'''
+<section class="cx-live" id="live"><div class="wrap">
+  <div class="sec-head"><div><span class="label rv">Try it live</span><h2 class="h2 rv d1">The real thing,<br>right here.</h2></div><p class="rv d2">{live["note"]}</p></div>
+  <div class="browser rv"><div class="bar"><i></i><i></i><i></i><span class="url">{live["url"]}</span></div>
+    <button class="cx-load" data-embed="{app}" style="background-image:url(../assets/img2/{demo["poster"]})"><div><span class="btn solid">Load the live app here {ARROW}</span><small>{live["size"]}</small></div></button></div>
+</div></section>'''
     b = f'''
-<header class="case-hero"><div class="wrap">
-  <a class="label rv" href="../spatial.html">← Spatial work</a>
-  <h1 class="metal" style="view-transition-name:vt-{path.split('/')[-1].split('.')[0]}">{name}</h1>
-  <p class="lead rv d2">{lead}</p>
-  <div class="chips rv d3">{"".join(f'<span class="chip">{x}</span>' for x in tags)}</div>
-  <div class="case-meta rv d3">{m}</div>
-</div></header>
+<header class="cx-hero">
+  <div class="cx-bg"><img src="../assets/img2/{demo.get("hero", demo["poster"])}" alt=""></div>
+  <div class="wrap">
+    <a class="label rv" href="../spatial.html">← Spatial work</a>
+    <h1 class="metal" style="view-transition-name:vt-{slug}">{name}</h1>
+    <p class="lead rv d1">{lead}</p>
+    <div class="cx-nums rv d2">{n}</div>
+    <div class="btns rv d3"><a class="btn solid" href="{app}" target="_blank" rel="noopener">Open the live app {EXT}</a><a class="btn" href="#demo">Watch the demo ↓</a></div>
+    <div class="cx-meta rv d4">{m}</div>
+  </div>
+</header>
+
+<section class="cx-demo" id="demo"><div class="wrap">
+  <div class="sec-head"><div><span class="label rv">Guided demo</span><h2 class="h2 rv d1">See it work.</h2></div><p class="rv d2">Scroll through the steps and the recording follows; click a step to replay it, or play the whole demo. Recorded in the live app.</p></div>
+  <div class="cx-scrolly">
+    <ol class="cx-steps">{st}</ol>
+    <div class="cx-stage"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">{demo["url"]}</span></div>
+      <video muted playsinline preload="metadata" poster="../assets/img2/{demo["poster"]}" src="../assets/media/{demo["video"]}"></video>
+      <div class="cx-ctl"><button class="play" type="button" aria-label="Play the demo">{PLAY}</button><span class="cap"></span><div class="bar" role="presentation"><i></i></div><span class="t">0:00</span></div></div></div>
+  </div>
+</div></section>
+{live_html}
 <div class="wrap"><div class="case-body"><aside class="toc">{t}</aside><article class="prose">{body}</article></div>
 <a class="next-case" href="{nxt[0]}" data-vt><div><small>Next</small><b class="metal" data-vt-name="vt-{nxt[0].split('/')[-1].split('.')[0]}">{nxt[1]}</b></div><span class="ib">{ARROW}</span></a></div>
 '''
@@ -558,41 +579,49 @@ def case(path, name, lead, meta, toc, body, nxt, tags):
 parking_body = f'''
 <h2 id="question"><span class="k">01</span>Question</h2>
 <p>How much downtown land do U.S. cities give to surface parking, measured the same way everywhere, and which individual lots look like candidates for something else?</p>
-<p><a class="btn solid" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the live app {EXT}</a></p>
-<figure class="fig"><img src="../assets/img2/parking-grid.webp" alt="Surface parking lots in four downtowns" loading="lazy"><figcaption>Lots inside four downtown boundaries. Brighter lots meet more of the four screening criteria.</figcaption></figure>
 
 <h2 id="data"><span class="k">02</span>Data</h2>
-<ul><li><strong>OpenStreetMap</strong> surface parking lots, fetched November 2026.</li><li><strong>LEHD LODES 8</strong> workplace jobs (2023) to define downtown.</li><li><strong>USDA NAIP</strong> aerial imagery for the AI model.</li></ul>
+<ul><li><strong>OpenStreetMap</strong> surface parking lots and parking structures, fetched November 2026.</li><li><strong>LEHD LODES 8</strong> workplace jobs (2023) to define downtown.</li><li><strong>USDA NAIP</strong> aerial imagery for the AI model.</li></ul>
 
 <h2 id="method"><span class="k">03</span>Method</h2>
 <div class="flow"><div><small>Step 1</small><b>Downtown boundary</b><span>Jobs on a 250 m grid; densest cluster ≥ 25 jobs/acre near city hall</span></div><div><small>Step 2</small><b>Measure</b><span>Clip OSM lots; area and share of downtown land</span></div><div><small>Step 3</small><b>Screen</b><span>Size, core distance, transit, surrounding coverage</span></div><div><small>Step 4</small><b>Find missing lots</b><span>U-Net on NAIP, then human review</span></div></div>
-<p>"Downtown" means different things in different cities, so I used one rule everywhere instead of official boundaries. Each lot is then checked against four criteria: at least 1.5 acres, within half a mile of the core, a transit stop within a quarter mile, and surrounding building coverage above the downtown median.</p>
+<p>"Downtown" means different things in different cities, so I used one rule everywhere instead of official boundaries. Each lot is then checked against four criteria, each with its own slider in the app: size, distance to the downtown core, a transit stop nearby, and surrounding building coverage above the downtown median.</p>
 
 <h2 id="findings"><span class="k">04</span>Findings</h2>
-<div class="stats" style="margin-top:0"><div><b data-count="13346">13,346</b><span>lots</span></div><div><b data-count="5407">5,407</b><span>acres</span></div><div><b>20%</b><span>of downtown Albuquerque</span></div><div><b>3.3</b><span>acres per 1,000 jobs, St. Louis</span></div></div>
-<p>The highest shares are in mid-sized downtowns: Albuquerque (20%), Birmingham (19%), St. Louis (18%), Buffalo (16%) and Indianapolis (15%).</p>
-<p>OpenStreetMap undercounts parking in some cities, so these are lower bounds. A U-Net (MobileNet encoder) trained on 16 cities and tested on four held-out ones reached a pixel IoU of 0.32, against 0.08 for a colour rule, and found 70% of lots over an acre. It proposed <strong>983 unmapped lots</strong> in 13 under-mapped downtowns; 467 are queued for human review.</p>
-<div class="compare" style="--x:50%"><img src="../assets/img2/parking-before.webp" alt="Atlanta lots mapped in OpenStreetMap"><img class="top" src="../assets/img2/parking-after.webp" alt="Atlanta with model-proposed lots"><div class="handle"></div></div>
-<p class="cap">Drag to compare. Left: lots already in OpenStreetMap. Right: 45 proposals from the model's Atlanta review set, sized by area.</p>
+<div class="stats" style="margin-top:0"><div><b data-count="13346">13,346</b><span>lots mapped</span></div><div><b data-count="5407">5,407</b><span>acres of surface parking</span></div><div><b>20%</b><span>of downtown Albuquerque</span></div><div><b>3.3</b><span>acres per 1,000 jobs, St. Louis</span></div></div>
+<p>The highest shares are in mid-sized downtowns: Albuquerque (20%), Birmingham (19%), St. Louis (18%), Buffalo (16%) and Indianapolis (15%). With the default checks on, 98 lots across the 50 downtowns pass all four.</p>
+<p>OpenStreetMap undercounts parking in some cities, so these are lower bounds. A U-Net with a MobileNet encoder, run on NAIP imagery in the browser, proposes lots that are missing from the map. Over eight rounds of review a person accepted, corrected or rejected each proposal: <strong>534 lots (647 acres)</strong> were confirmed. They are drawn dashed and reported as a separate figure, never mixed into the measured share.</p>
+<figure class="fig" data-lb="pk" data-full="../assets/img2/parking-review-rounds.webp" data-cap="Model outlines in round 7 (orange) and the accepted outlines in round 8 (blue), from the app's review set"><img src="../assets/img2/parking-review-rounds.webp" alt="Aerial images of four lots with the model's outline in round 7 and the accepted outline in round 8" loading="lazy"><figcaption>From the app's review set: the model's outline in round 7 (orange) and the accepted one in round 8 (blue).</figcaption></figure>
 
 <h2 id="planning"><span class="k">05</span>What it means for planning</h2>
 <p>Surface parking is the cheapest land to change downtown: it has no buildings to demolish and often sits next to transit. A consistent, lot-level inventory lets a city compare itself to peers, target parking reform where it matters, and shortlist sites for housing or open space, while the screen keeps the claims modest: these are candidates, not recommendations, until zoning and ownership are checked.</p>
 
 <h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
 <p>Solo project: question, data pipeline, model, web app and writing. Python, GeoPandas, TensorFlow.js, MapLibre GL, GitHub Pages.</p>
-<div class="callout">Limits: OSM figures are lower bounds; model detections are proposals until reviewed; zoning and ownership are not yet verified.</div>
+<div class="callout">Limits: OSM figures are lower bounds; AI-found lots count only after a person confirms them; zoning and ownership are not verified.</div>
+<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 '''
-case("projects/parking.html", "Downtown Parking Footprint",
+case("parking", "Downtown Parking Footprint",
      "Surface parking in 50 U.S. downtowns, measured lot by lot, screened for redevelopment, and checked with an AI model for lots missing from the map.",
-     [("Year", "Fall 2026"), ("Type", "Web app · course final"), ("Scale", "50 downtowns"), ("Role", "Solo")],
+     [("50", "downtowns, one boundary rule"), ("13,346", "surface lots measured"), ("534", "missing lots found by AI, confirmed by a person")],
+     [("Year", "Fall 2026"), ("Type", "Web app · course final"), ("Role", "Solo"), ("Stack", "Python · TensorFlow.js · MapLibre")],
+     "https://terryboxuanxu.github.io/downtown-parking-footprint/",
+     dict(video="parking-demo.mp4", poster="parking-demo.webp", url="terryboxuanxu.github.io/downtown-parking-footprint",
+          notes=["The intro states the question with one finding, picked at random from the 50 downtowns.",
+                 "Every city uses the same job-density rule for downtown, so the shares compare fairly. Search jumps to any city.",
+                 "373 lots and 204.5 acres: third of 50, and 3.3 acres of parking for every 1,000 downtown jobs.",
+                 "Only 23 of the 373 lots are larger than 2 acres, yet together they cover 62 acres.",
+                 "A U-Net on aerial imagery proposed lots missing from OpenStreetMap; a person checked each one. St. Louis gains 7 lots, 5.7 acres.",
+                 "Four checks, each with a slider. Relax the size rule and the map and the count of passing lots update together.",
+                 "Area, distance to the core, the nearest stop and every check, e.g. City Hall Municipal Parking Lot: 3.17 acres, passes 4 of 4.",
+                 "The ranking and the map return to all 50 downtowns."]),
+     dict(url="terryboxuanxu.github.io/downtown-parking-footprint", note="The full app runs inside this page: all 50 cities, the screening sliders and the lot cards. Each city's lots load when you open it.", size="Loads each city on demand · best on a laptop"),
      [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "Findings"), ("planning", "For planning"), ("role", "Role &amp; tools")],
-     parking_body, ("heatscape.html", "HeatScape"), ["Land use", "Parking", "Computer vision", "Transit access"])
+     parking_body, ("heatscape.html", "HeatScape"))
 
 heat_body = f'''
 <h2 id="question"><span class="k">01</span>Question</h2>
 <p>When you walk across a downtown in July, or in January, how much of the trip is in direct sun, and is there a better route that costs only a minute or two?</p>
-<p><a class="btn solid" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open HeatScape {EXT}</a></p>
-<div class="browser" style="margin:26px 0"><div class="bar"><i></i><i></i><i></i><span class="url">HeatScape · shade planner</span></div><video data-auto muted loop playsinline preload="metadata" poster="../assets/img2/ui-heat-route.webp" src="../assets/media/heatscape-preview.mp4"></video></div>
 
 <h2 id="data"><span class="k">02</span>Data</h2>
 <ul><li><strong>OpenStreetMap</strong> walking network via OSMnx, offset to both sidewalks.</li><li><strong>USGS 3DEP LiDAR</strong> gridded at 2 m into building and tree-canopy heights.</li><li>Official neighbourhood boundaries clipped to land with Census places.</li></ul>
@@ -603,7 +632,10 @@ heat_body = f'''
 
 <h2 id="findings"><span class="k">04</span>What it shows</h2>
 <p>Pick a city, a start and an end, and how many extra minutes you'll accept. HeatScape returns the fastest route, a balanced one and the shadiest within your budget (the sunniest in winter), with minutes in sun, a street-by-street list and the best time to leave.</p>
-<figure class="fig"><img src="../assets/img2/ui-heat-cities.webp" alt="HeatScape city chooser" loading="lazy"><figcaption>Twenty U.S. city centres, each with its own LiDAR-derived shade data.</figcaption></figure>
+<div class="show-grid two" style="margin:26px 0">
+  <figure class="fig" style="margin:0" data-lb="hs" data-full="../assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: shortest (orange) and shadiest (green) from Union Station to Cloud Gate"><img src="../assets/img2/heat-routes.webp" alt="HeatScape comparing the shortest and the shadiest walk in Chicago" loading="lazy"><figcaption>July, 3 PM: 4.3 minutes less direct sun for 6 seconds of extra walking.</figcaption></figure>
+  <figure class="fig" style="margin:0" data-lb="hs" data-full="../assets/img2/heat-winter.webp" data-cap="The same trip in January: the sunniest route"><img src="../assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy"><figcaption>January: the goal flips to sun, 3.7 more minutes of it.</figcaption></figure>
+</div>
 
 <h2 id="planning"><span class="k">05</span>What it means for planning</h2>
 <p>Street trees and building shade are usually discussed as citywide percentages. Measured along actual walking routes and hours, they become a question of specific blocks and crossings, which is where cities can plant, add awnings or prioritise sidewalk improvements for people walking in heat.</p>
@@ -611,12 +643,56 @@ heat_body = f'''
 <h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
 <p>Solo project for MUSA 5500 (Geospatial Python). OSMnx, rasterio, scipy, scikit-learn, MapLibre, Web Workers, GitHub Actions.</p>
 <div class="callout">HeatScape is a model, not a forecast: shadows from mapped buildings and trees under a clear sky. It does not measure temperature, clouds or awnings; tree data reflect LiDAR survey years (2014–2022).</div>
+<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 '''
-case("projects/heatscape.html", "HeatScape",
-     "Walking routes compared by minutes in direct sun, using LiDAR building heights and tree crowns in twenty U.S. city centres.",
-     [("Year", "Fall 2026"), ("Course", "MUSA 5500"), ("Scale", "20 city centres"), ("Role", "Solo")],
+case("heatscape", "HeatScape",
+     "Walking routes compared by minutes in direct sun, using LiDAR building heights and tree crowns in thirty U.S. city centres.",
+     [("30", "U.S. city centres"), ("2 m", "shade grid from LiDAR"), ("15 min", "sun steps, summer and winter")],
+     [("Year", "Fall 2026"), ("Course", "MUSA 5500"), ("Role", "Solo"), ("Stack", "OSMnx · LiDAR · scikit-learn · MapLibre")],
+     "https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/",
+     dict(video="heatscape-demo.mp4", poster="heatscape-demo.webp", hero="heat-hero.webp", url="terryboxuanxu.github.io/Geospatial-Heatscape",
+          notes=["The Loop, River North, the Magnificent Mile, the Museum Campus and Navy Pier, with 93,671 tree crowns measured from LiDAR.",
+                 "Landmarks and addresses come from the city's own index. Here: Union Station to Cloud Gate.",
+                 "At 3 PM on a July day the shadiest route cuts 4.3 minutes of direct sun for 6 seconds of extra walking.",
+                 "Shadows are recomputed for the new sun position and the two routes are compared again.",
+                 "In January the goal is sun: the sunniest route adds 3.7 minutes of it for 28 seconds of walking."]),
+     dict(url="terryboxuanxu.github.io/Geospatial-Heatscape", note="Load the planner here and try your own trip in any of the thirty cities. Each city downloads its own buildings, trees and street network.", size="About 3–20 MB per city · best on a laptop"),
      [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "What it shows"), ("planning", "For planning"), ("role", "Role &amp; tools")],
-     heat_body, ("../architecture.html#medilink", "MediLink"), ["Pedestrian mobility", "LiDAR", "Routing", "Heat"])
+     heat_body, ("dusk.html", "Dusk Till Dawn"))
+
+dusk_body = f'''
+<h2 id="question"><span class="k">01</span>Question</h2>
+<p>Where is it day and where is it night, right now and at any hour of a chosen day? And what does a long flight look like when you follow the daylight along it instead of the clock?</p>
+
+<h2 id="data"><span class="k">02</span>Data</h2>
+<ul><li><strong>NASA Blue Marble Next Generation</strong> for daylight imagery and terrain.</li><li><strong>NASA Black Marble</strong> (Earth at Night) for city lights.</li><li><strong>OpenFlights</strong> airports and a catalogue of nonstop routes for Flight in Light.</li></ul>
+
+<h2 id="method"><span class="k">03</span>Method</h2>
+<div class="flow"><div><small>Step 1</small><b>Sun position</b><span>Solar geometry for any date and time sets the terminator</span></div><div><small>Step 2</small><b>Blend</b><span>Day imagery and night lights mixed across twilight in WebGL</span></div><div><small>Step 3</small><b>Route</b><span>Great-circle path between any two airports with a nonstop</span></div><div><small>Step 4</small><b>Unfold</b><span>The globe morphs into gnomonic and Mercator maps</span></div></div>
+<p>Light / Dark covers North America, Europe and East Asia with regional clocks and time zones. Flight in Light ties the plane's position to an illustrative itinerary, so the light under the wing changes as the flight crosses the terminator. In the gnomonic view every great circle is a straight line, which makes the shape of the route obvious.</p>
+
+<h2 id="findings"><span class="k">04</span>What it shows</h2>
+<p>The default itinerary leaves New York at 1 PM and lands in Tokyo after dark the next calendar day. Scrubbing the flight shows where along the route the light changes, which departure and arrival times alone do not. On the regional maps, the line between day and night is rarely a clean north–south line; its tilt changes through the year.</p>
+
+<h2 id="role"><span class="k">05</span>My role &amp; tools</h2>
+<p>Solo work for the 2026 #30DayMapChallenge (days 17 and 22). WebGL, JavaScript, NASA imagery, OpenFlights.</p>
+<div class="callout">The itinerary is illustrative, not a real schedule; lights are composites from NASA imagery, not live data.</div>
+'''
+if os.path.exists(SITE + "tools/demo-steps/dusk.json"):
+    case("dusk", "Dusk Till Dawn",
+         "Two WebGL maps about light: daylight and city lights moving across three regions, and a flight from New York to Tokyo that follows the daylight and unfolds from a globe into a flat map.",
+         [("3", "regions with local clocks"), ("2", "interactive maps"), ("3", "views: globe, gnomonic, Mercator")],
+         [("Year", "Nov 2026"), ("Context", "30 Day Map Challenge"), ("Role", "Solo"), ("Stack", "WebGL · NASA imagery")],
+         "https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/earth/index.html",
+         dict(video="dusk-demo.mp4", poster="dusk-demo.webp", hero="dusk-hero.webp", url="terryboxuanxu.github.io/30DayMapChallenge2026/travel",
+              notes=["Satellite daylight and NASA Black Marble night lights over North America, with clocks for each time zone.",
+                     "The terminator follows the real sun for the chosen day; cities light up as it passes over them.",
+                     "Flight in Light works for any nonstop route in its airport catalogue. Here: JFK to Tokyo Haneda.",
+                     "The plane crosses daylight and night along the great circle, with local times at both ends.",
+                     "The same route on a globe, a gnomonic map, where great circles are straight lines, and Mercator."]),
+         None,
+         [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "What it shows"), ("role", "Role &amp; tools")],
+         dusk_body, ("../architecture.html#medilink", "MediLink"))
 
 # MediLink now lives in the flipbook; keep the old URL working
 open(SITE + "projects/medilink.html", "w").write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../architecture.html#medilink"><link rel="canonical" href="../architecture.html#medilink"><title>MediLink</title><a href="../architecture.html#medilink">MediLink</a>')

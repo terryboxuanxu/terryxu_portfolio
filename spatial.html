@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="assets/img2/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/main.css?v=1796235670">
+<link rel="stylesheet" href="assets/css/main.css?v=1796249826">
 <script>(function(){var d=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 if(rm)d.classList.add('rm');if('PageSwapEvent' in window&&!rm)d.classList.add('xvt');
 var last=null;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)last=a},true);
@@ -39,16 +39,17 @@ var f=window.navigation&&navigation.activation&&navigation.activation.from;if(!f
   </div>
 </header>
 
-<section class="cover-wrap">
+<section class="cover-wrap" data-tags="landuse data transport">
   <div class="wrap">
-    <div class="cover-feature panel rv">
+    <div class="cover-feature panel rv" data-pv-host>
       <div class="cf-in">
-        <span class="label">Featured · Web app · 50 U.S. downtowns</span>
+        <span class="label">01 · Featured · Web app</span>
         <h2 class="metal" id="cover-title" data-vt-name="vt-parking">Downtown Parking Footprint</h2>
-        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else.</p>
-        <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title">Open case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else. Measured in 50 cities, screened lot by lot, with an AI model that finds lots missing from the map.</p>
+        <div class="cf-stats"><span><b>50</b>downtowns</span><span><b>13,346</b>lots measured</span><span><b>534</b>found by AI</span></div>
+        <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title">Open case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="projects/parking.html#demo">Watch the demo</a><a class="btn ghost" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
       </div>
-      <a class="cf-shot" href="https://terryboxuanxu.github.io/downtown-parking-footprint/#/stlouis/footprint" target="_blank" rel="noopener" aria-label="Open St. Louis in the Downtown Parking Footprint app"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terryboxuanxu.github.io/downtown-parking-footprint</span></div><img src="assets/img2/parking-app.webp" alt="The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking"></div></a>
+      <a class="cf-shot" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terryboxuanxu.github.io/downtown-parking-footprint</span></div><span class="pv"><img src="assets/img2/parking-app.webp" alt="The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/parking-preview.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
     </div>
   </div>
 </section>
@@ -61,50 +62,33 @@ var f=window.navigation&&navigation.activation&&navigation.activation.from;if(!f
     <span class="count"></span>
   </div>
 
-  <!-- 01 Parking -->
-  <article class="show" id="parking" data-tags="landuse data transport">
-    <div class="show-head">
-      <span class="idx rv">01</span>
-      <div><h2 class="metal rv d1" id="t-parking" data-vt-name="vt-parking">Downtown Parking Footprint</h2><p class="rv d2">How much downtown land do U.S. cities give to surface parking, and which lots could become something else? A web app that measures every mapped lot in 50 downtowns, screens each one, and uses a U-Net model to find lots missing from OpenStreetMap.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Python</span><span class="chip">U-Net · TensorFlow.js</span><span class="chip">MapLibre</span><span class="chip">LODES · OSM · NAIP</span><span class="chip">Solo project</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="projects/parking.html" data-vt="#t-parking">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-    </div>
-    <div class="show-grid">
-      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terryboxuanxu.github.io/downtown-parking-footprint</span></div><video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-parking-intro.webp" src="assets/media/parking-preview.mp4"></video></div></div>
-      <div class="show-side">
-        <div class="shot rv d1" data-lb="parking" data-full="assets/img2/parking-grid.webp" data-cap="Lots in four downtowns, drawn from the app's data; brighter lots pass more screening checks"><img src="assets/img2/parking-grid.webp" alt="Surface parking lots in four downtowns" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-        <div class="shot rv d2" data-lb="parking" data-full="assets/img2/ui-parking-review.webp" data-cap="Review tool: a person accepts or rejects each AI detection"><img src="assets/img2/ui-parking-review.webp" alt="Detection review tool" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:30% 0"></div>
-      </div>
-    </div>
-    <div class="stats rv"><div><b data-count="50">50</b><span>downtowns, one boundary rule</span></div><div><b data-count="13346">13,346</b><span>surface lots mapped</span></div><div><b data-count="5407">5,407</b><span>acres of surface parking</span></div><div><b data-count="983">983</b><span>unmapped lots found by AI</span></div></div>
-  </article>
-
   <!-- 02 HeatScape -->
   <article class="show" id="heatscape" data-tags="transport data">
     <div class="show-head">
       <span class="idx rv">02</span>
-      <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Building heights and tree crowns come from USGS LiDAR; a time-aware router picks the shadier way in summer and the sunnier one in winter, across twenty U.S. city centres.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="projects/heatscape.html" data-vt="#t-heatscape">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Building heights and tree crowns come from USGS LiDAR; a time-aware router picks the shadier way in summer and the sunnier one in winter, across thirty U.S. city centres.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="projects/heatscape.html" data-vt="#t-heatscape">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
     </div>
     <div class="show-grid">
-      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terryboxuanxu.github.io/Geospatial-Heatscape</span></div><video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-heat-route.webp" src="assets/media/heatscape-preview.mp4"></video></div></div>
+      <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terryboxuanxu.github.io/Geospatial-Heatscape</span></div><span class="pv"><img src="assets/img2/heatscape-demo.webp" alt="HeatScape comparing the shortest and the shadiest walk from Union Station to Cloud Gate in Chicago" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/heatscape-preview.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
       <div class="show-side">
-        <div class="shot rv d1" data-lb="heat" data-full="assets/img2/ui-heat-home.webp" data-cap="Landing page"><img src="assets/img2/ui-heat-home.webp" alt="HeatScape landing page" loading="lazy"></div>
-        <div class="shot rv d2" data-lb="heat" data-full="assets/img2/ui-heat-cities.webp" data-cap="City chooser: twenty U.S. city centres"><img src="assets/img2/ui-heat-cities.webp" alt="HeatScape city chooser" loading="lazy"></div>
+        <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: the shortest (orange) and the shadiest (green) walk from Union Station to Cloud Gate"><img src="assets/img2/heat-routes.webp" alt="Shortest and shadiest routes in Chicago" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-winter.webp" data-cap="The same trip in January: the sunniest route"><img src="assets/img2/heat-winter.webp" alt="HeatScape in winter mode" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
       </div>
     </div>
-    <div class="stats rv"><div><b data-count="20">20</b><span>U.S. city centres</span></div><div><b>2 m</b><span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
+    <div class="stats rv"><div><b data-count="30">30</b><span>U.S. city centres</span></div><div><b>2 m</b><span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
   </article>
 
   <!-- 03 Dusk Till Dawn -->
   <article class="show" id="dusk" data-tags="carto data">
     <div class="show-head">
       <span class="idx rv">03</span>
-      <div><h2 class="metal rv d1">Dusk Till Dawn</h2><p class="rv d2">Two interactive WebGL maps about light. <b>Light / Dark</b> follows the terminator and NASA Black Marble city lights across the United States; <b>Flight in Light</b> flies New York to Tokyo on a globe that unfolds into flat projections as daylight moves along the route.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">WebGL</span><span class="chip">NASA Black Marble</span><span class="chip">Map projections</span><span class="chip">30 Day Map Challenge</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/earth/index.html" target="_blank" rel="noopener">Light / Dark <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/flight/index.html" target="_blank" rel="noopener">Flight in Light <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+      <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">Two interactive WebGL maps about light. <b>Light / Dark</b> follows the terminator and NASA Black Marble city lights across North America, Europe and East Asia; <b>Flight in Light</b> flies any nonstop route on a globe that unfolds into flat projections as daylight moves along it.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">WebGL</span><span class="chip">NASA Black Marble</span><span class="chip">Map projections</span><span class="chip">30 Day Map Challenge</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/earth/index.html" target="_blank" rel="noopener">Open it <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
     </div>
     <div class="show-grid two">
-      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">30DayMapChallenge2026 · Light / Dark</span></div><img src="assets/img2/dtd-night.webp" alt="U.S. city lights at night" loading="lazy"></div></div>
-      <div class="rv d1"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">30DayMapChallenge2026 · Flight in Light</span></div><img src="assets/img2/dtd-flight.webp" alt="New York to Tokyo flight on a globe" loading="lazy" style="object-position:35% 50%"></div></div>
+      <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Light / Dark demo"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">30DayMapChallenge2026 · Light / Dark</span></div><span class="pv"><img src="assets/img2/dtd-night.webp" alt="City lights across North America at night" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/dusk-lightdark-preview.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
+      <a class="rv d1" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Flight in Light demo"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">30DayMapChallenge2026 · Flight in Light</span></div><span class="pv"><img src="assets/img2/dtd-flight.webp" alt="New York to Tokyo flight on a globe" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/dusk-flight-preview.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
     </div>
   </article>
 
@@ -112,10 +96,10 @@ var f=window.navigation&&navigation.activation&&navigation.activation.from;if(!f
   <article class="show" id="maps" data-tags="carto">
     <div class="show-head">
       <span class="idx rv">04</span>
-      <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">One map a day through November 2026, mostly in R with ggplot2 and sf. A practice in finishing: every map has a question, a palette and a title.</p></div>
-      <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/30DayMapChallenge2026" target="_blank" rel="noopener">All maps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+      <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">The 2026 #30DayMapChallenge with the MUSA community: static maps in R with ggplot2 and sf, plus the interactive Dusk Till Dawn pages. A practice in finishing: every map has a question, a palette and a title.</p></div>
+      <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/30DayMapChallenge2026" target="_blank" rel="noopener">All maps and code <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
     </div>
-    <div class="rail rv"><figure data-lb="maps" data-full="assets/img2/mapfull-day02.webp" data-cap="A way through Philly — Eight bus routes with stops near Weitzman, against the SEPTA network."><div class="im"><img src="assets/img2/map-day02.webp" alt="A way through Philly" loading="lazy"></div><figcaption><small>Day 02 · Lines</small><div>A way through Philly</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day05.webp" data-cap="The view from Twin Peaks — A terrain viewshed of San Francisco with two elevation profiles."><div class="im"><img src="assets/img2/map-day05.webp" alt="The view from Twin Peaks" loading="lazy"></div><figcaption><small>Day 05 · Sight</small><div>The view from Twin Peaks</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day04.webp" data-cap="Coffee, in good company — Manhattan's café clusters, with enlarged neighbourhood views."><div class="im"><img src="assets/img2/map-day04.webp" alt="Coffee, in good company" loading="lazy"></div><figcaption><small>Day 04 · Clusters</small><div>Coffee, in good company</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day03.webp" data-cap="A greener Philly — Park and recreation land in Philadelphia, grouped by area."><div class="im"><img src="assets/img2/map-day03.webp" alt="A greener Philly" loading="lazy"></div><figcaption><small>Day 03 · Polygons</small><div>A greener Philly</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day06.webp" data-cap="Capital of a young republic — John Hills's 1796 plan, annotated with the capital decade."><div class="im"><img src="assets/img2/map-day06.webp" alt="Capital of a young republic" loading="lazy"></div><figcaption><small>Day 06 · Vintage</small><div>Capital of a young republic</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day07.webp" data-cap="Philly / After Dark — A night-palette street map of central Philadelphia."><div class="im"><img src="assets/img2/map-day07.webp" alt="Philly / After Dark" loading="lazy"></div><figcaption><small>Day 07 · 10 minutes</small><div>Philly / After Dark</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day01.webp" data-cap="Hungry in Syracuse — Eight places to start a dinner out in Syracuse."><div class="im"><img src="assets/img2/map-day01.webp" alt="Hungry in Syracuse" loading="lazy"></div><figcaption><small>Day 01 · Points</small><div>Hungry in Syracuse</div></figcaption></figure></div>
+    <div class="gallery"><figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-day01.webp" data-cap="Hungry in Syracuse: Eight places to start a dinner out in Syracuse."><img src="assets/img2/map-day01.webp" alt="Hungry in Syracuse" loading="lazy"><figcaption><small>Day 01 · Points</small><div>Hungry in Syracuse</div></figcaption></figure><figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-day02.webp" data-cap="A way through Philly: Eight bus routes with stops near Weitzman, against the SEPTA network."><img src="assets/img2/map-day02.webp" alt="A way through Philly" loading="lazy"><figcaption><small>Day 02 · Lines</small><div>A way through Philly</div></figcaption></figure><figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-day03.webp" data-cap="A greener Philly: Park and recreation land in Philadelphia, grouped by area."><img src="assets/img2/map-day03.webp" alt="A greener Philly" loading="lazy"><figcaption><small>Day 03 · Polygons</small><div>A greener Philly</div></figcaption></figure><figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-day04.webp" data-cap="Coffee, in good company: Manhattan's café clusters, with enlarged neighbourhood views."><img src="assets/img2/map-day04.webp" alt="Coffee, in good company" loading="lazy"><figcaption><small>Day 04 · Clusters</small><div>Coffee, in good company</div></figcaption></figure><figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-day05.webp" data-cap="The view from Twin Peaks: A terrain viewshed of San Francisco with two elevation profiles."><img src="assets/img2/map-day05.webp" alt="The view from Twin Peaks" loading="lazy"><figcaption><small>Day 05 · Sight</small><div>The view from Twin Peaks</div></figcaption></figure><figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-day06.webp" data-cap="Capital of a young republic: John Hills's 1796 plan, annotated with the capital decade."><img src="assets/img2/map-day06.webp" alt="Capital of a young republic" loading="lazy"><figcaption><small>Day 06 · Vintage</small><div>Capital of a young republic</div></figcaption></figure><figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-day07.webp" data-cap="Philly / After Dark: A night-palette street map of central Philadelphia."><img src="assets/img2/map-day07.webp" alt="Philly / After Dark" loading="lazy"><figcaption><small>Day 07 · 10 minutes</small><div>Philly / After Dark</div></figcaption></figure><a class="gal-more rv" href="#dusk"><small>Days 17 &amp; 22</small><div>The interactive maps are Dusk Till Dawn, above</div><span>Light / Dark · Flight in Light ↑</span></a></div>
   </article>
 
   <!-- Coursework archive (collapsed) -->
@@ -149,8 +133,8 @@ var f=window.navigation&&navigation.activation&&navigation.activation.from;if(!f
 </main>
 <footer><div class="wrap"><div class="obs"><b>Observation</b><span id="obs"></span></div><div>© 2026 Terry Boxuan Xu · Philadelphia</div></div></footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
-<script src="assets/js/bg.js?v=1796235670" defer></script>
+<script src="assets/js/bg.js?v=1796249826" defer></script>
 <script src="assets/vendor/lenis-1.3.8.min.js" defer></script>
-<script src="assets/js/main.js?v=1796235670" defer></script>
+<script src="assets/js/main.js?v=1796249826" defer></script>
 </body>
 </html>

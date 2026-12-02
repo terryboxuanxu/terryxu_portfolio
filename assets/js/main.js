@@ -529,6 +529,64 @@
     addEventListener('keydown', (e) => { if (zoom.classList.contains('open') && e.key === 'Escape') zoom.classList.remove('open'); });
   }
 
+  // ---------- Guided demo: the sticky video follows the step in view ----------
+  // Scrolling (or clicking) a step seeks the video to that step and loops it; "play" runs the whole demo and
+  // the highlighted step follows the video instead.
+  $$('.cx-demo').forEach((demo) => {
+    const video = $('video', demo), steps = $$('.cx-steps li', demo), bar = $('.cx-ctl .bar', demo), fill = $('.cx-ctl .bar i', demo);
+    const playBtn = $('.cx-ctl .play', demo), tEl = $('.cx-ctl .t', demo), capEl = $('.cx-ctl .cap', demo);
+    if (!video || !steps.length) return;
+    const at = steps.map((li) => parseFloat(li.dataset.at) || 0);
+    let cur = -1, full = false, ready = false, inView = false;
+    const fmt = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+    const ICON_PLAY = '<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 12 12"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/></svg>';
+    const endOf = (k) => (k + 1 < at.length ? at[k + 1] : video.duration || 1e9);
+    const mark = (k) => { cur = k; steps.forEach((li, j) => li.classList.toggle('on', j === k)); if (capEl) capEl.textContent = k >= 0 ? $('h3', steps[k]).textContent : ''; };
+    const load = () => { if (!ready) { video.preload = 'auto'; ready = true; } };
+    function goStep(k, play = true) {
+      load(); full = false; mark(k);
+      const seek = () => { try { video.currentTime = at[k] + 0.05; } catch (e) { /* not seekable yet */ } if (play && !reduce) video.play().catch(() => {}); };
+      if (video.readyState >= 1) seek(); else video.addEventListener('loadedmetadata', seek, { once: true });
+    }
+    video.addEventListener('timeupdate', () => {
+      const t = video.currentTime, d = video.duration || 1;
+      if (fill) fill.style.transform = `scaleX(${t / d})`;
+      if (tEl) tEl.textContent = `${fmt(t)} / ${fmt(d)}`;
+      if (full) { let k = 0; at.forEach((a, j) => { if (t >= a - 0.05) k = j; }); if (k !== cur) mark(k); }
+      else if (cur >= 0 && t >= endOf(cur) - 0.08) { video.currentTime = at[cur] + 0.05; } // loop the current step
+    });
+    video.addEventListener('loadedmetadata', () => {
+      if (!bar) return; $$('u', bar).forEach((u) => u.remove());
+      at.forEach((a, j) => { if (!j) return; const u = document.createElement('u'); u.style.left = (a / video.duration * 100) + '%'; bar.appendChild(u); });
+    });
+    const sync = () => { playBtn.innerHTML = video.paused ? ICON_PLAY : ICON_PAUSE; playBtn.setAttribute('aria-label', video.paused ? 'Play the demo' : 'Pause'); };
+    video.addEventListener('play', sync); video.addEventListener('pause', sync); sync();
+    playBtn.addEventListener('click', () => { load(); if (video.paused) { full = true; if (cur < 0) mark(0); video.play().catch(() => {}); } else video.pause(); });
+    if (bar) bar.addEventListener('click', (e) => { load(); const r = bar.getBoundingClientRect(), d = video.duration || 0; if (!d) return; full = true; video.currentTime = (e.clientX - r.left) / r.width * d; video.play().catch(() => {}); });
+    steps.forEach((li, k) => li.addEventListener('click', () => goStep(k)));
+    video.addEventListener('ended', () => { if (full) { full = false; mark(steps.length - 1); } });
+    // the step closest to the middle of the screen drives the video (until "play" takes over)
+    const sio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; const k = steps.indexOf(e.target);
+      if (!full && k !== cur) goStep(k, inView);
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((li) => sio.observe(li));
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (!inView && !video.paused) video.pause(); else if (inView && cur >= 0 && !reduce && video.paused && !full) video.play().catch(() => {}); }, { threshold: 0.25 }).observe(video);
+  });
+
+  // ---------- Hover previews (spatial page): play a short clip on hover, or while in view on touch screens ----------
+  $$('.pv').forEach((pv) => {
+    const v = $('video', pv); if (!v || reduce) return;
+    const on = () => { if (!v.src && v.dataset.src) v.src = v.dataset.src; v.play().then(() => pv.classList.add('playing')).catch(() => {}); };
+    const off = () => { v.pause(); pv.classList.remove('playing'); };
+    if (finePointer) {
+      const host = pv.closest('[data-pv-host]') || pv;
+      host.addEventListener('pointerenter', on); host.addEventListener('pointerleave', off);
+    } else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => (e.isIntersecting ? on() : off()), { threshold: 0.6 }).observe(pv);
+    }
+  });
+
   // ---------- Videos: play only when visible ----------
   if ('IntersectionObserver' in window) {
     const vio = new IntersectionObserver((es) => es.forEach((e) => {

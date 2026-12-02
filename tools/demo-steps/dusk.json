@@ -1,0 +1,30 @@
+{
+ "duration": 35.37,
+ "steps": [
+  {
+   "n": "01",
+   "text": "Light / Dark: daylight and city lights over North America",
+   "at": 0.0
+  },
+  {
+   "n": "02",
+   "text": "Drag the clock: the terminator sweeps west and the cities light up",
+   "at": 3.11
+  },
+  {
+   "n": "03",
+   "text": "Flight in Light: pick any nonstop route",
+   "at": 9.54
+  },
+  {
+   "n": "04",
+   "text": "Fly it: New York to Tokyo through daylight and night",
+   "at": 20.45
+  },
+  {
+   "n": "05",
+   "text": "Unfold the globe into a flat map: gnomonic, then Mercator",
+   "at": 26.27
+  }
+ ]
+}

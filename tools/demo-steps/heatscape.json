@@ -1,0 +1,30 @@
+{
+ "duration": 34.97,
+ "steps": [
+  {
+   "n": "01",
+   "text": "Chicago: shade from LiDAR building heights and tree crowns",
+   "at": 0.0
+  },
+  {
+   "n": "02",
+   "text": "Pick where you start and where you are going",
+   "at": 3.49
+  },
+  {
+   "n": "03",
+   "text": "Compare the shortest walk with the shadiest one",
+   "at": 10.86
+  },
+  {
+   "n": "04",
+   "text": "Drag the time of day: the shade and the routes follow the sun",
+   "at": 17.77
+  },
+  {
+   "n": "05",
+   "text": "Winter flips the goal: find the sunnier way",
+   "at": 25.11
+  }
+ ]
+}
