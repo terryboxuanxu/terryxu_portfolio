@@ -18,7 +18,7 @@ def sig(prefix, cls="", anim=False):
 
 import time
 VER = str(int(time.time()))   # cache-buster for CSS/JS
-AV = "1796252731"             # cache-buster for architecture spreads (change only when the images change)
+AV = "1796253155"             # cache-buster for architecture spreads (change only when the images change)
 
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 EXT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg>'
