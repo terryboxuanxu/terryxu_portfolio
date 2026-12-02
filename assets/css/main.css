@@ -426,7 +426,10 @@ details.more-work .arch-grid { padding-bottom: 10px; animation: drop .8s var(--e
 .leaf { position: absolute; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; z-index: 4; }
 .leaf.fwd { left: 50%; transform-origin: 0 50%; }
 .leaf.back { left: 0; transform-origin: 100% 50%; }
-.leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-size: 200% 100%; background-repeat: no-repeat; }
+.leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-size: var(--sw, 200%) 100%; background-repeat: no-repeat; }
+/* each face reaches 2px across the spine, showing the same pixels as the page beneath, so no gap can open at the fold while turning */
+.leaf.fwd .face { left: -2px; }
+.leaf.back .face { right: -2px; }
 .leaf.fwd .front { background-position: 100% 0; }
 .leaf.fwd .backf { background-position: 0 0; transform: rotateY(180deg); }
 .leaf.back .front { background-position: 0 0; }

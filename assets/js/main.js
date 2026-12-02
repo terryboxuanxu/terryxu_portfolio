@@ -360,8 +360,13 @@
 
     function size() {
       if (!key) return;
-      const ar = BOOKS[key].ar || 2481 / 1754, w = Math.min(stage.clientWidth, stage.clientHeight * ar);
-      spread.style.aspectRatio = ar; spread.style.width = Math.floor(w) + 'px';
+      // whole pixels everywhere: an even width puts the spine on a pixel boundary, and the box is nudged so its
+      // edges land on pixels too, so the turning leaf and the page beneath it line up exactly
+      const ar = BOOKS[key].ar || 2481 / 1754;
+      let w = Math.floor(Math.min(stage.clientWidth, stage.clientHeight * ar)); w -= w % 2;
+      spread.style.aspectRatio = ''; spread.style.width = w + 'px'; spread.style.height = Math.round(w / ar) + 'px'; spread.style.translate = '';
+      const r = spread.getBoundingClientRect(), dx = Math.round(r.left) - r.left, dy = Math.round(r.top) - r.top;
+      if (dx || dy) spread.style.translate = `${dx}px ${dy}px`;
     }
     // counter, thumbnails and edge state follow the target page as soon as a turn starts
     function meta(p) {
@@ -422,6 +427,7 @@
     // a leaf: current page's outer half on the front, next page's inner half on the back,
     // with the next page's outer half revealed underneath
     function makeLeaf(dir, j) {
+      spread.style.setProperty('--sw', spread.getBoundingClientRect().width + 'px'); // faces size the page in px, not % of their own box
       const leaf = mk('div', 'leaf ' + (dir > 0 ? 'fwd' : 'back'));
       const fr = mk('div', 'face front'), bk = mk('div', 'face backf');
       fr.style.backgroundImage = bgOf(i); bk.style.backgroundImage = bgOf(j);
