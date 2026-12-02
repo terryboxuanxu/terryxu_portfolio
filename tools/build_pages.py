@@ -16,6 +16,10 @@ def sig(prefix, cls="", anim=False):
     c = "sig" + (" anim" if anim else "") + (" " + cls if cls else "")
     return s.replace('class="sig"', f'class="{c}"', 1)
 
+import time
+VER = str(int(time.time()))   # cache-buster for CSS/JS
+AV = "1796231433"             # cache-buster for architecture spreads (change only when the images change)
+
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 EXT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg>'
 
@@ -37,10 +41,10 @@ def page(path, title, desc, body, active="", plans=True, extra_head=""):
 <meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="{R}assets/img2/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{R}assets/css/main.css?v=1796231433">
+<link rel="stylesheet" href="{R}assets/css/main.css?v={VER}">
 {extra_head}
 </head>
-<body data-root="{R}" data-av="1796231433">
+<body data-root="{R}" data-av="{AV}">
 <div class="bg" aria-hidden="true"></div>
 <div class="cursor-light" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
@@ -50,8 +54,8 @@ def page(path, title, desc, body, active="", plans=True, extra_head=""):
 </main>
 <footer><div class="wrap"><div class="obs"><b>Observation</b><span id="obs"></span></div><div>© 2026 Terry Boxuan Xu · Philadelphia</div></div></footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
-<script src="{R}assets/js/bg.js?v=1796231433" defer></script>
-<script src="{R}assets/js/main.js?v=1796231433" defer></script>
+<script src="{R}assets/js/bg.js?v={VER}" defer></script>
+<script src="{R}assets/js/main.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -61,6 +65,51 @@ def page(path, title, desc, body, active="", plans=True, extra_head=""):
 
 def browser(url, inner):
     return f'<div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">{url}</span></div>{inner}</div>'
+
+# Weighted share of trips by household income, DVRPC household travel survey (CPLN 5500 Assignment 5).
+# Recomputed from the public trip and household tables with CompositeWeight; walk + transit includes school bus.
+HTS = [("Under $10k", "$0–$9,999", 28.3, 68.7), ("$10–25k", "$10,000–$24,999", 55.6, 38.5), ("$25–35k", "$25,000–$34,999", 60.1, 38.1),
+       ("$35–50k", "$35,000–$49,999", 75.0, 23.0), ("$50–75k", "$50,000–$74,999", 82.0, 16.8), ("$75–100k", "$75,000–$99,999", 84.0, 14.6),
+       ("$100–150k", "$100,000–$149,999", 83.8, 15.2), ("$150–200k", "$150,000–$199,999", 80.3, 18.7), ("$200–250k", "$200,000–$249,999", 82.3, 17.0),
+       ("$250k+", "$250,000 or more", 81.0, 17.9)]
+
+def hts_svg(W, H, L, R, T, B, cls, ticks, tw, wl="walk or transit"):
+    pw, ph = W - L - R, H - T - B
+    X = lambda i: L + pw * i / (len(HTS) - 1)
+    Y = lambda v: T + ph * (1 - v / 100)
+    g = "".join(f'<line class="gr" x1="{L}" x2="{L + pw}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/><text class="tk" x="{L - 10}" y="{Y(v) + 4:.1f}" text-anchor="end">{v}%</text>' for v in (0, 25, 50, 75, 100))
+    xl = "".join(f'<text class="tk" x="{X(i):.1f}" y="{T + ph + 20}" text-anchor="middle">{s}</text>' if i in ticks else '' for i, (s, *_ ) in enumerate(HTS))
+    car = " ".join(f"{X(i):.1f},{Y(c):.1f}" for i, (_, _, c, _) in enumerate(HTS))
+    wt = " ".join(f"{X(i):.1f},{Y(w):.1f}" for i, (_, _, _, w) in enumerate(HTS))
+    dots = "".join(f'<circle class="d1" cx="{X(i):.1f}" cy="{Y(c):.1f}" r="4"/><circle class="d2" cx="{X(i):.1f}" cy="{Y(w):.1f}" r="4"/>' for i, (_, _, c, w) in enumerate(HTS))
+    n = len(HTS) - 1
+    ends = (f'<text class="dl" x="{X(n) + 12}" y="{Y(HTS[n][2]) + 4:.1f}"><tspan class="v">{HTS[n][2]:.0f}%</tspan> by car</text>'
+            f'<text class="dl" x="{X(n) + 12}" y="{Y(HTS[n][3]) + 4:.1f}"><tspan class="v">{HTS[n][3]:.0f}%</tspan> {wl}</text>'
+            f'<text class="dl" x="{X(0) + 10}" y="{Y(HTS[0][2]) + 18:.1f}"><tspan class="v">{HTS[0][2]:.0f}%</tspan></text>'
+            f'<text class="dl" x="{X(0) + 10}" y="{Y(HTS[0][3]) - 9:.1f}"><tspan class="v">{HTS[0][3]:.0f}%</tspan></text>')
+    hov = ""
+    step = pw / n
+    for i, (s, full, c, w) in enumerate(HTS):
+        x = X(i); tx = x + 12 if x + 12 + tw < W else x - 12 - tw
+        hov += (f'<g class="hx" tabindex="0" aria-label="{full}: {c:.0f}% by car, {w:.0f}% on foot or by transit">'
+                f'<rect class="hit" x="{x - step / 2:.1f}" y="{T}" width="{step:.1f}" height="{ph}"/>'
+                f'<line class="gd" x1="{x:.1f}" x2="{x:.1f}" y1="{T}" y2="{T + ph}"/>'
+                f'<g class="tt"><rect x="{tx:.1f}" y="{T + 6}" width="{tw}" height="64" rx="8"/>'
+                f'<text x="{tx + 12:.1f}" y="{T + 24}" class="tn">{full}</text>'
+                f'<line x1="{tx + 12:.1f}" x2="{tx + 24:.1f}" y1="{T + 40}" y2="{T + 40}" class="k1"/><text x="{tx + 30:.1f}" y="{T + 44}"><tspan class="v">{c:.0f}%</tspan> by car</text>'
+                f'<line x1="{tx + 12:.1f}" x2="{tx + 24:.1f}" y1="{T + 57}" y2="{T + 57}" class="k2"/><text x="{tx + 30:.1f}" y="{T + 61}"><tspan class="v">{w:.0f}%</tspan> walk or transit</text></g></g>')
+    return (f'<svg class="hts {cls}" viewBox="0 0 {W} {H}" role="img" aria-label="Share of trips by car rises from 28% for households under $10,000 to over 80% from $50,000 up; walking and transit fall from 69% to under 20%.">'
+           f'{g}<line class="ax" x1="{L}" x2="{L + pw}" y1="{T + ph}" y2="{T + ph}"/>{xl}'
+           f'<text class="tk" x="{L + pw / 2:.1f}" y="{H - 8}" text-anchor="middle">Annual household income</text>'
+           f'<polyline class="s1" points="{car}"/><polyline class="s2" points="{wt}"/>{dots}{ends}{hov}</svg>')
+
+def hts_chart():
+    # a wide drawing for desktop and a narrow one for phones, so text stays at its real size
+    svg = hts_svg(660, 372, 46, 132, 18, 54, "wide", (0, 3, 6, 9), 150) + hts_svg(350, 300, 34, 90, 14, 48, "narrow", (0, 4, 9), 140, "walk/transit")
+    rows = "".join(f'<tr><td>{full}</td><td>{c:.1f}%</td><td>{w:.1f}%</td></tr>' for _, full, c, w in HTS)
+    legend = '<div class="hts-key"><span><i class="k1"></i>By car</span><span><i class="k2"></i>On foot or by transit (incl. school bus)</span></div>'
+    table = f'<details class="hts-table"><summary>View as table</summary><table><thead><tr><th>Household income</th><th>By car</th><th>Walk or transit</th></tr></thead><tbody>{rows}</tbody></table></details>'
+    return legend + svg + table
 
 # =====================================================================
 # HOME
@@ -108,7 +157,7 @@ home = f'''
   <div class="wrap">
     <div class="sec-head"><div><span class="label rv">Work</span><h2 class="h2 rv d1">Two practices,<br>one way of seeing.</h2></div></div>
     <div class="doors">
-      <a class="door panel rv" href="spatial.html"><img src="assets/img2/parking-cover.webp" alt="" loading="lazy" style="object-position:72% 50%"><div class="in-d"><span class="label">01 · Spatial analytics</span><div><h3 class="metal">Spatial</h3><p>Web products and analyses on transportation, land use and the walking environment.</p></div><span class="arrow">{ARROW}</span></div></a>
+      <a class="door panel rv" href="spatial.html"><img class="as-is" src="assets/img2/parking-door.webp" alt="" loading="lazy" style="object-position:60% 50%"><div class="in-d"><span class="label">01 · Spatial analytics</span><div><h3 class="metal">Spatial</h3><p>Web products and analyses on transportation, land use and the walking environment.</p></div><span class="arrow">{ARROW}</span></div></a>
       <a class="door panel rv d1" href="architecture.html"><img src="assets/img2/medilink-model-2.webp" alt="" loading="lazy" style="object-position:50% 30%"><div class="in-d"><span class="label">02 · Architecture</span><div><h3 class="metal">Architecture</h3><p>Five years of studio work, led by MediLink, an adaptive hospital for London.</p></div><span class="arrow">{ARROW}</span></div></a>
     </div>
   </div>
@@ -125,7 +174,7 @@ home = f'''
   <div class="wrap xp">
     <div><span class="label rv">Experience</span><h2 class="h2 rv d1" style="margin-top:22px">Experience</h2></div>
     <div class="xp-list">
-      <div class="xp-row rv"><span class="when">2026 — now</span><div><h4>Marketing Team Assistant</h4><p>International Student &amp; Scholar Services (ISSS), International Center</p></div><span class="where">University of Pennsylvania</span></div>
+      <div class="xp-row rv"><span class="when">Nov 2026 — now</span><div><h4>Marketing Team Assistant</h4><p>Graphic design for International Student &amp; Scholar Services (ISSS), International Center</p></div><span class="where">University of Pennsylvania</span></div>
       <div class="xp-row rv d1"><span class="when">Jan — May 2026</span><div><h4>Research Studio Assistant</h4><p>Studio publications, graphics and model photography for the Directed Research studio</p></div><span class="where">Syracuse Architecture</span></div>
       <div class="xp-row rv d2"><span class="when">May — Aug 2024</span><div><h4>Summer Intern</h4><p>Nursing home and hospital, hot spring hotel, geology museum and café projects; client meetings</p></div><span class="where">WAY Studio, Beijing</span></div>
       <div class="xp-row rv d3"><span class="when">2026 — 2027</span><div><h4>Master of Urban Spatial Analytics</h4><p>Weitzman School of Design</p></div><span class="where">University of Pennsylvania</span></div>
@@ -169,13 +218,13 @@ spatial = f'''
 <section class="cover-wrap">
   <div class="wrap">
     <div class="cover-feature panel rv">
-      <img src="assets/img2/parking-cover.webp" alt="Surface parking lots in downtown St. Louis, drawn from the Downtown Parking Footprint app">
       <div class="cf-in">
         <span class="label">Featured · Web app · 50 U.S. downtowns</span>
         <h2 class="metal">Downtown Parking Footprint</h2>
         <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else.</p>
         <div class="btns"><a class="btn solid" href="projects/parking.html">Open case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
       </div>
+      <a class="cf-shot" href="https://terryboxuanxu.github.io/downtown-parking-footprint/#/stlouis/footprint" target="_blank" rel="noopener" aria-label="Open St. Louis in the Downtown Parking Footprint app">{browser("terryboxuanxu.github.io/downtown-parking-footprint", '<img src="assets/img2/parking-app.webp" alt="The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking">')}</a>
     </div>
   </div>
 </section>
@@ -249,7 +298,7 @@ spatial = f'''
   <details class="more-work archive" id="courses" data-tags="transport landuse data" data-tally="no">
     <summary><h3>Coursework archive</h3><span class="pm"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg></span></summary>
     <div class="archive-in">
-    <p class="muted" style="margin:0 0 30px;max-width:44em">Shorter analyses from Penn courses. Each card states the question and the answer; the full write-ups live on the course site.</p>
+    <p class="muted" style="margin:0 0 30px;max-width:44em">Shorter analyses from Penn courses. Each card states the question and the answer.</p>
     <div class="course-head rv" data-tags="landuse data" data-tally="no"><div><h3>MUSA 5080 · Public Policy Analytics</h3><p>Fall 2026 · R, tidycensus, sf · solo except the Chicago model (team)</p></div></div>
     <div class="show-grid" data-tags="landuse data" data-tally="no" style="margin-bottom:22px">
       <div class="rv">{browser("terryboxuanxu.github.io/MUSA-5080-portfolio", '<a href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener"><img src="assets/img2/ui-musa.webp" alt="MUSA 5080 course portfolio site" loading="lazy"></a>')}</div>
@@ -261,12 +310,11 @@ spatial = f'''
       <a class="note panel rv d2" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment6.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-parole.webp" alt="" loading="lazy"></div><div class="bd"><small>Algorithmic fairness</small><h4>Is a parole risk model fair if it ignores race?</h4><p>Leaving race out did not equalise errors. I compare thresholds for supervision versus reentry services.</p><span class="more">Read the analysis</span></div></a>
     </div>
     <div style="height:56px"></div>
-    <div class="course-head rv" data-tags="transport" data-tally="no"><div><h3>CPLN 5500 · Introduction to Transportation Planning</h3><p>Fall 2026 · Prof. Erick Guerra · Assignments 1–5 with Yogi Patnaik</p></div></div>
-    <div class="notes four" style="margin-bottom:56px" data-tags="transport" data-tally="no">
-      <div class="note panel rv" data-lb="cpln" data-full="assets/img2/intersection-travellers.webp" data-cap="Travellers per hour by mode, three count periods"><div class="im"><img src="assets/img2/walnut-37th.webp" alt="Walnut and 37th Street" loading="lazy" style="object-position:50% 72%"></div><div class="bd"><small>Field study</small><h4>Who actually uses Walnut &amp; 37th?</h4><p>Counts in three peaks (I counted vehicles). Cars are half of morning traffic, but by 5 PM about 79% of what moves through is on foot.</p><span class="more">See the chart</span></div></div>
-      <div class="note panel rv d1" data-lb="cpln" data-full="assets/img2/tia-speeds.webp" data-cap="Southwest highway peak speeds: today, with the office, and with one more lane"><div class="im"><img src="assets/img2/tia-speeds.webp" alt="" loading="lazy"></div><div class="bd"><small>Traffic impact analysis</small><h4>What does an 800,000 sq ft office do to the highways?</h4><p>About 1,000 new peak-hour trips. Two corridors drop from LOS D to E; the SW highway slows from 35 to 32 mph even though its grade stays F.</p><span class="more">See the chart</span></div></div>
-      <div class="note panel rv d2" data-lb="cpln" data-full="assets/img2/cba-npv.webp" data-cap="30-year NPV of the road project at 4% and 6% discount rates"><div class="im"><img src="assets/img2/cba-npv.webp" alt="" loading="lazy"></div><div class="bd"><small>Cost-benefit analysis</small><h4>Should the region build the road?</h4><p>NPV is +$31.3M at a 4% discount rate but −$10.7M at 6%. We recommended more evaluation before building.</p><span class="more">See the chart</span></div></div>
-      <div class="note panel rv d3" data-lb="cpln" data-full="assets/img2/hts-trips.webp" data-cap="Trips per person on the survey day, DVRPC household travel survey"><div class="im light"><img src="assets/img2/hts-trips.webp" alt="" loading="lazy"></div><div class="bd"><small>Household travel survey · R</small><h4>Who makes no trips at all?</h4><p>DVRPC survey data joined across household, person and trip tables to compare no-trip rates by income, age and race.</p><span class="more">See the chart</span></div></div>
+    <div class="course-head rv" data-tags="transport data" data-tally="no"><div><h3>CPLN 5500 · Introduction to Transportation Planning</h3><p>Fall 2026 · Prof. Erick Guerra · with Yogi Patnaik</p></div></div>
+    <div class="hts-grid" data-tags="transport data" data-tally="no" style="margin-bottom:56px">
+      <div class="panel hts-chart rv">{hts_chart()}</div>
+      <div class="note panel rv d1"><div class="bd"><small>Household travel survey · R · team</small><h4>Who drives, and who walks?</h4><p>A weighted analysis of the DVRPC household travel survey for the Philadelphia region, joining the household, person and trip tables. Below $10,000 a year, 28% of trips are by car and about two in three are on foot or by transit. From $50,000 up, cars carry more than 80%.</p>
+        <div class="hts-stats"><div><b>5.6M</b><span>residents represented</span></div><div><b>75 min</b><span>of travel per person per day</span></div><div><b>0.9%</b><span>of trips by bike</span></div></div></div></div>
     </div>
     </div>
   </details>
@@ -365,7 +413,7 @@ page("architecture.html", "Architecture · Terry Boxuan Xu",
 # =====================================================================
 # TOOLS (skills x projects matrix)
 # =====================================================================
-cols = ["Parking", "HeatScape", "Dusk Till Dawn", "Map Challenge", "Policy Analytics", "Transport Planning", "MediLink", "Studios"]
+cols = ["Parking", "HeatScape", "Dusk Till Dawn", "Map Challenge", "Policy Analytics", "Travel Survey", "MediLink", "Studios"]
 rows = [
     ("Analysis", None),
     ("Python", "pandas, GeoPandas", [1, 1, 0, 0, 0, 0, 0, 0]),
@@ -373,12 +421,12 @@ rows = [
     ("Spatial statistics", "MOE, confidence tests", [0, 0, 0, 0, 1, 0, 0, 0]),
     ("Machine learning", "U-Net, random forest, logistic", [1, 1, 0, 0, 1, 0, 0, 0]),
     ("Network routing", "OSMnx, Dijkstra", [0, 1, 0, 0, 0, 0, 0, 0]),
-    ("Transport methods", "LOS, trip generation, CBA", [0, 0, 0, 0, 0, 1, 0, 0]),
+    ("Survey weighting", "expansion weights, table joins", [0, 0, 0, 0, 0, 1, 0, 0]),
     ("Data sources", None),
-    ("Census · ACS · LODES", "", [1, 0, 0, 0, 1, 1, 0, 0]),
+    ("Census · ACS · LODES", "", [1, 0, 0, 0, 1, 0, 0, 0]),
     ("OpenStreetMap", "", [1, 1, 0, 1, 0, 0, 0, 0]),
     ("LiDAR · imagery", "USGS 3DEP, NAIP, Black Marble", [1, 1, 1, 0, 0, 0, 0, 0]),
-    ("Travel surveys · counts", "DVRPC, field counts", [0, 0, 0, 0, 0, 1, 0, 0]),
+    ("Travel surveys", "DVRPC household travel survey", [0, 0, 0, 0, 0, 1, 0, 0]),
     ("Communication", None),
     ("Web mapping", "MapLibre, WebGL, Leaflet", [1, 1, 1, 0, 0, 0, 0, 0]),
     ("Cartography", "ggplot2, ArcGIS", [1, 0, 1, 1, 1, 0, 0, 0]),
@@ -431,12 +479,12 @@ resume = f'''
     <h3>Spatial projects</h3><div class="cv-items">
       {item("Downtown Parking Footprint", "Web app · Python, U-Net (TensorFlow.js), MapLibre · solo", "Fall 2026", ["Measured surface parking in 50 U.S. downtowns with one job-density boundary rule: 13,346 lots, 5,407 acres.", "Screened each lot on size, core distance, transit access and surrounding density.", "Trained a U-Net on NAIP imagery (held-out IoU 0.32 vs 0.08 baseline) that proposed 983 unmapped lots, with a human review tool."])}
       {item("HeatScape", "Web app · OSMnx, USGS LiDAR, scikit-learn · MUSA 5500 · solo", "Fall 2026", ["Walking routes compared by minutes in direct sun across 20 U.S. city centres, on a 2 m shade grid every 15 minutes.", "Building heights from LiDAR, with missing heights predicted by a cross-validated random forest; routing runs in the browser."])}
-      {item("Transportation planning analyses", "CPLN 5500 · with Yogi Patnaik", "Fall 2026", ["Intersection counts, traffic impact and LOS analysis, 30-year cost-benefit analysis and NPV sensitivity, DVRPC household travel survey in R."])}
+      {item("Household travel survey analysis", "CPLN 5500 · R · with Yogi Patnaik", "Fall 2026", ["Weighted analysis of the DVRPC household travel survey: daily travel time, bicycle share and mode choice by household income."])}
       {item("Public policy analytics", "MUSA 5080 · R, tidycensus, sf", "Fall 2026", ["ACS reliability, poverty-change verification with confidence tests, house price prediction (team), and fairness of a parole risk model."])}
     </div>
 
     <h3>Experience</h3><div class="cv-items">
-      {item("Marketing Team Assistant", "International Student &amp; Scholar Services (ISSS), University of Pennsylvania", "2026 — present")}
+      {item("Marketing Team Assistant", "International Student &amp; Scholar Services (ISSS), University of Pennsylvania", "Nov 2026 — present", ["Graphic design for the International Center's marketing team."])}
       {item("Research Studio Assistant", "Directed Research, Syracuse University School of Architecture", "Jan — May 2026", ["Produced and coordinated studio publications; edited visual and graphic content.", "Photographed models, drawings and studio process for documentation."])}
       {item("Summer Intern", "WAY Studio, architecture &amp; interior design, Beijing", "May — Aug 2024", ["Worked on a nursing home and hospital, a hot spring hotel, a geology museum and a café at several stages.", "Joined client meetings and coordinated with consultants on revisions."])}
     </div>

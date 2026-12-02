@@ -60,9 +60,7 @@
       'St. Louis has 3.3 acres of surface parking for every 1,000 downtown jobs.',
       'Surface parking covers 20% of downtown Albuquerque, the highest share of 50 U.S. downtowns.',
       'Across 50 U.S. downtowns, 5,407 acres are surface parking lots.',
-      'At 5 PM, 79% of what moved through Walnut & 37th Street was on foot.',
-      'Raising the discount rate from 4% to 6% turned a road project’s NPV from +$31.3M to −$10.7M.',
-      'An 800,000 sq ft office adds about 1,000 peak-hour car trips to a city centre.',
+      'Around Philadelphia, households under $10,000 a year make 28% of their trips by car; from $50,000 up, more than 80%.',
       'A shaded walking route is often only a minute longer than the fastest one.'
     ];
     obs.textContent = facts[Math.floor(Math.random() * facts.length)];
@@ -105,7 +103,7 @@
   const seg = $('.seg');
   if (seg) {
     const pill = $('.pill', seg), btns = $$('button', seg), count = $('.filter-bar .count');
-    const place = (b) => { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; };
+    const place = (b) => { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; pill.style.top = b.offsetTop + 'px'; pill.style.height = b.offsetHeight + 'px'; };
     const apply = (tag) => {
       let shown = 0;
       $$('[data-tags]').forEach((el) => { const ok = tag === 'all' || el.dataset.tags.split(' ').includes(tag); el.classList.toggle('hide', !ok); if (ok && el.dataset.tally !== 'no') shown++; });
