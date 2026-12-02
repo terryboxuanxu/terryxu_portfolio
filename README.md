@@ -9,3 +9,4 @@ Plain HTML/CSS/JS, no build step needed to serve.
 - `assets/css/main.css` design system (dark metallic, Helvetica)
 - `assets/js/main.js` interactions (wheel, filters, flipbook, zoom, lightbox) · `assets/js/bg.js` contour + city-plan background
 - `assets/arch/<project>/NN.webp` spreads (`-s` small, `-z` zoom) · `assets/img2/` images · `assets/media/` previews · `assets/data/` background data
+- `tools/build_pages.py` regenerates every page (shared nav, background, footer); run `python3 tools/build_pages.py` after editing page content there

@@ -7,13 +7,13 @@
 <meta name="description" content="Web products and analyses on transportation, land use and the walking environment: Downtown Parking Footprint, HeatScape, Dusk Till Dawn, map challenge and coursework.">
 <meta property="og:title" content="Spatial Analytics · Terry Boxuan Xu">
 <meta property="og:description" content="Web products and analyses on transportation, land use and the walking environment: Downtown Parking Footprint, HeatScape, Dusk Till Dawn, map challenge and coursework.">
-<meta property="og:image" content="https://terbear15.github.io/assets/img2/og.jpg">
+<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="assets/img2/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/main.css?v=1795496767">
+<link rel="stylesheet" href="assets/css/main.css?v=1796231433">
 
 </head>
-<body data-root="">
+<body data-root="" data-av="1796231433">
 <div class="bg" aria-hidden="true"></div>
 <div class="cursor-light" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
@@ -28,6 +28,20 @@
   </div>
 </header>
 
+<section class="cover-wrap">
+  <div class="wrap">
+    <div class="cover-feature panel rv">
+      <img src="assets/img2/parking-cover.webp" alt="Surface parking lots in downtown St. Louis, drawn from the Downtown Parking Footprint app">
+      <div class="cf-in">
+        <span class="label">Featured · Web app · 50 U.S. downtowns</span>
+        <h2 class="metal">Downtown Parking Footprint</h2>
+        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else.</p>
+        <div class="btns"><a class="btn solid" href="projects/parking.html">Open case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="wrap">
   <div class="filter-bar">
     <div class="seg" role="tablist" aria-label="Filter by topic"><span class="pill"></span>
@@ -41,10 +55,10 @@
     <div class="show-head">
       <span class="idx rv">01</span>
       <div><h2 class="metal rv d1">Downtown Parking Footprint</h2><p class="rv d2">How much downtown land do U.S. cities give to surface parking, and which lots could become something else? A web app that measures every mapped lot in 50 downtowns, screens each one, and uses a U-Net model to find lots missing from OpenStreetMap.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Python</span><span class="chip">U-Net · TensorFlow.js</span><span class="chip">MapLibre</span><span class="chip">LODES · OSM · NAIP</span><span class="chip">Solo project</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terbear15.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="projects/parking.html">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="projects/parking.html">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
     </div>
     <div class="show-grid">
-      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terbear15.github.io/downtown-parking-footprint</span></div><video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-parking-intro.webp" src="assets/media/parking-preview.mp4"></video></div></div>
+      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terryboxuanxu.github.io/downtown-parking-footprint</span></div><video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-parking-intro.webp" src="assets/media/parking-preview.mp4"></video></div></div>
       <div class="show-side">
         <div class="shot rv d1" data-lb="parking" data-full="assets/img2/parking-grid.webp" data-cap="Lots in four downtowns, drawn from the app's data; brighter lots pass more screening checks"><img src="assets/img2/parking-grid.webp" alt="Surface parking lots in four downtowns" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
         <div class="shot rv d2" data-lb="parking" data-full="assets/img2/ui-parking-review.webp" data-cap="Review tool: a person accepts or rejects each AI detection"><img src="assets/img2/ui-parking-review.webp" alt="Detection review tool" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;object-position:30% 0"></div>
@@ -58,10 +72,10 @@
     <div class="show-head">
       <span class="idx rv">02</span>
       <div><h2 class="metal rv d1">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Building heights and tree crowns come from USGS LiDAR; a time-aware router picks the shadier way in summer and the sunnier one in winter, across twenty U.S. city centres.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terbear15.github.io/Ai-Urban-Heatscape/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="projects/heatscape.html">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="projects/heatscape.html">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
     </div>
     <div class="show-grid">
-      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terbear15.github.io/Ai-Urban-Heatscape/shade</span></div><video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-heat-route.webp" src="assets/media/heatscape-preview.mp4"></video></div></div>
+      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terryboxuanxu.github.io/Geospatial-Heatscape</span></div><video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-heat-route.webp" src="assets/media/heatscape-preview.mp4"></video></div></div>
       <div class="show-side">
         <div class="shot rv d1" data-lb="heat" data-full="assets/img2/ui-heat-home.webp" data-cap="Landing page"><img src="assets/img2/ui-heat-home.webp" alt="HeatScape landing page" loading="lazy"></div>
         <div class="shot rv d2" data-lb="heat" data-full="assets/img2/ui-heat-cities.webp" data-cap="City chooser: twenty U.S. city centres"><img src="assets/img2/ui-heat-cities.webp" alt="HeatScape city chooser" loading="lazy"></div>
@@ -75,11 +89,11 @@
     <div class="show-head">
       <span class="idx rv">03</span>
       <div><h2 class="metal rv d1">Dusk Till Dawn</h2><p class="rv d2">Two interactive WebGL maps about light. <b>Light / Dark</b> follows the terminator and NASA Black Marble city lights across the United States; <b>Flight in Light</b> flies New York to Tokyo on a globe that unfolds into flat projections as daylight moves along the route.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">WebGL</span><span class="chip">NASA Black Marble</span><span class="chip">Map projections</span><span class="chip">30 Day Map Challenge</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terbear15.github.io/30DayMapChallenge2026/day17-light-dark/" target="_blank" rel="noopener">Light / Dark <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="https://terbear15.github.io/30DayMapChallenge2026/day22-projections/" target="_blank" rel="noopener">Flight in Light <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/earth/index.html" target="_blank" rel="noopener">Light / Dark <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/flight/index.html" target="_blank" rel="noopener">Flight in Light <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
     </div>
-    <div class="show-grid" style="grid-template-columns:1fr 1fr">
-      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">30DayMapChallenge2026/day17-light-dark</span></div><img src="assets/img2/dtd-night.webp" alt="U.S. city lights at night" loading="lazy"></div></div>
-      <div class="rv d1"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">30DayMapChallenge2026/day22-projections</span></div><img src="assets/img2/dtd-flight.webp" alt="New York to Tokyo flight on a globe" loading="lazy" style="object-position:35% 50%"></div></div>
+    <div class="show-grid two">
+      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">30DayMapChallenge2026 · Light / Dark</span></div><img src="assets/img2/dtd-night.webp" alt="U.S. city lights at night" loading="lazy"></div></div>
+      <div class="rv d1"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">30DayMapChallenge2026 · Flight in Light</span></div><img src="assets/img2/dtd-flight.webp" alt="New York to Tokyo flight on a globe" loading="lazy" style="object-position:35% 50%"></div></div>
     </div>
   </article>
 
@@ -88,38 +102,36 @@
     <div class="show-head">
       <span class="idx rv">04</span>
       <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">One map a day through November 2026, mostly in R with ggplot2 and sf. A practice in finishing: every map has a question, a palette and a title.</p></div>
-      <div class="act rv d2"><a class="btn" href="https://github.com/terbear15/30DayMapChallenge2026" target="_blank" rel="noopener">All maps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+      <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/30DayMapChallenge2026" target="_blank" rel="noopener">All maps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
     </div>
     <div class="rail rv"><figure data-lb="maps" data-full="assets/img2/mapfull-day02.webp" data-cap="A way through Philly — Eight bus routes with stops near Weitzman, against the SEPTA network."><div class="im"><img src="assets/img2/map-day02.webp" alt="A way through Philly" loading="lazy"></div><figcaption><small>Day 02 · Lines</small><div>A way through Philly</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day05.webp" data-cap="The view from Twin Peaks — A terrain viewshed of San Francisco with two elevation profiles."><div class="im"><img src="assets/img2/map-day05.webp" alt="The view from Twin Peaks" loading="lazy"></div><figcaption><small>Day 05 · Sight</small><div>The view from Twin Peaks</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day04.webp" data-cap="Coffee, in good company — Manhattan's café clusters, with enlarged neighbourhood views."><div class="im"><img src="assets/img2/map-day04.webp" alt="Coffee, in good company" loading="lazy"></div><figcaption><small>Day 04 · Clusters</small><div>Coffee, in good company</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day03.webp" data-cap="A greener Philly — Park and recreation land in Philadelphia, grouped by area."><div class="im"><img src="assets/img2/map-day03.webp" alt="A greener Philly" loading="lazy"></div><figcaption><small>Day 03 · Polygons</small><div>A greener Philly</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day06.webp" data-cap="Capital of a young republic — John Hills's 1796 plan, annotated with the capital decade."><div class="im"><img src="assets/img2/map-day06.webp" alt="Capital of a young republic" loading="lazy"></div><figcaption><small>Day 06 · Vintage</small><div>Capital of a young republic</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day07.webp" data-cap="Philly / After Dark — A night-palette street map of central Philadelphia."><div class="im"><img src="assets/img2/map-day07.webp" alt="Philly / After Dark" loading="lazy"></div><figcaption><small>Day 07 · 10 minutes</small><div>Philly / After Dark</div></figcaption></figure><figure data-lb="maps" data-full="assets/img2/mapfull-day01.webp" data-cap="Hungry in Syracuse — Eight places to start a dinner out in Syracuse."><div class="im"><img src="assets/img2/map-day01.webp" alt="Hungry in Syracuse" loading="lazy"></div><figcaption><small>Day 01 · Points</small><div>Hungry in Syracuse</div></figcaption></figure></div>
   </article>
 
-  <!-- 05 Coursework -->
-  <article class="show" id="courses" data-tags="transport landuse data" data-count="no">
-    <div class="show-head">
-      <span class="idx rv">05</span>
-      <div><h2 class="metal rv d1">Coursework</h2><p class="rv d2">Shorter analyses from two Penn courses. Each card states the question and the answer; the full write-ups live on the course site.</p></div>
-      <div class="act rv d2"><a class="btn" href="https://terbear15.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener">Course site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+  <!-- Coursework archive (collapsed) -->
+  <details class="more-work archive" id="courses" data-tags="transport landuse data" data-tally="no">
+    <summary><h3>Coursework archive</h3><span class="pm"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg></span></summary>
+    <div class="archive-in">
+    <p class="muted" style="margin:0 0 30px;max-width:44em">Shorter analyses from Penn courses. Each card states the question and the answer; the full write-ups live on the course site.</p>
+    <div class="course-head rv" data-tags="landuse data" data-tally="no"><div><h3>MUSA 5080 · Public Policy Analytics</h3><p>Fall 2026 · R, tidycensus, sf · solo except the Chicago model (team)</p></div></div>
+    <div class="show-grid" data-tags="landuse data" data-tally="no" style="margin-bottom:22px">
+      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terryboxuanxu.github.io/MUSA-5080-portfolio</span></div><a href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener"><img src="assets/img2/ui-musa.webp" alt="MUSA 5080 course portfolio site" loading="lazy"></a></div></div>
+      <div class="note panel rv d1"><div class="bd"><small>About the course site</small><h4>A Quarto site of weekly notes and four policy analyses</h4><p>Built and published with Quarto on GitHub Pages. The cards below are the analyses I'd point a planner to first.</p><a class="more" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener">Visit the site</a></div></div>
     </div>
-
-    <div id="cpln" class="course-head rv" data-tags="transport"><div><h3>CPLN 5500 · Introduction to Transportation Planning</h3><p>Fall 2026 · Prof. Erick Guerra · Assignments 1–5 with Yogi Patnaik</p></div></div>
-    <div class="notes four" style="margin-bottom:56px" data-tags="transport" data-count="no">
+    <div class="notes" data-tags="landuse data" data-tally="no">
+      <a class="note panel rv" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment3.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-poverty.webp" alt="" loading="lazy"></div><div class="bd"><small>Verify the claim</small><h4>Did poverty really change in Philadelphia's tracts?</h4><p>Rebuilt a news story's data from ACS 2006–10 and 2013–17. At 90% confidence, 313 of 376 tracts show no detectable change.</p><span class="more">Read the analysis</span></div></a>
+      <a class="note panel rv d1" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment5.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-chicago.webp" alt="" loading="lazy"></div><div class="bd"><small>Prediction · team</small><h4>What predicts a Chicago house price?</h4><p>Location and crime features with a north/south term and 10-fold cross-validation, checked for errors across neighbourhoods.</p><span class="more">Read the analysis</span></div></a>
+      <a class="note panel rv d2" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment6.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-parole.webp" alt="" loading="lazy"></div><div class="bd"><small>Algorithmic fairness</small><h4>Is a parole risk model fair if it ignores race?</h4><p>Leaving race out did not equalise errors. I compare thresholds for supervision versus reentry services.</p><span class="more">Read the analysis</span></div></a>
+    </div>
+    <div style="height:56px"></div>
+    <div class="course-head rv" data-tags="transport" data-tally="no"><div><h3>CPLN 5500 · Introduction to Transportation Planning</h3><p>Fall 2026 · Prof. Erick Guerra · Assignments 1–5 with Yogi Patnaik</p></div></div>
+    <div class="notes four" style="margin-bottom:56px" data-tags="transport" data-tally="no">
       <div class="note panel rv" data-lb="cpln" data-full="assets/img2/intersection-travellers.webp" data-cap="Travellers per hour by mode, three count periods"><div class="im"><img src="assets/img2/walnut-37th.webp" alt="Walnut and 37th Street" loading="lazy" style="object-position:50% 72%"></div><div class="bd"><small>Field study</small><h4>Who actually uses Walnut &amp; 37th?</h4><p>Counts in three peaks (I counted vehicles). Cars are half of morning traffic, but by 5 PM about 79% of what moves through is on foot.</p><span class="more">See the chart</span></div></div>
       <div class="note panel rv d1" data-lb="cpln" data-full="assets/img2/tia-speeds.webp" data-cap="Southwest highway peak speeds: today, with the office, and with one more lane"><div class="im"><img src="assets/img2/tia-speeds.webp" alt="" loading="lazy"></div><div class="bd"><small>Traffic impact analysis</small><h4>What does an 800,000 sq ft office do to the highways?</h4><p>About 1,000 new peak-hour trips. Two corridors drop from LOS D to E; the SW highway slows from 35 to 32 mph even though its grade stays F.</p><span class="more">See the chart</span></div></div>
       <div class="note panel rv d2" data-lb="cpln" data-full="assets/img2/cba-npv.webp" data-cap="30-year NPV of the road project at 4% and 6% discount rates"><div class="im"><img src="assets/img2/cba-npv.webp" alt="" loading="lazy"></div><div class="bd"><small>Cost-benefit analysis</small><h4>Should the region build the road?</h4><p>NPV is +$31.3M at a 4% discount rate but −$10.7M at 6%. We recommended more evaluation before building.</p><span class="more">See the chart</span></div></div>
       <div class="note panel rv d3" data-lb="cpln" data-full="assets/img2/hts-trips.webp" data-cap="Trips per person on the survey day, DVRPC household travel survey"><div class="im light"><img src="assets/img2/hts-trips.webp" alt="" loading="lazy"></div><div class="bd"><small>Household travel survey · R</small><h4>Who makes no trips at all?</h4><p>DVRPC survey data joined across household, person and trip tables to compare no-trip rates by income, age and race.</p><span class="more">See the chart</span></div></div>
     </div>
-
-    <div class="course-head rv" data-tags="landuse data"><div><h3>MUSA 5080 · Public Policy Analytics</h3><p>Fall 2026 · R, tidycensus, sf · solo except the Chicago model (team)</p></div></div>
-    <div class="show-grid" data-tags="landuse data" data-count="no" style="margin-bottom:22px">
-      <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">terbear15.github.io/MUSA-5080-portfolio</span></div><a href="https://terbear15.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener"><img src="assets/img2/ui-musa.webp" alt="MUSA 5080 course portfolio site" loading="lazy"></a></div></div>
-      <div class="note panel rv d1"><div class="bd"><small>About the course site</small><h4>A Quarto site of weekly notes and four policy analyses</h4><p>Built and published with Quarto on GitHub Pages. The cards below are the analyses I'd point a planner to first.</p><a class="more" href="https://terbear15.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener">Visit the site</a></div></div>
     </div>
-    <div class="notes" data-tags="landuse data" data-count="no">
-      <a class="note panel rv" href="https://terbear15.github.io/MUSA-5080-portfolio/assignments/assignment3.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-poverty.webp" alt="" loading="lazy"></div><div class="bd"><small>Verify the claim</small><h4>Did poverty really change in Philadelphia's tracts?</h4><p>Rebuilt a news story's data from ACS 2006–10 and 2013–17. At 90% confidence, 313 of 376 tracts show no detectable change.</p><span class="more">Read the analysis</span></div></a>
-      <a class="note panel rv d1" href="https://terbear15.github.io/MUSA-5080-portfolio/assignments/assignment5.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-chicago.webp" alt="" loading="lazy"></div><div class="bd"><small>Prediction · team</small><h4>What predicts a Chicago house price?</h4><p>Location and crime features with a north/south term and 10-fold cross-validation, checked for errors across neighbourhoods.</p><span class="more">Read the analysis</span></div></a>
-      <a class="note panel rv d2" href="https://terbear15.github.io/MUSA-5080-portfolio/assignments/assignment6.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-parole.webp" alt="" loading="lazy"></div><div class="bd"><small>Algorithmic fairness</small><h4>Is a parole risk model fair if it ignores race?</h4><p>Leaving race out did not equalise errors. I compare thresholds for supervision versus reentry services.</p><span class="more">Read the analysis</span></div></a>
-    </div>
-  </article>
+  </details>
 </div>
 
 <div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
@@ -127,7 +139,7 @@
 </main>
 <footer><div class="wrap"><div class="obs"><b>Observation</b><span id="obs"></span></div><div>© 2026 Terry Boxuan Xu · Philadelphia</div></div></footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
-<script src="assets/js/bg.js?v=1795496767" defer></script>
-<script src="assets/js/main.js?v=1795496767" defer></script>
+<script src="assets/js/bg.js?v=1796231433" defer></script>
+<script src="assets/js/main.js?v=1796231433" defer></script>
 </body>
 </html>

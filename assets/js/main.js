@@ -22,7 +22,7 @@
   const onScroll = () => {
     const h = document.documentElement.scrollHeight - innerHeight;
     if (bar) bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
-    if (top) top.classList.toggle('show', scrollY > innerHeight * .8);
+    if (top) top.classList.toggle('is-visible', scrollY > innerHeight * .8);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   if (top) top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
@@ -51,7 +51,7 @@
     const f = (t) => { const p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 4); el.textContent = pre + (end * k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf; if (p < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   }), { threshold: .6 });
-  $$('[data-count]').forEach((el) => cio.observe(el));
+  $$('[data-count]').forEach((el) => { if (!isNaN(parseFloat(el.dataset.count))) cio.observe(el); });
 
   // ---------- Footer observation ----------
   const obs = $('#obs');
@@ -108,7 +108,7 @@
     const place = (b) => { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; };
     const apply = (tag) => {
       let shown = 0;
-      $$('[data-tags]').forEach((el) => { const ok = tag === 'all' || el.dataset.tags.split(' ').includes(tag); el.classList.toggle('hide', !ok); if (ok && el.dataset.count !== 'no') shown++; });
+      $$('[data-tags]').forEach((el) => { const ok = tag === 'all' || el.dataset.tags.split(' ').includes(tag); el.classList.toggle('hide', !ok); if (ok && el.dataset.tally !== 'no') shown++; });
       if (count) count.textContent = shown + (shown === 1 ? ' project' : ' projects');
       $$('.rv').forEach((el) => el.classList.add('in'));
     };
@@ -163,8 +163,9 @@
   if (book && window.BOOKS) {
     const spread = $('.spread', book), pg = $('.pg', spread), cnt = $('.cnt', book), title = $('.t', book), dots = $('.book-bottom', book);
     let pages = [], i = 0, busy = false, key = '';
-    const src = (p, hi) => `${ROOT}assets/arch/${key}/${String(p + 1).padStart(2, '0')}${hi ? '' : '-s'}.webp`;
-    const zsrc = (p) => `${ROOT}assets/arch/${key}/${String(p + 1).padStart(2, '0')}-z.webp`;
+    const AV = document.body.dataset.av || '1';
+    const src = (p, hi) => `${ROOT}assets/arch/${key}/${String(p + 1).padStart(2, '0')}${hi ? '' : '-s'}.webp?v=${AV}`;
+    const zsrc = (p) => `${ROOT}assets/arch/${key}/${String(p + 1).padStart(2, '0')}-z.webp?v=${AV}`;
     const pre = (p) => { if (p >= 0 && p < pages.length) { const im = new Image(); im.src = src(p); } };
     function paint() {
       pg.style.backgroundImage = `url(${src(i)}), url(${src(i, false)})`;
