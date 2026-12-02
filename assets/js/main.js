@@ -425,6 +425,7 @@
       const leaf = mk('div', 'leaf ' + (dir > 0 ? 'fwd' : 'back'));
       const fr = mk('div', 'face front'), bk = mk('div', 'face backf');
       fr.style.backgroundImage = bgOf(i); bk.style.backgroundImage = bgOf(j);
+      bk.style.opacity = 0;
       leaf.append(fr, bk);
       const under = mk('div', 'pg under');
       under.style.backgroundImage = bgOf(j);
@@ -432,11 +433,25 @@
       spread.append(under, leaf);
       return { leaf, under, dir, j };
     }
+    // GPUs draw an edge-on layer as a dark hairline at the spine, so neither face is shown within a degree of 90°
+    const EDGE = 1;
+    function faces(L, ang) { const a = Math.abs(ang); L.leaf.children[0].style.opacity = a < 90 - EDGE ? 1 : 0; L.leaf.children[1].style.opacity = a > 90 + EDGE ? 1 : 0; }
+    function faceFade(L, from, to, opts) {
+      const A = Math.abs(from), B = Math.abs(to), [fr, bk] = L.leaf.children;
+      if (Math.max(A, B) <= 90 - EDGE || Math.min(A, B) >= 90 + EDGE || A === B) { faces(L, to); return; }
+      const off = (ang) => Math.min(1, Math.max(0, (ang - A) / (B - A)));
+      const lo = off(90 - EDGE), hi = off(90 + EDGE);
+      const step = (v0, at, v1) => [{ opacity: v0, offset: 0 }, { opacity: v0, offset: at }, { opacity: v1, offset: at }, { opacity: v1, offset: 1 }];
+      fr.style.opacity = ''; bk.style.opacity = '';
+      fr.animate(A < B ? step(1, lo, 0) : step(0, lo, 1), opts);
+      bk.animate(A < B ? step(0, hi, 1) : step(1, hi, 0), opts);
+    }
     function finishLeaf(L, from, complete, dur) {
       const to = complete ? (L.dir > 0 ? -180 : 180) : 0;
       meta(complete ? L.j : i);
-      const a = L.leaf.animate([{ transform: `rotateY(${from}deg)` }, { transform: `rotateY(${to}deg)` }],
-        { duration: dur, easing: complete ? 'cubic-bezier(.45,.05,.25,1)' : EASE, fill: 'forwards' });
+      const opts = { duration: dur, easing: complete ? 'cubic-bezier(.45,.05,.25,1)' : EASE, fill: 'forwards' };
+      faceFade(L, from, to, opts);
+      const a = L.leaf.animate([{ transform: `rotateY(${from}deg)` }, { transform: `rotateY(${to}deg)` }], opts);
       return a.finished.catch(() => {}).then(() => {
         if (complete) { i = L.j; paint(); }
         L.leaf.remove(); L.under.remove(); busy = false;
@@ -472,7 +487,7 @@
       }
       const half = spread.clientWidth / 2, p = Math.max(0, Math.min(1, (drag.L.dir > 0 ? -dx : dx) / (half * 1.15)));
       drag.ang = p * 180 * (drag.L.dir > 0 ? -1 : 1);
-      drag.L.leaf.style.transform = `rotateY(${drag.ang}deg)`;
+      drag.L.leaf.style.transform = `rotateY(${drag.ang}deg)`; faces(drag.L, drag.ang);
       const now = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(1, now - drag.lt); drag.lx = e.clientX; drag.lt = now;
     });
     const endDrag = () => {
