@@ -18,7 +18,7 @@ def sig(prefix, cls="", anim=False):
 
 import time
 VER = str(int(time.time()))   # cache-buster for CSS/JS
-AV = "1796249950"             # cache-buster for architecture spreads (change only when the images change)
+AV = "1796251468"             # cache-buster for architecture spreads (change only when the images change)
 
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 EXT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg>'
@@ -373,7 +373,7 @@ arch = f'''
       <p class="sub">Care in Motion · St Mary's Hospital, Paddington, London</p>
       <div class="award">James A. Britton Memorial Award · Citation for Excellence in Design Research</div>
       <p>St Mary's Hospital reframed as a Program Bank: a permanent structure that stores, deploys and redistributes mobile healthcare pods, so capacity can move to where it is needed across Paddington.</p>
-      <div class="meta">With Adam Zhao and Andrew Zheng · Feedback from HOK<br>Research, site analysis, pod system, drawings, physical models</div>
+      <div class="meta">With Adam Zhao and Andrew Zheng<br>Instructor: Dr. Daekwon Park<br>In collaboration with HOK<br>Research, site analysis, pod system, drawings, physical models</div>
       <span class="btn solid open">Open project · 15 pages {ARROW}</span>
     </div>
   </article>
@@ -505,7 +505,7 @@ resume = f'''
     </div>
 
     <h3>Selected design</h3><div class="cv-items">
-      {item("MediLink · Fifth-Year Directed Research", "St Mary's Hospital, London · with Adam Zhao and Andrew Zheng · feedback from HOK", "Spring 2026")}
+      {item("MediLink · Fifth-Year Directed Research", "St Mary's Hospital, London · with Adam Zhao and Andrew Zheng · instructor Dr. Daekwon Park · in collaboration with HOK", "Spring 2026")}
       {item("Convergent Axis", "Xizhimen transit hub, Beijing · urban design", "2025")}
     </div>
 
