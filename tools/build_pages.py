@@ -23,6 +23,21 @@ AV = "1796231433"             # cache-buster for architecture spreads (change on
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 EXT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg>'
 
+# Runs before first paint: flags (reduced motion, cross-document View Transitions) and the shared-element
+# hand-off. A link with data-vt names its [data-vt-name] children only for the navigation it starts, so the
+# destination's matching element (named statically) morphs out of it; going back does the reverse.
+VT_HEAD = """<script>(function(){var d=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+if(rm)d.classList.add('rm');if('PageSwapEvent' in window&&!rm)d.classList.add('xvt');
+var last=null;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)last=a},true);
+function key(u){try{var p=new URL(u,location.href);return p.origin+p.pathname}catch(e){return''}}
+function mark(u,pref){var t=key(u),c=pref&&pref.hasAttribute('data-vt')&&key(pref.href)===t?[pref]:[].slice.call(document.querySelectorAll('a[data-vt]')).filter(function(a){return key(a.href)===t});
+if(!c.length)return null;var sel=c[0].getAttribute('data-vt'),ns=[].slice.call(sel?document.querySelectorAll(sel):c[0].querySelectorAll('[data-vt-name]'));
+ns.forEach(function(n){n.style.viewTransitionName=n.getAttribute('data-vt-name')});return function(){ns.forEach(function(n){n.style.viewTransitionName=''})}}
+addEventListener('pageswap',function(e){if(!e.viewTransition)return;d.classList.add('vt-nav');if(e.activation&&e.activation.entry)mark(e.activation.entry.url,last)});
+addEventListener('pagereveal',function(e){if(!e.viewTransition){d.classList.remove('vt-nav');return}d.classList.add('vt-nav');var off=function(){d.classList.remove('vt-nav')};e.viewTransition.finished.then(off,off);
+var f=window.navigation&&navigation.activation&&navigation.activation.from;if(!f)return;var c=mark(f.url,null);if(c)e.viewTransition.finished.then(c,c)});
+})();</script>"""
+
 def page(path, title, desc, body, active="", plans=True, extra_head=""):
     depth = path.count("/")
     R = "../" * depth
@@ -42,6 +57,7 @@ def page(path, title, desc, body, active="", plans=True, extra_head=""):
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="{R}assets/img2/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{R}assets/css/main.css?v={VER}">
+{VT_HEAD}
 {extra_head}
 </head>
 <body data-root="{R}" data-av="{AV}">
@@ -55,6 +71,7 @@ def page(path, title, desc, body, active="", plans=True, extra_head=""):
 <footer><div class="wrap"><div class="obs"><b>Observation</b><span id="obs"></span></div><div>© 2026 Terry Boxuan Xu · Philadelphia</div></div></footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
 <script src="{R}assets/js/bg.js?v={VER}" defer></script>
+<script src="{R}assets/vendor/lenis-1.3.8.min.js" defer></script>
 <script src="{R}assets/js/main.js?v={VER}" defer></script>
 </body>
 </html>
@@ -115,13 +132,16 @@ def hts_chart():
 # HOME
 # =====================================================================
 wheel_items = [
-    ("projects/parking.html", '<img src="assets/img2/ui-parking-intro.webp" alt="Downtown Parking Footprint app">', "Spatial · AI · 50 cities", "Downtown Parking Footprint", "Web app"),
+    ("projects/parking.html", '<img src="assets/img2/parking-app.webp" alt="Downtown Parking Footprint app showing St. Louis">', "Spatial · AI · 50 cities", "Downtown Parking Footprint", "Web app"),
     ("projects/heatscape.html", '<video muted loop playsinline preload="metadata" poster="assets/img2/ui-heat-home.webp" src="assets/media/heatscape-preview.mp4"></video>', "Spatial · Pedestrian routing", "HeatScape", "Web app"),
     ("architecture.html#medilink", '<img src="assets/img2/cover-medilink.webp" alt="MediLink exterior render">', "Architecture · Directed research", "MediLink", "Award"),
     ("spatial.html#dusk", '<img src="assets/img2/dtd-flight.webp" alt="Flight in Light globe">', "Cartography · WebGL", "Dusk Till Dawn", "Interactive"),
     ("architecture.html#convergent", '<img src="assets/img2/cover-convergent.webp" alt="Convergent Axis render">', "Architecture · Transit hub", "Convergent Axis", "Beijing"),
 ]
-wheel = "".join(f'<a class="w-item" href="{h}">{m}<div class="w-cap"><div><small>{k}</small><b>{t}</b></div><span>{s} {ARROW}</span></div></a>' for h, m, k, t, s in wheel_items)
+def _vt(h):
+    slug = h.split("/")[-1].split(".")[0] if h.startswith("projects/") else ""
+    return (' data-vt', f' data-vt-name="vt-{slug}"') if slug else ("", "")
+wheel = "".join(f'<a class="w-item" href="{h}"{_vt(h)[0]}>{m}<div class="w-cap"><div><small>{k}</small><b{_vt(h)[1]}>{t}</b></div><span>{s} {ARROW}</span></div></a>' for h, m, k, t, s in wheel_items)
 
 cities = json.load(open(SITE + "assets/data/cities-lived.json"))
 pins = "".join(f'<div class="pin{" now below" if c["name"] == "Philadelphia" else ""}" style="left:{c["x"]*100:.2f}%;top:{c["y"]*100:.2f}%"><i></i><span>{c["name"]}</span></div>' for c in cities)
@@ -220,9 +240,9 @@ spatial = f'''
     <div class="cover-feature panel rv">
       <div class="cf-in">
         <span class="label">Featured · Web app · 50 U.S. downtowns</span>
-        <h2 class="metal">Downtown Parking Footprint</h2>
+        <h2 class="metal" id="cover-title" data-vt-name="vt-parking">Downtown Parking Footprint</h2>
         <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else.</p>
-        <div class="btns"><a class="btn solid" href="projects/parking.html">Open case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
+        <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title">Open case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
       </div>
       <a class="cf-shot" href="https://terryboxuanxu.github.io/downtown-parking-footprint/#/stlouis/footprint" target="_blank" rel="noopener" aria-label="Open St. Louis in the Downtown Parking Footprint app">{browser("terryboxuanxu.github.io/downtown-parking-footprint", '<img src="assets/img2/parking-app.webp" alt="The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking">')}</a>
     </div>
@@ -241,8 +261,8 @@ spatial = f'''
   <article class="show" id="parking" data-tags="landuse data transport">
     <div class="show-head">
       <span class="idx rv">01</span>
-      <div><h2 class="metal rv d1">Downtown Parking Footprint</h2><p class="rv d2">How much downtown land do U.S. cities give to surface parking, and which lots could become something else? A web app that measures every mapped lot in 50 downtowns, screens each one, and uses a U-Net model to find lots missing from OpenStreetMap.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Python</span><span class="chip">U-Net · TensorFlow.js</span><span class="chip">MapLibre</span><span class="chip">LODES · OSM · NAIP</span><span class="chip">Solo project</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a><a class="btn" href="projects/parking.html">Case study {ARROW}</a></div>
+      <div><h2 class="metal rv d1" id="t-parking" data-vt-name="vt-parking">Downtown Parking Footprint</h2><p class="rv d2">How much downtown land do U.S. cities give to surface parking, and which lots could become something else? A web app that measures every mapped lot in 50 downtowns, screens each one, and uses a U-Net model to find lots missing from OpenStreetMap.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Python</span><span class="chip">U-Net · TensorFlow.js</span><span class="chip">MapLibre</span><span class="chip">LODES · OSM · NAIP</span><span class="chip">Solo project</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a><a class="btn" href="projects/parking.html" data-vt="#t-parking">Case study {ARROW}</a></div>
     </div>
     <div class="show-grid">
       <div class="rv">{browser("terryboxuanxu.github.io/downtown-parking-footprint", '<video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-parking-intro.webp" src="assets/media/parking-preview.mp4"></video>')}</div>
@@ -258,8 +278,8 @@ spatial = f'''
   <article class="show" id="heatscape" data-tags="transport data">
     <div class="show-head">
       <span class="idx rv">02</span>
-      <div><h2 class="metal rv d1">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Building heights and tree crowns come from USGS LiDAR; a time-aware router picks the shadier way in summer and the sunnier one in winter, across twenty U.S. city centres.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app {EXT}</a><a class="btn" href="projects/heatscape.html">Case study {ARROW}</a></div>
+      <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Building heights and tree crowns come from USGS LiDAR; a time-aware router picks the shadier way in summer and the sunnier one in winter, across twenty U.S. city centres.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app {EXT}</a><a class="btn" href="projects/heatscape.html" data-vt="#t-heatscape">Case study {ARROW}</a></div>
     </div>
     <div class="show-grid">
       <div class="rv">{browser("terryboxuanxu.github.io/Geospatial-Heatscape", '<video data-auto muted loop playsinline preload="metadata" poster="assets/img2/ui-heat-route.webp" src="assets/media/heatscape-preview.mp4"></video>')}</div>
@@ -350,7 +370,7 @@ arch = f'''
   <div class="wrap">
     <span class="label rv">02 · Architecture</span>
     <h1 class="display"><span class="rv-line"><span class="metal">Buildings as</span></span><span class="rv-line"><span class="metal"><b>systems.</b></span></span></h1>
-    <p class="lead rv d2">Selected work from five years of architecture at Syracuse and a summer at WAY Studio in Beijing. Open a project to page through it: click the right edge or use the arrow keys to turn the page, double-click to zoom in.</p>
+    <p class="lead rv d2">Selected work from five years of architecture at Syracuse and a summer at WAY Studio in Beijing. Open a project to page through it: drag the page, click its edge or use the arrow keys, and double-click to zoom in.</p>
   </div>
 </header>
 
@@ -399,9 +419,9 @@ arch = f'''
 </div>
 
 <div class="book" role="dialog" aria-modal="true" aria-label="Project viewer">
-  <div class="book-top"><div class="t"></div><div class="r"><span class="cnt"></span><button class="ib b-zoom" aria-label="Zoom"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5v4M5 7h4"/></svg></button><button class="ib b-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
+  <div class="book-top"><div class="t"></div><div class="r"><span class="cnt"></span><button class="ib b-full" aria-label="Full screen" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button><button class="ib b-zoom" aria-label="Zoom"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5v4M5 7h4"/></svg></button><button class="ib b-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
   <div class="stage"><div class="spread"><div class="pg"></div><div class="hot l" title="Previous"></div><div class="hot r" title="Next"></div></div></div>
-  <div class="hint">← → to turn · double-click to zoom</div>
+  <div class="hint">Drag or ← → to turn · double-click to zoom</div>
   <div class="book-bottom"></div>
 </div>
 <div class="zoom"><div class="z-ui"><button class="ib z-out" aria-label="Zoom out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h8"/></svg></button><button class="ib z-in" aria-label="Zoom in"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4v8M4 8h8"/></svg></button><button class="ib z-close" aria-label="Close zoom"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><img alt="Full resolution spread"><div class="z-hint">Scroll to zoom · drag to move</div></div>
@@ -525,13 +545,13 @@ def case(path, name, lead, meta, toc, body, nxt, tags):
     b = f'''
 <header class="case-hero"><div class="wrap">
   <a class="label rv" href="../spatial.html">← Spatial work</a>
-  <h1 class="metal rv d1">{name}</h1>
+  <h1 class="metal" style="view-transition-name:vt-{path.split('/')[-1].split('.')[0]}">{name}</h1>
   <p class="lead rv d2">{lead}</p>
   <div class="chips rv d3">{"".join(f'<span class="chip">{x}</span>' for x in tags)}</div>
   <div class="case-meta rv d3">{m}</div>
 </div></header>
 <div class="wrap"><div class="case-body"><aside class="toc">{t}</aside><article class="prose">{body}</article></div>
-<a class="next-case" href="{nxt[0]}"><div><small>Next</small><b class="metal">{nxt[1]}</b></div><span class="ib">{ARROW}</span></a></div>
+<a class="next-case" href="{nxt[0]}" data-vt><div><small>Next</small><b class="metal" data-vt-name="vt-{nxt[0].split('/')[-1].split('.')[0]}">{nxt[1]}</b></div><span class="ib">{ARROW}</span></a></div>
 '''
     page(path, f"{name} · Terry Boxuan Xu", lead, b, "spatial", plans=False)
 

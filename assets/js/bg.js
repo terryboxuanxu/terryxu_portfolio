@@ -1,12 +1,17 @@
 // Background: pure topographic contours, drawn once as smooth curves.
-// A soft, slow "breathing" glow is a CSS opacity animation on a second layer,
-// so nothing is redrawn per frame (no flicker).
+// The soft "breathing" glow is a CSS opacity animation on a second layer (nothing is redrawn per frame, so
+// nothing flickers). Its phase follows the clock, so it carries on unbroken from page to page.
+// A very slow parallax (5% of scroll) moves the drawn layer with transform only.
 (function () {
   const host = document.querySelector('.bg');
   if (!host) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  const mk = (cls) => { const c = document.createElement('canvas'); if (cls) c.className = cls; host.appendChild(c); return c; };
+  const PAR = 0.05, EXTRA = reduce ? 0 : 260; // px of extra height the parallax can travel
+  const layer = document.createElement('div'); layer.className = 'bg-layer'; host.appendChild(layer);
+  const mk = (cls) => { const c = document.createElement('canvas'); if (cls) c.className = cls; layer.appendChild(c); return c; };
   const base = mk(''), glow = mk('glow');
+  glow.style.animationDelay = -(Date.now() % 14000) + 'ms';
 
   // smooth value noise (fixed seed so every page shares the same terrain)
   const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7 + 7.31) * 43758.5453; return s - Math.floor(s); };
@@ -54,8 +59,7 @@
           seen.add(cur); line.push(pts.get(cur));
           cur = adj.get(cur).find((n) => !seen.has(n));
         }
-        // close loops
-        if (line.length > 2 && adj.get(s).length === 2) line.push(pts.get(s));
+        if (line.length > 2 && adj.get(s).length === 2) line.push(pts.get(s)); // close loops
         if (line.length > 6) paths.push(line);
       };
       for (const k of adj.keys()) if (adj.get(k).length === 1 && !seen.has(k)) walk(k); // open chains first
@@ -89,16 +93,34 @@
   }
 
   let W = 0, H = 0;
-  function size(c) { c.width = W * DPR; c.height = H * DPR; const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return x; }
+  function size(c) {
+    c.width = W * DPR; c.height = H * DPR; c.style.width = W + 'px'; c.style.height = H + 'px';
+    const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return x;
+  }
   function draw() {
-    // Draw once at a fixed, generous size so resizing or mobile URL-bar changes never re-shuffle lines.
-    W = Math.max(innerWidth, 1280); H = Math.max(innerHeight, 800);
+    // Drawn once at a generous fixed size and cropped (never stretched), so resizing or a phone's
+    // URL bar never re-shuffles or squashes the lines.
+    W = Math.max(innerWidth, 1280); H = Math.max(innerHeight, 800) + EXTRA;
     const paths = contourPaths(W, H);
     stroke(size(base), paths, 'rgba(214,222,234,.085)', 1);
     const g = size(glow); g.shadowColor = 'rgba(200,222,255,.8)'; g.shadowBlur = 8;
     stroke(g, paths, 'rgba(225,236,255,.22)', 1);
+    host.classList.add('drawn');
   }
   draw();
-  let rw = innerWidth, rt;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - rw) > 200) { rw = innerWidth; draw(); } }, 300); });
+  let rw = innerWidth, rh = innerHeight, rt;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => { if (Math.abs(innerWidth - rw) > 200 || innerHeight - rh > 200) { rw = innerWidth; rh = innerHeight; draw(); } }, 300);
+  });
+
+  // parallax: called from main.js on each scroll frame
+  if (!reduce) {
+    let last = -1;
+    window.__bgParallax = (y) => {
+      const t = Math.round(Math.min(y * PAR, EXTRA) * 2) / 2;
+      if (t !== last) { last = t; layer.style.transform = `translate3d(0, ${-t}px, 0)`; }
+    };
+    window.__bgParallax(scrollY);
+  }
 })();
