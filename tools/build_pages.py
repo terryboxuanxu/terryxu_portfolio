@@ -81,7 +81,7 @@ def page(path, title, desc, body, active="", plans=True, extra_head=""):
     print("wrote", path, len(html))
 
 def browser(url, inner):
-    return f'<div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">{url}</span></div>{inner}</div>'
+    return f'<div class="browser">{inner}</div>'  # no fake address bar over app screenshots
 
 # Weighted share of trips by household income, DVRPC household travel survey (CPLN 5500 Assignment 5).
 # Recomputed from the public trip and household tables with CompositeWeight; walk + transit includes school bus.
@@ -286,11 +286,11 @@ spatial = f'''
     <div class="show-head">
       <span class="idx rv">03</span>
       <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">Two interactive WebGL maps about light. <b>Light / Dark</b> follows the terminator and NASA Black Marble city lights across North America, Europe and East Asia; <b>Flight in Light</b> flies any nonstop route on a globe that unfolds into flat projections as daylight moves along it.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">WebGL</span><span class="chip">NASA Black Marble</span><span class="chip">Map projections</span><span class="chip">30 Day Map Challenge</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/earth/index.html" target="_blank" rel="noopener">Open it {EXT}</a></div>
+      <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/earth/index.html#earth" target="_blank" rel="noopener">Open it {EXT}</a></div>
     </div>
     <div class="show-grid two">
-      <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Light / Dark demo">{browser("30DayMapChallenge2026 · Light / Dark", pv("dtd-night.webp", "dusk-lightdark-preview.mp4", "City lights across North America at night"))}</a>
-      <a class="rv d1" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Flight in Light demo">{browser("30DayMapChallenge2026 · Flight in Light", pv("dtd-flight.webp", "dusk-flight-preview.mp4", "New York to Tokyo flight on a globe"))}</a>
+      <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Light / Dark demo">{browser("Dusk Till Dawn · Light / Dark", pv("dtd-night.webp", "dusk-lightdark-preview.mp4", "City lights across North America at night"))}</a>
+      <a class="rv d1" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Flight in Light demo">{browser("Dusk Till Dawn · Flight in Light", pv("dtd-flight.webp", "dusk-flight-preview.mp4", "New York to Tokyo flight on a globe"))}</a>
     </div>
   </article>
 
@@ -299,7 +299,7 @@ spatial = f'''
     <div class="show-head">
       <span class="idx rv">04</span>
       <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">The 2026 #30DayMapChallenge with the MUSA community: static maps in R with ggplot2 and sf, plus the interactive Dusk Till Dawn pages. A practice in finishing: every map has a question, a palette and a title.</p></div>
-      <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/30DayMapChallenge2026" target="_blank" rel="noopener">All maps and code {EXT}</a></div>
+      <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/dusk-till-dawn" target="_blank" rel="noopener">All maps and code {EXT}</a></div>
     </div>
     <div class="gallery">{gallery}</div>
   </article>
@@ -545,7 +545,7 @@ def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt):
         live_html = f'''
 <section class="cx-live" id="live"><div class="wrap">
   <div class="sec-head"><div><span class="label rv">Try it live</span><h2 class="h2 rv d1">The real thing,<br>right here.</h2></div><p class="rv d2">{live["note"]}</p></div>
-  <div class="browser rv"><div class="bar"><i></i><i></i><i></i><span class="url">{live["url"]}</span></div>
+  <div class="browser rv">
     <button class="cx-load" data-embed="{app}" style="background-image:url(../assets/img2/{demo["poster"]})"><div><span class="btn solid">Load the live app here {ARROW}</span><small>{live["size"]}</small></div></button></div>
 </div></section>'''
     b = f'''
@@ -565,7 +565,7 @@ def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt):
   <div class="sec-head"><div><span class="label rv">Guided demo</span><h2 class="h2 rv d1">See it work.</h2></div><p class="rv d2">Scroll through the steps and the recording follows; click a step to replay it, or play the whole demo. Recorded in the live app.</p></div>
   <div class="cx-scrolly">
     <ol class="cx-steps">{st}</ol>
-    <div class="cx-stage"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">{demo["url"]}</span></div>
+    <div class="cx-stage"><div class="browser">
       <video muted playsinline preload="metadata" poster="../assets/img2/{demo["poster"]}" src="../assets/media/{demo["video"]}"></video>
       <div class="cx-ctl"><button class="play" type="button" aria-label="Play the demo">{PLAY}</button><span class="cap"></span><div class="bar" role="presentation"><i></i></div><span class="t">0:00</span></div></div></div>
   </div>
@@ -683,8 +683,8 @@ if os.path.exists(SITE + "tools/demo-steps/dusk.json"):
          "Two WebGL maps about light: daylight and city lights moving across three regions, and a flight from New York to Tokyo that follows the daylight and unfolds from a globe into a flat map.",
          [("3", "regions with local clocks"), ("2", "interactive maps"), ("3", "views: globe, gnomonic, Mercator")],
          [("Year", "Nov 2026"), ("Context", "30 Day Map Challenge"), ("Role", "Solo"), ("Stack", "WebGL · NASA imagery")],
-         "https://terryboxuanxu.github.io/30DayMapChallenge2026/travel/earth/index.html",
-         dict(video="dusk-demo.mp4", poster="dusk-demo.webp", hero="dusk-hero.webp", url="terryboxuanxu.github.io/30DayMapChallenge2026/travel",
+         "https://terryboxuanxu.github.io/dusk-till-dawn/earth/index.html#earth",
+         dict(video="dusk-demo.mp4", poster="dusk-demo.webp", hero="dusk-hero.webp", url="terryboxuanxu.github.io/dusk-till-dawn",
               notes=["Satellite daylight and NASA Black Marble night lights over North America, with clocks for each time zone.",
                      "The terminator follows the real sun for the chosen day; cities light up as it passes over them.",
                      "Flight in Light works for any nonstop route in its airport catalogue. Here: JFK to Tokyo Haneda.",
