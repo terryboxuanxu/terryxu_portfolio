@@ -1,45 +1,45 @@
 {
- "duration": 46.2,
+ "duration": 34.7,
  "steps": [
   {
    "n": "01",
    "text": "How much of each U.S. downtown is surface parking?",
-   "at": 0.0
+   "at": 0
   },
   {
    "n": "02",
-   "text": "50 downtowns, measured lot by lot from OpenStreetMap",
-   "at": 4.64
+   "text": "50 downtowns, one job-density rule, measured lot by lot",
+   "at": 3.8
   },
   {
    "n": "03",
-   "text": "St. Louis: 17.9% of downtown land is surface parking, 3rd of 50",
-   "at": 9.76
+   "text": "St. Louis: 17.9% of downtown, 3rd of 50; 27.2% by the Parking Reform Network method",
+   "at": 8.3
   },
   {
    "n": "04",
-   "text": "Show only the lots larger than 2 acres",
-   "at": 15.77
+   "text": "Only the lots larger than 2 acres",
+   "at": 12.3
   },
   {
    "n": "05",
-   "text": "AI found 7 lots missing from OpenStreetMap; a person checked each",
-   "at": 19.86
+   "text": "7 lots missing from OpenStreetMap, found by AI and checked by a person",
+   "at": 15.7
   },
   {
    "n": "06",
-   "text": "Screen every lot: size, distance to the core, transit, density",
-   "at": 25.29
+   "text": "Screen every lot: size, core distance, transit, density",
+   "at": 20.2
   },
   {
    "n": "07",
    "text": "Each lot opens a card with its measurements and checks",
-   "at": 32.95
+   "at": 25.9
   },
   {
    "n": "08",
-   "text": "Back to all 50 cities",
-   "at": 41.56
+   "text": "Back to all 50 downtowns",
+   "at": 30.9
   }
  ]
 }

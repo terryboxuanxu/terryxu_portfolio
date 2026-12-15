@@ -1,30 +1,35 @@
 {
- "duration": 35.37,
+ "duration": 43.93,
  "steps": [
   {
    "n": "01",
-   "text": "Light / Dark: daylight and city lights over North America",
-   "at": 0.0
+   "text": "Pick a trip: New York to Tokyo",
+   "at": 0
   },
   {
    "n": "02",
-   "text": "Drag the clock: the terminator sweeps west and the cities light up",
-   "at": 3.11
+   "text": "Compare departure times by the light outside the window",
+   "at": 8.53
   },
   {
    "n": "03",
-   "text": "Flight in Light: pick any nonstop route",
-   "at": 9.54
+   "text": "07:00: sunrise on the left, seat 43A",
+   "at": 14.83
   },
   {
    "n": "04",
-   "text": "Fly it: New York to Tokyo through daylight and night",
-   "at": 20.45
+   "text": "The aircraft flown on this route, in its airline\u2019s livery",
+   "at": 18.83
   },
   {
    "n": "05",
-   "text": "Unfold the globe into a flat map: gnomonic, then Mercator",
-   "at": 26.27
+   "text": "Walk the 3D cabin to the seat",
+   "at": 22.93
+  },
+  {
+   "n": "06",
+   "text": "Look out the window from seat 43A at sunrise",
+   "at": 30.33
   }
  ]
 }
