@@ -1,0 +1,40 @@
+{
+ "duration": 35.84,
+ "steps": [
+  {
+   "n": "01",
+   "text": "A daily page: one word, one statue, one line to start the day",
+   "at": 0
+  },
+  {
+   "n": "02",
+   "text": "To-do: due dates, priorities and progress for the day",
+   "at": 4.6
+  },
+  {
+   "n": "03",
+   "text": "Finances: income, spending and net for the month, by category",
+   "at": 9.3
+  },
+  {
+   "n": "04",
+   "text": "Ctrl+K: jump anywhere, or add a record without leaving the keyboard",
+   "at": 13.3
+  },
+  {
+   "n": "05",
+   "text": "The iOS companion: the same system, redrawn for one hand",
+   "at": 17.97
+  },
+  {
+   "n": "06",
+   "text": "Tabs for tasks, body and money; the centre button adds anything",
+   "at": 22.47
+  },
+  {
+   "n": "07",
+   "text": "A new transaction in one sheet, from any tab",
+   "at": 28.67
+  }
+ ]
+}
