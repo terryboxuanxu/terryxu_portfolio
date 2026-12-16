@@ -1,30 +1,35 @@
 {
- "duration": 34.97,
+ "duration": 32.3,
  "steps": [
   {
    "n": "01",
-   "text": "Chicago: shade from LiDAR building heights and tree crowns",
-   "at": 0.0
+   "text": "Thirty downtowns, one walking map each",
+   "at": 0
   },
   {
    "n": "02",
-   "text": "Pick where you start and where you are going",
-   "at": 3.49
+   "text": "Chicago: the Loop to Navy Pier, with 93,671 LiDAR tree crowns",
+   "at": 6.7
   },
   {
    "n": "03",
-   "text": "Compare the shortest walk with the shadiest one",
-   "at": 10.86
+   "text": "Union Station to Cloud Gate",
+   "at": 9.2
   },
   {
    "n": "04",
-   "text": "Drag the time of day: the shade and the routes follow the sun",
-   "at": 17.77
+   "text": "3 PM in July: 4.3 fewer minutes in direct sun for 6 seconds more walking",
+   "at": 15.7
   },
   {
    "n": "05",
-   "text": "Winter flips the goal: find the sunnier way",
-   "at": 25.11
+   "text": "Change the departure time and the shadows move with the sun",
+   "at": 21.4
+  },
+  {
+   "n": "06",
+   "text": "Winter flips the goal: the sunniest route",
+   "at": 25.7
   }
  ]
 }

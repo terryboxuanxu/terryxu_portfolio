@@ -41,7 +41,7 @@ var f=window.navigation&&navigation.activation&&navigation.activation.from;if(!f
 def page(path, title, desc, body, active="", plans=True, extra_head=""):
     depth = path.count("/")
     R = "../" * depth
-    nav_items = [("index.html", "Home", "home"), ("spatial.html", "Spatial", "spatial"), ("architecture.html", "Architecture", "arch"),
+    nav_items = [("index.html", "Home", "home"), ("spatial.html", "Spatial", "spatial"), ("products.html", "Products", "products"), ("architecture.html", "Architecture", "arch"),
                  ("tools.html", "Tools", "tools"), ("resume.html", "Résumé", "resume")]
     nav = "".join(f'<a class="link{" active" if k == active else ""}{" hide-sm" if k in ("tools",) else ""}" href="{R}{h}">{t}</a>' for h, t, k in nav_items)
     html = f'''<!DOCTYPE html>
@@ -134,8 +134,10 @@ def hts_chart():
 wheel_items = [
     ("projects/parking.html", '<img src="assets/img2/parking-app.webp" alt="Downtown Parking Footprint app showing St. Louis">', "Spatial · AI · 50 cities", "Downtown Parking Footprint", "Web app"),
     ("projects/heatscape.html", '<video muted loop playsinline preload="metadata" poster="assets/img2/heatscape-demo.webp" src="assets/media/heatscape-preview.mp4"></video>', "Spatial · Pedestrian routing", "HeatScape", "Web app"),
-    ("architecture.html#medilink", '<img src="assets/img2/cover-medilink.webp" alt="MediLink exterior render">', "Architecture · Directed research", "MediLink", "Award"),
-    ("projects/dusk.html", '<img src="assets/img2/dtd-flight.webp" alt="Flight in Light globe">', "Cartography · WebGL", "Dusk Till Dawn", "Interactive"),
+    ("projects/marketglass.html", '<img src="assets/img2/marketglass-demo.webp" alt="MarketGlass historical replay with a paper buy of NVIDIA">', "Product · Paper trading", "MarketGlass", "Web app"),
+    ("architecture.html#medilink", '<img src="assets/img2/cover-medilink.webp" alt="MediLink exterior render">', "Architecture · Directed research", "MediLink", "Nominated"),
+    ("projects/dusk.html", '<img src="assets/img2/dusk-cabin.webp" alt="Dusk Till Dawn: the 3D cabin of a Boeing 787-9 at sunrise">', "Cartography · 3D · Flights", "Dusk Till Dawn", "Web app"),
+    ("projects/nocturne.html", '<img src="assets/img2/noc-ios3.webp" alt="Nocturne iOS companion app design frames">', "Product · UI design", "Nocturne", "Design"),
     ("architecture.html#convergent", '<img src="assets/img2/cover-convergent.webp" alt="Convergent Axis render">', "Architecture · Transit hub", "Convergent Axis", "Beijing"),
 ]
 def _vt(h):
@@ -153,8 +155,8 @@ home = f'''
       <div class="rv">{sig("h", "", anim=True)}</div>
       <span class="label rv d1">Urban spatial analytics · Architecture</span>
       <h1 class="display"><span class="rv-line"><span class="metal">Decoding cities</span></span><span class="rv-line"><span class="metal">through <b>data</b></span></span><span class="rv-line"><span class="metal">and <b>design.</b></span></span></h1>
-      <p class="lead rv d2">I'm Terry Boxuan Xu, a Master of Urban Spatial Analytics student at the University of Pennsylvania, trained first as an architect. I build web tools and analyses about how cities move, park and shade, and I still design buildings.</p>
-      <div class="btns rv d3"><a class="btn solid" href="spatial.html">Spatial work {ARROW}</a><a class="btn" href="architecture.html">Architecture</a></div>
+      <p class="lead rv d2">I'm Terry Boxuan Xu, a Master of Urban Spatial Analytics student at the University of Pennsylvania, trained first as an architect. I build web tools and analyses about how cities move, park and shade, design small software products of my own, and still design buildings.</p>
+      <div class="btns rv d3"><a class="btn solid" href="spatial.html">Spatial work {ARROW}</a><a class="btn" href="products.html">Products</a><a class="btn" href="architecture.html">Architecture</a></div>
       <div class="hero-meta rv d4"><div>Now<b>MUSA, Penn · 2027</b></div><div>Before<b>B.Arch, Syracuse · 2026</b></div><div>Based in<b>Philadelphia</b></div></div>
     </div>
     <div class="wheel rv d2" aria-label="Featured projects"><div class="wheel-stage">{wheel}</div><div class="wheel-ui"></div></div>
@@ -175,10 +177,11 @@ home = f'''
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><div><span class="label rv">Work</span><h2 class="h2 rv d1">Two practices,<br>one way of seeing.</h2></div></div>
-    <div class="doors">
-      <a class="door panel rv" href="spatial.html"><img class="as-is" src="assets/img2/parking-door.webp" alt="" loading="lazy" style="object-position:60% 50%"><div class="in-d"><span class="label">01 · Spatial analytics</span><div><h3 class="metal">Spatial</h3><p>Web products and analyses on transportation, land use and the walking environment.</p></div><span class="arrow">{ARROW}</span></div></a>
-      <a class="door panel rv d1" href="architecture.html"><img src="assets/img2/medilink-model-2.webp" alt="" loading="lazy" style="object-position:50% 30%"><div class="in-d"><span class="label">02 · Architecture</span><div><h3 class="metal">Architecture</h3><p>Five years of studio work, led by MediLink, an adaptive hospital for London.</p></div><span class="arrow">{ARROW}</span></div></a>
+    <div class="sec-head"><div><span class="label rv">Work</span><h2 class="h2 rv d1">Three kinds of work,<br>one way of seeing.</h2></div></div>
+    <div class="doors three">
+      <a class="door panel rv" href="spatial.html"><img class="as-is" src="assets/img2/parking-door.webp" alt="" loading="lazy" style="object-position:60% 50%"><div class="in-d"><span class="label">01 · Spatial analytics</span><div><h3 class="metal">Spatial</h3><p>Web tools and analyses on transportation, land use and the walking environment.</p></div><span class="arrow">{ARROW}</span></div></a>
+      <a class="door panel rv d1" href="products.html"><img class="as-is" src="assets/img2/noc-ios3.webp" alt="" loading="lazy" style="object-position:50% 30%"><div class="in-d"><span class="label">02 · Products</span><div><h3 class="metal">Products</h3><p>MarketGlass and Nocturne: software I designed for my own daily use, from the problem to the last pixel.</p></div><span class="arrow">{ARROW}</span></div></a>
+      <a class="door panel rv d2" href="architecture.html"><img src="assets/img2/medilink-model-2.webp" alt="" loading="lazy" style="object-position:50% 30%"><div class="in-d"><span class="label">03 · Architecture</span><div><h3 class="metal">Architecture</h3><p>Five years of studio work, led by MediLink, an adaptive hospital for London.</p></div><span class="arrow">{ARROW}</span></div></a>
     </div>
   </div>
 </section>
@@ -186,7 +189,7 @@ home = f'''
 <section class="lived">
   <div class="wrap">
     <div class="sec-head"><div><span class="label rv">Cities I've lived in</span><h2 class="h2 rv d1">Five cities,<br>three continents.</h2></div><p class="rv d2">Beijing, Vancouver, Syracuse, Florence and Philadelphia. Each taught me something different about how streets, transit and public space shape a day.</p></div>
-    <div class="map rv"><img src="assets/img2/cities-lived.webp" alt="Night lights of North America, Europe and East Asia with five cities marked" loading="lazy">{pins}</div>
+    <div class="map rv"><div class="map-in"><img src="assets/img2/cities-lived.webp" alt="Night lights of North America, Europe and East Asia with five cities marked" loading="lazy">{pins}</div></div>
   </div>
 </section>
 
@@ -198,7 +201,7 @@ home = f'''
       <div class="xp-row rv d1"><span class="when">Jan — May 2026</span><div><h4>Research Studio Assistant</h4><p>Studio publications, graphics and model photography for the Directed Research studio</p></div><span class="where">Syracuse Architecture</span></div>
       <div class="xp-row rv d2"><span class="when">May — Aug 2024</span><div><h4>Summer Intern</h4><p>Nursing home and hospital, hot spring hotel, geology museum and café projects; client meetings</p></div><span class="where">WAY Studio, Beijing</span></div>
       <div class="xp-row rv d3"><span class="when">2026 — 2027</span><div><h4>Master of Urban Spatial Analytics</h4><p>Weitzman School of Design</p></div><span class="where">University of Pennsylvania</span></div>
-      <div class="xp-row rv d4"><span class="when">2021 — 2026</span><div><h4>Bachelor of Architecture, minor in Real Estate</h4><p>Dean's List every year · James A. Britton Memorial Award, 2026</p></div><span class="where">Syracuse University</span></div>
+      <div class="xp-row rv d4"><span class="when">2021 — 2026</span><div><h4>Bachelor of Architecture, minor in Real Estate</h4><p>Dean's List every year · Nominated for the James A. Britton Memorial Award, 2026</p></div><span class="where">Syracuse University</span></div>
     </div>
   </div>
 </section>
@@ -226,7 +229,7 @@ maps = [("day02", "Day 02 · Lines", "A way through Philly", "Eight bus routes w
         ("day01", "Day 01 · Points", "Hungry in Syracuse", "Eight places to start a dinner out in Syracuse.")]
 rail = "".join(f'<figure data-lb="maps" data-full="assets/img2/mapfull-{k}.webp" data-cap="{t} — {c}"><div class="im"><img src="assets/img2/map-{k}.webp" alt="{t}" loading="lazy"></div><figcaption><small>{l}</small><div>{t}</div></figcaption></figure>' for k, l, t, c in maps)
 gallery = "".join(f'<figure class="rv" tabindex="0" data-lb="maps" data-full="assets/img2/mapfull-{k}.webp" data-cap="{t}: {c}"><img src="assets/img2/map-{k}.webp" alt="{t}" loading="lazy"><figcaption><small>{l}</small><div>{t}</div></figcaption></figure>' for k, l, t, c in sorted(maps, key=lambda m: m[0]))
-gallery += '<a class="gal-more rv" href="#dusk"><small>Days 17 &amp; 22</small><div>The interactive maps are Dusk Till Dawn, above</div><span>Light / Dark · Flight in Light ↑</span></a>'
+gallery += '<a class="gal-more rv" href="#dusk"><small>Days 17 &amp; 22</small><div>Two interactive maps about daylight that grew into Dusk Till Dawn</div><span>See it above ↑</span></a>'
 
 def pv(poster, clip, alt):
     """Poster image that plays a short muted clip on hover (or in view on touch screens)."""
@@ -237,7 +240,7 @@ spatial = f'''
   <div class="wrap">
     <span class="label rv">01 · Spatial analytics</span>
     <h1 class="display"><span class="rv-line"><span class="metal">Tools for reading</span></span><span class="rv-line"><span class="metal">the <b>city.</b></span></span></h1>
-    <p class="lead rv d2">Web products and analyses I built at Penn on transportation, land use and the walking environment. Each one is a working tool or a finished analysis, not just a figure.</p>
+    <p class="lead rv d2">Web tools and analyses on transportation, land use and the walking environment, most of them built at Penn. Each one is a working tool or a finished analysis, not just a figure.</p>
   </div>
 </header>
 
@@ -247,11 +250,11 @@ spatial = f'''
       <div class="cf-in">
         <span class="label">01 · Featured · Web app</span>
         <h2 class="metal" id="cover-title" data-vt-name="vt-parking">Downtown Parking Footprint</h2>
-        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else. Measured in 50 cities, screened lot by lot, with an AI model that finds lots missing from the map.</p>
+        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else. Measured in 50 cities with one rule, screened lot by lot, checked against the Parking Reform Network's map, with an AI model that finds lots missing from OpenStreetMap.</p>
         <div class="cf-stats"><span><b>50</b>downtowns</span><span><b>13,346</b>lots measured</span><span><b>534</b>found by AI</span></div>
         <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title">Open case study {ARROW}</a><a class="btn" href="projects/parking.html#demo">Watch the demo</a><a class="btn ghost" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
       </div>
-      <a class="cf-shot" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo">{browser("terryboxuanxu.github.io/downtown-parking-footprint", pv("parking-app.webp", "parking-preview.mp4", "The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking"))}</a>
+      <a class="cf-shot" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo">{browser("terryboxuanxu.github.io/downtown-parking-footprint", pv("parking-app.webp", "parking-preview.mp4", "The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking, 27.2% by the Parking Reform Network method"))}</a>
     </div>
   </div>
 </section>
@@ -268,37 +271,41 @@ spatial = f'''
   <article class="show" id="heatscape" data-tags="transport data">
     <div class="show-head">
       <span class="idx rv">02</span>
-      <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Building heights and tree crowns come from USGS LiDAR; a time-aware router picks the shadier way in summer and the sunnier one in winter, across thirty U.S. city centres.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
+      <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Pick one of thirty downtowns, a start and an end: building heights and tree crowns come from USGS LiDAR, and a time-aware router finds the shadier way in summer and the sunnier one in winter.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
       <div class="act rv d2"><a class="btn solid" href="projects/heatscape.html" data-vt="#t-heatscape">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
     </div>
     <div class="show-grid">
       <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo">{browser("terryboxuanxu.github.io/Geospatial-Heatscape", pv("heatscape-demo.webp", "heatscape-preview.mp4", "HeatScape comparing the shortest and the shadiest walk from Union Station to Cloud Gate in Chicago"))}</a>
       <div class="show-side">
-        <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: the shortest (orange) and the shadiest (green) walk from Union Station to Cloud Gate"><img src="assets/img2/heat-routes.webp" alt="Shortest and shadiest routes in Chicago" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-        <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-winter.webp" data-cap="The same trip in January: the sunniest route"><img src="assets/img2/heat-winter.webp" alt="HeatScape in winter mode" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: the shadiest (green) and the shortest (orange) walk from Union Station to Cloud Gate, 4.3 minutes less direct sun for 6 seconds more walking"><img src="assets/img2/heat-routes.webp" alt="Shadiest and shortest routes in Chicago" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-winter.webp" data-cap="The same trip in January: winter flips the goal to the sunniest route"><img src="assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
       </div>
     </div>
     <div class="stats rv"><div><b data-count="30">30</b><span>U.S. city centres</span></div><div><b>2 m</b><span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
   </article>
 
   <!-- 03 Dusk Till Dawn -->
-  <article class="show" id="dusk" data-tags="carto data">
+  <article class="show" id="dusk" data-tags="carto data transport">
     <div class="show-head">
       <span class="idx rv">03</span>
-      <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">Two interactive WebGL maps about light. <b>Light / Dark</b> follows the terminator and NASA Black Marble city lights across North America, Europe and East Asia; <b>Flight in Light</b> flies any nonstop route on a globe that unfolds into flat projections as daylight moves along it.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">WebGL</span><span class="chip">NASA Black Marble</span><span class="chip">Map projections</span><span class="chip">30 Day Map Challenge</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/earth/index.html#earth" target="_blank" rel="noopener">Open it {EXT}</a></div>
+      <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">A window-seat planner for long flights. Pick a trip and compare departure times by the light you will see outside: sunrise, sunset, the city at takeoff. Then check the aircraft that flies the route, walk its 3D cabin to your seat and look out of the window. It began as two maps for the 30 Day Map Challenge.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Solar geometry</span><span class="chip">three.js</span><span class="chip">BTS flight data</span><span class="chip">NASA imagery</span><span class="chip">Solo</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
     </div>
-    <div class="show-grid two">
-      <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Light / Dark demo">{browser("Dusk Till Dawn · Light / Dark", pv("dtd-night.webp", "dusk-lightdark-preview.mp4", "City lights across North America at night"))}</a>
-      <a class="rv d1" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Flight in Light demo">{browser("Dusk Till Dawn · Flight in Light", pv("dtd-flight.webp", "dusk-flight-preview.mp4", "New York to Tokyo flight on a globe"))}</a>
+    <div class="show-grid">
+      <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Dusk Till Dawn demo">{browser("terryboxuanxu.github.io/dusk-till-dawn", pv("dusk-demo.webp", "dusk-preview.mp4", "Dusk Till Dawn comparing three departure times from New York to Tokyo by the light outside the window"))}</a>
+      <div class="show-side">
+        <div class="shot rv d1" data-lb="dusk" data-full="assets/img2/dusk-cabin.webp" data-cap="Walk the 3D cabin of the Boeing 787-9 to seat 43A, with the light outside for the chosen departure"><img src="assets/img2/dusk-cabin.webp" alt="The 3D cabin of a Boeing 787-9 at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        <div class="shot rv d2" data-lb="dusk" data-full="assets/img2/dusk-window.webp" data-cap="Seat 43A, left window: sunrise over the Pacific on the 07:00 departure from New York to Tokyo"><img src="assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+      </div>
     </div>
+    <div class="stats rv"><div><b>3,882</b><span>airports with scheduled service</span></div><div><b data-count="13">13</b><span>aircraft types, drawn to published dimensions</span></div><div><b data-count="95">95</b><span>airline liveries</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
   </article>
 
   <!-- 04 Map challenge -->
   <article class="show" id="maps" data-tags="carto">
     <div class="show-head">
       <span class="idx rv">04</span>
-      <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">The 2026 #30DayMapChallenge with the MUSA community: static maps in R with ggplot2 and sf, plus the interactive Dusk Till Dawn pages. A practice in finishing: every map has a question, a palette and a title.</p></div>
+      <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">The 2026 #30DayMapChallenge with the MUSA community: static maps in R with ggplot2 and sf. A practice in finishing: every map has a question, a palette and a title. Two of the days grew into Dusk Till Dawn.</p></div>
       <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/dusk-till-dawn" target="_blank" rel="noopener">All maps and code {EXT}</a></div>
     </div>
     <div class="gallery">{gallery}</div>
@@ -309,10 +316,10 @@ spatial = f'''
     <summary><h3>Coursework archive</h3><span class="pm"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg></span></summary>
     <div class="archive-in">
     <p class="muted" style="margin:0 0 30px;max-width:44em">Shorter analyses from Penn courses. Each card states the question and the answer.</p>
-    <div class="course-head rv" data-tags="landuse data" data-tally="no"><div><h3>MUSA 5080 · Public Policy Analytics</h3><p>Fall 2026 · R, tidycensus, sf · solo except the Chicago model (team)</p></div></div>
+    <div class="course-head rv" data-tags="landuse data" data-tally="no"><div><h3>MUSA 5080 · Public Policy Analytics</h3><p>Fall 2026 · R, tidycensus, sf · solo except the Chicago model and the Final Challenge (teams)</p></div></div>
     <div class="show-grid" data-tags="landuse data" data-tally="no" style="margin-bottom:22px">
-      <div class="rv">{browser("terryboxuanxu.github.io/MUSA-5080-portfolio", '<a href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener"><img src="assets/img2/ui-musa.webp" alt="MUSA 5080 course portfolio site" loading="lazy"></a>')}</div>
-      <div class="note panel rv d1"><div class="bd"><small>About the course site</small><h4>A Quarto site of weekly notes and four policy analyses</h4><p>Built and published with Quarto on GitHub Pages. The cards below are the analyses I'd point a planner to first.</p><a class="more" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener">Visit the site</a></div></div>
+      <div class="rv">{browser("terryboxuanxu.github.io/MUSA-5080-portfolio", '<a href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/" target="_blank" rel="noopener"><img src="assets/img2/ui-musa.webp" alt="The Assignments page of the MUSA 5080 course site, led by the Final Challenge" loading="lazy"></a>')}</div>
+      <div class="note panel rv d1"><div class="bd"><small>Final Challenge · team of four</small><h4>Which five school streets should Philadelphia inspect first?</h4><p>We forecast school-hour crashes across 1,826 campus–street pairs and asked which schools the screening might overlook. My part: shaping the question with the team, organising the repository with a teammate, and revising the report's sections on camera eligibility and equity.</p><a class="more" href="https://dogzzl1xy.github.io/ppa_final/" target="_blank" rel="noopener">Read the report</a> <a class="more" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener" style="margin-left:18px">Course site</a></div></div>
     </div>
     <div class="notes" data-tags="landuse data" data-tally="no">
       <a class="note panel rv" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment3.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-poverty.webp" alt="" loading="lazy"></div><div class="bd"><small>Verify the claim</small><h4>Did poverty really change in Philadelphia's tracts?</h4><p>Rebuilt a news story's data from ACS 2006–10 and 2013–17. At 90% confidence, 313 of 376 tracts show no detectable change.</p><span class="more">Read the analysis</span></div></a>
@@ -334,6 +341,60 @@ spatial = f'''
 '''
 page("spatial.html", "Spatial Analytics · Terry Boxuan Xu",
      "Web products and analyses on transportation, land use and the walking environment: Downtown Parking Footprint, HeatScape, Dusk Till Dawn, map challenge and coursework.", spatial, "spatial")
+
+
+# =====================================================================
+# PRODUCTS
+# =====================================================================
+LB = '''<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>'''
+products = f'''
+<header class="page-hero">
+  <div class="wrap">
+    <span class="label rv">02 · Products</span>
+    <h1 class="display"><span class="rv-line"><span class="metal">Software I wanted</span></span><span class="rv-line"><span class="metal">to <b>use myself.</b></span></span></h1>
+    <p class="lead rv d2">Two side projects where I am the first user: a market simulator for practising decisions with no money at stake, and a private console for the day with its iPhone companion. I treat each one as a product case: the problem, the user, the decisions and what I left out.</p>
+  </div>
+</header>
+
+<div class="wrap" style="padding-bottom:40px">
+  <!-- 01 MarketGlass -->
+  <article class="show" id="marketglass">
+    <div class="show-head">
+      <span class="idx rv">01</span>
+      <div><h2 class="metal rv d1" id="t-marketglass" data-vt-name="vt-marketglass">MarketGlass</h2><p class="rv d2">A paper-trading simulator that replays real daily prices one session at a time. You decide before the next open is revealed, so hindsight can't creep in. A question bank turns chart reading into practice, and a minute-by-minute mode adds an order ticket. No real money and no broker: it is a place to practise.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Product design</span><span class="chip">Interaction design</span><span class="chip">Accessible colour</span><span class="chip">English · 中文</span><span class="chip">Solo</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="projects/marketglass.html" data-vt="#t-marketglass">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/personal_stock_trader/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
+    </div>
+    <div class="show-grid">
+      <a class="rv" href="projects/marketglass.html#demo" data-pv-host aria-label="Watch the MarketGlass demo">{browser("", pv("marketglass-demo.webp", "marketglass-preview.mp4", "MarketGlass historical replay: a $100 paper buy of NVIDIA filled at the next open"))}</a>
+      <div class="show-side">
+        <div class="shot rv d1" data-lb="mg" data-full="assets/img2/marketglass-quiz.webp" data-cap="Question bank: read the chart, then pick the next close from three answers"><img src="assets/img2/marketglass-quiz.webp" alt="MarketGlass question bank" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        <div class="shot rv d2" data-lb="mg" data-full="assets/img2/marketglass-minute.webp" data-cap="Stock details: a simulated trading day in one-minute bars, with a paper order ticket"><img src="assets/img2/marketglass-minute.webp" alt="MarketGlass minute-by-minute simulation with a paper order ticket" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+      </div>
+    </div>
+    <div class="stats rv"><div><b data-count="501">501</b><span>real sessions per stock</span></div><div><b data-count="600">600</b><span>chart questions in three levels</span></div><div><b>▲ ▼</b><span>direction never shown by colour alone</span></div><div><b>$0</b><span>real money: paper trading only</span></div></div>
+  </article>
+
+  <!-- 02 Nocturne -->
+  <article class="show" id="nocturne">
+    <div class="show-head">
+      <span class="idx rv">02</span>
+      <div><h2 class="metal rv d1" id="t-nocturne" data-vt-name="vt-nocturne">Nocturne</h2><p class="rv d2">A private console for the day: tasks, goals, workouts, body metrics, meals, study and money in one dark, quiet interface, and an iOS companion app designed in the same system. Nocturne holds my own records, so it stays private; what you see here is the Figma file and its prototypes, filled with fictional demo data.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Figma</span><span class="chip">UI design</span><span class="chip">Design system</span><span class="chip">iOS app design</span><span class="chip">Prototyping</span><span class="chip">Solo</span></div></div>
+      <div class="act rv d2"><a class="btn solid" href="projects/nocturne.html" data-vt="#t-nocturne">Case study {ARROW}</a><a class="btn" href="projects/nocturne.html#demo">Watch the prototype</a></div>
+    </div>
+    <div class="show-grid">
+      <div class="shot rv" data-lb="noc" data-full="assets/img2/noc-canvas.webp" data-cap="The Nocturne Figma file: iOS companion app, desktop console and design system"><img src="assets/img2/noc-canvas.webp" alt="Nocturne design canvas with iOS frames, desktop frames, foundations and components" loading="lazy"></div>
+      <div class="show-side">
+        <div class="shot rv d1" data-lb="noc" data-full="assets/img2/noc-ios.webp" data-cap="iOS companion app: lock screen, Today, To-do, Body, Money and the new transaction sheet, linked as a prototype"><img src="assets/img2/noc-ios3.webp" alt="Nocturne iOS frames for Today, To-do and Body, linked as a prototype" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        <div class="shot rv d2" data-lb="noc" data-full="assets/img2/noc-redline.webp" data-cap="Spacing specs on the Money screen: 20 pt margins, 12 pt between cards, a tab bar 14 pt from the edges"><img src="assets/img2/noc-redline.webp" alt="Nocturne spacing specs on the iOS Money screen" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+      </div>
+    </div>
+    <div class="stats rv"><div><b data-count="7">7</b><span>modules in one console</span></div><div><b data-count="2">2</b><span>platforms, one design system</span></div><div><b>⌘K</b><span>every page and record one keystroke away</span></div><div><b>0</b><span>real records shown</span></div></div>
+  </article>
+</div>
+{LB}
+'''
+page("products.html", "Products · Terry Boxuan Xu",
+     "Product cases by Terry Boxuan Xu: MarketGlass, a paper-trading simulator, and Nocturne, a private daily console with an iOS companion app.", products, "products")
 
 # =====================================================================
 # ARCHITECTURE
@@ -358,7 +419,7 @@ def acard(k, small, title, d=""):
 arch = f'''
 <header class="page-hero">
   <div class="wrap">
-    <span class="label rv">02 · Architecture</span>
+    <span class="label rv">03 · Architecture</span>
     <h1 class="display"><span class="rv-line"><span class="metal">Buildings as</span></span><span class="rv-line"><span class="metal"><b>systems.</b></span></span></h1>
     <p class="lead rv d2">Selected work from five years of architecture at Syracuse and a summer at WAY Studio in Beijing. Open a project to page through it: drag the page, click its edge or use the arrow keys, and double-click to zoom in.</p>
   </div>
@@ -371,7 +432,7 @@ arch = f'''
       <span class="num">01 · Directed Research · Spring 2026</span>
       <h3 class="metal">MediLink</h3>
       <p class="sub">Care in Motion · St Mary's Hospital, Paddington, London</p>
-      <div class="award">James A. Britton Memorial Award · Citation for Excellence in Design Research</div>
+      <div class="award">Nominated · James A. Britton Memorial Award</div>
       <p>St Mary's Hospital reframed as a Program Bank: a permanent structure that stores, deploys and redistributes mobile healthcare pods, so capacity can move to where it is needed across Paddington.</p>
       <div class="meta">With Adam Zhao and Andrew Zheng<br>Instructor: Dr. Daekwon Park<br>In collaboration with HOK<br>Research, site analysis, pod system, drawings, physical models</div>
       <span class="btn solid open">Open project · 15 pages {ARROW}</span>
@@ -423,29 +484,35 @@ page("architecture.html", "Architecture · Terry Boxuan Xu",
 # =====================================================================
 # TOOLS (skills x projects matrix)
 # =====================================================================
-cols = ["Parking", "HeatScape", "Dusk Till Dawn", "Map Challenge", "Policy Analytics", "Travel Survey", "MediLink", "Studios"]
+cols = ["Parking", "HeatScape", "Dusk Till Dawn", "MarketGlass", "Nocturne", "Map Challenge", "Policy Analytics", "Travel Survey", "MediLink", "Studios"]
 rows = [
     ("Analysis", None),
-    ("Python", "pandas, GeoPandas", [1, 1, 0, 0, 0, 0, 0, 0]),
-    ("R", "tidyverse, sf, tidycensus", [0, 0, 0, 1, 1, 1, 0, 0]),
-    ("Spatial statistics", "MOE, confidence tests", [0, 0, 0, 0, 1, 0, 0, 0]),
-    ("Machine learning", "U-Net, random forest, logistic", [1, 1, 0, 0, 1, 0, 0, 0]),
-    ("Network routing", "OSMnx, Dijkstra", [0, 1, 0, 0, 0, 0, 0, 0]),
-    ("Survey weighting", "expansion weights, table joins", [0, 0, 0, 0, 0, 1, 0, 0]),
+    ("Python", "pandas, GeoPandas", [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]),
+    ("R", "tidyverse, sf, tidycensus", [0, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
+    ("Spatial statistics", "MOE, confidence tests", [0, 0, 0, 0, 0, 0, 1, 0, 0, 0]),
+    ("Machine learning", "U-Net, random forest, logistic", [1, 1, 0, 0, 0, 0, 1, 0, 0, 0]),
+    ("Network routing", "OSMnx, Dijkstra", [0, 1, 0, 0, 0, 0, 0, 0, 0, 0]),
+    ("Survey weighting", "expansion weights, table joins", [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]),
     ("Data sources", None),
-    ("Census · ACS · LODES", "", [1, 0, 0, 0, 1, 0, 0, 0]),
-    ("OpenStreetMap", "", [1, 1, 0, 1, 0, 0, 0, 0]),
-    ("LiDAR · imagery", "USGS 3DEP, NAIP, Black Marble", [1, 1, 1, 0, 0, 0, 0, 0]),
-    ("Travel surveys", "DVRPC household travel survey", [0, 0, 0, 0, 0, 1, 0, 0]),
+    ("Census · ACS · LODES", "", [1, 0, 0, 0, 0, 0, 1, 0, 0, 0]),
+    ("OpenStreetMap", "", [1, 1, 0, 0, 0, 1, 0, 0, 0, 0]),
+    ("LiDAR · imagery", "USGS 3DEP, NAIP, Black Marble", [1, 1, 1, 0, 0, 0, 0, 0, 0, 0]),
+    ("Travel surveys", "DVRPC household travel survey", [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]),
+    ("Flight · market data", "BTS T-100, OurAirports, daily prices", [0, 0, 1, 1, 0, 0, 0, 0, 0, 0]),
     ("Communication", None),
-    ("Web mapping", "MapLibre, WebGL, Leaflet", [1, 1, 1, 0, 0, 0, 0, 0]),
-    ("Cartography", "ggplot2, ArcGIS", [1, 0, 1, 1, 1, 0, 0, 0]),
-    ("Quarto · GitHub Pages", "", [1, 1, 1, 1, 1, 0, 0, 0]),
+    ("Web mapping · 3D", "MapLibre, WebGL, three.js, Leaflet", [1, 1, 1, 0, 0, 0, 0, 0, 0, 0]),
+    ("Cartography", "ggplot2, ArcGIS", [1, 0, 1, 0, 0, 1, 1, 0, 0, 0]),
+    ("Quarto · GitHub Pages", "", [1, 1, 1, 1, 0, 1, 1, 0, 0, 0]),
+    ("Product & interface", None),
+    ("Product definition", "problem, user, scope", [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]),
+    ("UI & interaction design", "flows, states, accessibility", [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]),
+    ("Design systems · prototyping", "tokens, components, specs", [0, 0, 0, 1, 1, 0, 0, 0, 0, 0]),
+    ("Figma", "frames, components, prototypes", [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]),
     ("Design", None),
-    ("Rhino · Grasshopper · Revit", "", [0, 0, 0, 0, 0, 0, 1, 1]),
-    ("Rendering", "Enscape, Twinmotion, Unreal", [0, 0, 0, 0, 0, 0, 1, 1]),
-    ("Adobe CC", "Photoshop, Illustrator, InDesign", [1, 0, 0, 1, 0, 0, 1, 1]),
-    ("Model making", "laser cutting, 3D printing", [0, 0, 0, 0, 0, 0, 1, 1]),
+    ("Rhino · Grasshopper · Revit", "", [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]),
+    ("Rendering", "Enscape, Twinmotion, Unreal", [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]),
+    ("Adobe CC", "Photoshop, Illustrator, InDesign", [1, 0, 0, 0, 0, 1, 0, 0, 1, 1]),
+    ("Model making", "laser cutting, 3D printing", [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]),
 ]
 thead = "<tr><th></th>" + "".join(f"<th><span>{c}</span></th>" for c in cols) + "</tr>"
 tb = ""
@@ -484,13 +551,19 @@ resume = f'''
 </header>
 <div class="wrap" style="padding-bottom:120px">
   <div class="cv">
-    <h3>Profile</h3><div class="cv-items"><p style="margin:0;color:var(--text-2);max-width:46em">Urban spatial analytics student with an architecture background. I build spatial analyses and web tools on transportation, land use and the walking environment, and communicate them with a designer's care for drawings and interfaces.</p></div>
+    <h3>Profile</h3><div class="cv-items"><p style="margin:0;color:var(--text-2);max-width:46em">Urban spatial analytics student with an architecture background. I build spatial analyses and web tools on transportation, land use and the walking environment, design small software products of my own, and communicate all of it with a designer's care for drawings and interfaces.</p></div>
 
     <h3>Spatial projects</h3><div class="cv-items">
-      {item("Downtown Parking Footprint", "Web app · Python, U-Net (TensorFlow.js), MapLibre · solo", "Fall 2026", ["Measured surface parking in 50 U.S. downtowns with one job-density boundary rule: 13,346 lots, 5,407 acres.", "Screened each lot on size, core distance, transit access and surrounding density.", "Trained a U-Net on NAIP imagery (held-out IoU 0.32 vs 0.08 baseline) to find lots missing from OpenStreetMap; after eight rounds of human review, 534 lots (647 acres) were confirmed."])}
+      {item("Downtown Parking Footprint", "Web app · Python, U-Net (TensorFlow.js), MapLibre · MUSA 6950 · solo", "Fall 2026", ["Measured surface parking in 50 U.S. downtowns with one job-density boundary rule: 13,346 lots, 5,407 acres; re-run with the Parking Reform Network's method, ranks agree at 0.86.", "Screened each lot on size, core distance, transit access and surrounding density.", "Trained a U-Net on NAIP imagery (held-out IoU 0.32 vs 0.08 baseline) to find lots missing from OpenStreetMap; after eight rounds of human review, 534 lots (647 acres) were confirmed."])}
       {item("HeatScape", "Web app · OSMnx, USGS LiDAR, scikit-learn · MUSA 5500 · solo", "Fall 2026", ["Walking routes compared by minutes in direct sun across 30 U.S. city centres, on a 2 m shade grid every 15 minutes.", "Building heights from LiDAR, with missing heights predicted by a cross-validated random forest; routing runs in the browser."])}
+      {item("Dusk Till Dawn", "Web app · three.js, solar geometry, BTS flight data · solo", "Nov — Dec 2026", ["Window-seat planner for long flights: scores departure times by the light along the route and recommends a side and seat.", "Aircraft drawn from published dimensions (13 types), a walkable 3D cabin and the view from each window; 3,882 airports."])}
       {item("Household travel survey analysis", "CPLN 5500 · R · with Yogi Patnaik", "Fall 2026", ["Weighted analysis of the DVRPC household travel survey: daily travel time, bicycle share and mode choice by household income."])}
-      {item("Public policy analytics", "MUSA 5080 · R, tidycensus, sf", "Fall 2026", ["ACS reliability, poverty-change verification with confidence tests, house price prediction (team), and fairness of a parole risk model."])}
+      {item("Public policy analytics", "MUSA 5080 · R, tidycensus, sf", "Fall 2026", ["ACS reliability, poverty-change verification with confidence tests, house price prediction (team), and fairness of a parole risk model.", "Final Challenge (team of four): forecast school-hour crashes on 1,826 Philadelphia campus–street pairs; co-developed the question, organised the repository and revised the camera-eligibility and equity sections."])}
+    </div>
+
+    <h3>Products</h3><div class="cv-items">
+      {item("MarketGlass", "Paper-trading simulator · product and design · solo", "Dec 2026", ["Replays real daily prices one session at a time and reveals the next open only after a decision, so practice has no hindsight.", "600-question chart bank in three levels; colour-blind-safe gains and losses; English and Chinese interface."])}
+      {item("Nocturne", "Private daily console and iOS companion app · UI and design system in Figma · solo", "2026", ["Seven modules (tasks, goals, workouts, body, meals, study, money) in one design system across desktop and iOS, with a command palette and Figma prototypes."])}
     </div>
 
     <h3>Experience</h3><div class="cv-items">
@@ -510,14 +583,16 @@ resume = f'''
     </div>
 
     <h3>Honours</h3><div class="cv-items">
-      {item("James A. Britton Memorial Award, Citation for Excellence in Design Research", "Syracuse University", "2026")}
+      {item("MUSA Program Scholarship", "University of Pennsylvania, Weitzman School of Design", "2026")}
+      {item("Nominee, James A. Britton Memorial Award", "Syracuse University", "2026")}
       {item("School of Architecture Dean's List", "Syracuse University", "2021 — 2026")}
       {item("Invest in Success Scholarship", "Syracuse University", "2020 — 2026")}
     </div>
 
     <h3>Skills</h3><div class="cv-items">
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Data &amp; spatial</b> · Python (GeoPandas, OSMnx, scikit-learn), R (tidyverse, sf, tidycensus), ArcGIS, LiDAR, census and travel survey data</div></div>
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Web &amp; mapping</b> · MapLibre, WebGL, HTML/CSS/JS, Quarto, GitHub Pages</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Web &amp; mapping</b> · MapLibre, WebGL, three.js, HTML/CSS/JS, Quarto, GitHub Pages</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Product &amp; UI</b> · Figma, product definition, interaction design, design systems, prototyping</div></div>
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Design</b> · Rhino, Grasshopper, Revit, Enscape, Twinmotion, Unreal, Adobe CC, model making</div></div>
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Languages</b> · Mandarin (native), English (fluent), Italian (elementary)</div></div>
     </div>
@@ -531,7 +606,7 @@ page("resume.html", "Résumé · Terry Boxuan Xu", "Résumé of Terry Boxuan Xu,
 # =====================================================================
 PLAY = '<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>'
 
-def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt):
+def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt, back=("../spatial.html", "← Spatial work"), active="spatial"):
     """Product case study: hero over the app itself, a guided demo (sticky video that follows the steps),
     the live app on demand, then the written case with a table of contents."""
     path = f"projects/{slug}.html"
@@ -552,17 +627,17 @@ def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt):
 <header class="cx-hero">
   <div class="cx-bg"><img src="../assets/img2/{demo.get("hero", demo["poster"])}" alt=""></div>
   <div class="wrap">
-    <a class="label rv" href="../spatial.html">← Spatial work</a>
+    <a class="label rv" href="{back[0]}">{back[1]}</a>
     <h1 class="metal" style="view-transition-name:vt-{slug}">{name}</h1>
     <p class="lead rv d1">{lead}</p>
     <div class="cx-nums rv d2">{n}</div>
-    <div class="btns rv d3"><a class="btn solid" href="{app}" target="_blank" rel="noopener">Open the live app {EXT}</a><a class="btn" href="#demo">Watch the demo ↓</a></div>
+    <div class="btns rv d3">{f'<a class="btn solid" href="{app}" target="_blank" rel="noopener">Open the live app {EXT}</a><a class="btn" href="#demo">Watch the demo ↓</a>' if app else '<a class="btn solid" href="#demo">Watch the demo ↓</a>'}</div>
     <div class="cx-meta rv d4">{m}</div>
   </div>
 </header>
 
 <section class="cx-demo" id="demo"><div class="wrap">
-  <div class="sec-head"><div><span class="label rv">Guided demo</span><h2 class="h2 rv d1">See it work.</h2></div><p class="rv d2">Scroll through the steps and the recording follows; click a step to replay it, or play the whole demo. Recorded in the live app.</p></div>
+  <div class="sec-head"><div><span class="label rv">Guided demo</span><h2 class="h2 rv d1">See it work.</h2></div><p class="rv d2">Scroll through the steps and the recording follows; click a step to replay it, or play the whole demo. {demo.get("rec", "Recorded in the live app.")}</p></div>
   <div class="cx-scrolly">
     <ol class="cx-steps">{st}</ol>
     <div class="cx-stage"><div class="browser">
@@ -574,7 +649,7 @@ def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt):
 <div class="wrap"><div class="case-body"><aside class="toc">{t}</aside><article class="prose">{body}</article></div>
 <a class="next-case" href="{nxt[0]}" data-vt><div><small>Next</small><b class="metal" data-vt-name="vt-{nxt[0].split('/')[-1].split('.')[0]}">{nxt[1]}</b></div><span class="ib">{ARROW}</span></a></div>
 '''
-    page(path, f"{name} · Terry Boxuan Xu", lead, b, "spatial", plans=False)
+    page(path, f"{name} · Terry Boxuan Xu", lead, b, active, plans=False)
 
 parking_body = f'''
 <h2 id="question"><span class="k">01</span>Question</h2>
@@ -590,6 +665,8 @@ parking_body = f'''
 <h2 id="findings"><span class="k">04</span>Findings</h2>
 <div class="stats" style="margin-top:0"><div><b data-count="13346">13,346</b><span>lots mapped</span></div><div><b data-count="5407">5,407</b><span>acres of surface parking</span></div><div><b>20%</b><span>of downtown Albuquerque</span></div><div><b>3.3</b><span>acres per 1,000 jobs, St. Louis</span></div></div>
 <p>The highest shares are in mid-sized downtowns: Albuquerque (20%), Birmingham (19%), St. Louis (18%), Buffalo (16%) and Indianapolis (15%). With the default checks on, 98 lots across the 50 downtowns pass all four.</p>
+<h3>Checked against the Parking Reform Network</h3>
+<p>The Parking Reform Network publishes downtown parking shares for 108 U.S. cities, 49 of them also in this study. Re-running my data with their boundaries and method (surface lots plus above-ground garages) reproduces their published figures closely: a rank correlation of <strong>0.86</strong> and a mean difference of 3 percentage points. St. Louis comes out at 27.2% against their 27%. My own shares are lower, 17.9% for St. Louis, because my downtown is drawn from job density rather than zoning and counts surface lots only. The app shows both numbers side by side.</p>
 <p>OpenStreetMap undercounts parking in some cities, so these are lower bounds. A U-Net with a MobileNet encoder, run on NAIP imagery in the browser, proposes lots that are missing from the map. Over eight rounds of review a person accepted, corrected or rejected each proposal: <strong>534 lots (647 acres)</strong> were confirmed. They are drawn dashed and reported as a separate figure, never mixed into the measured share.</p>
 <figure class="fig" data-lb="pk" data-full="../assets/img2/parking-review-rounds.webp" data-cap="Model outlines in round 7 (orange) and the accepted outlines in round 8 (blue), from the app's review set"><img src="../assets/img2/parking-review-rounds.webp" alt="Aerial images of four lots with the model's outline in round 7 and the accepted outline in round 8" loading="lazy"><figcaption>From the app's review set: the model's outline in round 7 (orange) and the accepted one in round 8 (blue).</figcaption></figure>
 
@@ -597,23 +674,23 @@ parking_body = f'''
 <p>Surface parking is the cheapest land to change downtown: it has no buildings to demolish and often sits next to transit. A consistent, lot-level inventory lets a city compare itself to peers, target parking reform where it matters, and shortlist sites for housing or open space, while the screen keeps the claims modest: these are candidates, not recommendations, until zoning and ownership are checked.</p>
 
 <h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
-<p>Solo project: question, data pipeline, model, web app and writing. Python, GeoPandas, TensorFlow.js, MapLibre GL, GitHub Pages.</p>
+<p>Solo project for MUSA 6950: question, data pipeline, model, benchmark, web app and writing. Python, GeoPandas, TensorFlow.js, MapLibre GL, GitHub Pages.</p>
 <div class="callout">Limits: OSM figures are lower bounds; AI-found lots count only after a person confirms them; zoning and ownership are not verified.</div>
 <div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 '''
 case("parking", "Downtown Parking Footprint",
      "Surface parking in 50 U.S. downtowns, measured lot by lot, screened for redevelopment, and checked with an AI model for lots missing from the map.",
-     [("50", "downtowns, one boundary rule"), ("13,346", "surface lots measured"), ("534", "missing lots found by AI, confirmed by a person")],
+     [("50", "downtowns, one boundary rule"), ("13,346", "surface lots measured"), ("534", "missing lots found by AI, confirmed by a person"), ("0.86", "rank agreement with the Parking Reform Network")],
      [("Year", "Fall 2026"), ("Type", "Web app · course final"), ("Role", "Solo"), ("Stack", "Python · TensorFlow.js · MapLibre")],
      "https://terryboxuanxu.github.io/downtown-parking-footprint/",
      dict(video="parking-demo.mp4", poster="parking-demo.webp", url="terryboxuanxu.github.io/downtown-parking-footprint",
-          notes=["The intro states the question with one finding, picked at random from the 50 downtowns.",
-                 "Every city uses the same job-density rule for downtown, so the shares compare fairly. Search jumps to any city.",
-                 "373 lots and 204.5 acres: third of 50, and 3.3 acres of parking for every 1,000 downtown jobs.",
+          notes=["The intro states the question with one number: 5,407 acres of mapped surface parking across the 50 downtown cores, about 4,096 football fields.",
+                 "Every city uses the same job-density rule for downtown, so the shares compare fairly. The ranking can be sorted and filtered by region; search jumps to any city.",
+                 "373 lots and 204.5 acres. Re-measured with the Parking Reform Network's boundary and method, the same data gives 27.2%, against their published 27%.",
                  "Only 23 of the 373 lots are larger than 2 acres, yet together they cover 62 acres.",
-                 "A U-Net on aerial imagery proposed lots missing from OpenStreetMap; a person checked each one. St. Louis gains 7 lots, 5.7 acres.",
-                 "Four checks, each with a slider. Relax the size rule and the map and the count of passing lots update together.",
-                 "Area, distance to the core, the nearest stop and every check, e.g. City Hall Municipal Parking Lot: 3.17 acres, passes 4 of 4.",
+                 "A U-Net on aerial imagery proposed lots missing from OpenStreetMap; a person checked each one. St. Louis gains 7 lots and 5.7 acres, drawn dashed and kept as a separate figure.",
+                 "Four checks, each with a slider. Relax the size rule to one acre and 8 lots pass all four; the map and the list update together.",
+                 "Area, distance to the core, the nearest stop and every check. City Hall Municipal Parking Lot: 3.17 acres, 0.47 miles from the core, passes 4 of 4.",
                  "The ranking and the map return to all 50 downtowns."]),
      dict(url="terryboxuanxu.github.io/downtown-parking-footprint", note="The full app runs inside this page: all 50 cities, the screening sliders and the lot cards. Each city's lots load when you open it.", size="Loads each city on demand · best on a laptop"),
      [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "Findings"), ("planning", "For planning"), ("role", "Role &amp; tools")],
@@ -631,7 +708,7 @@ heat_body = f'''
 <p>Missing building heights are predicted from footprint shape, OSM tags and neighbouring heights with a scikit-learn random forest, with five-fold cross-validated error reported per city. City data builds run on GitHub Actions; routing runs entirely in the browser.</p>
 
 <h2 id="findings"><span class="k">04</span>What it shows</h2>
-<p>Pick a city, a start and an end, and how many extra minutes you'll accept. HeatScape returns the fastest route, a balanced one and the shadiest within your budget (the sunniest in winter), with minutes in sun, a street-by-street list and the best time to leave.</p>
+<p>Pick one of thirty downtowns, a start and an end, and how many extra minutes you'll accept. HeatScape returns the shortest route, a balanced one and the shadiest within your budget (the sunniest in winter), with minutes in sun, a street-by-street list and the best time to leave. A summer and a winter switch changes the goal, the date and the colours of the whole interface.</p>
 <div class="show-grid two" style="margin:26px 0">
   <figure class="fig" style="margin:0" data-lb="hs" data-full="../assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: shortest (orange) and shadiest (green) from Union Station to Cloud Gate"><img src="../assets/img2/heat-routes.webp" alt="HeatScape comparing the shortest and the shadiest walk in Chicago" loading="lazy"><figcaption>July, 3 PM: 4.3 minutes less direct sun for 6 seconds of extra walking.</figcaption></figure>
   <figure class="fig" style="margin:0" data-lb="hs" data-full="../assets/img2/heat-winter.webp" data-cap="The same trip in January: the sunniest route"><img src="../assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy"><figcaption>January: the goal flips to sun, 3.7 more minutes of it.</figcaption></figure>
@@ -651,48 +728,149 @@ case("heatscape", "HeatScape",
      [("Year", "Fall 2026"), ("Course", "MUSA 5500"), ("Role", "Solo"), ("Stack", "OSMnx · LiDAR · scikit-learn · MapLibre")],
      "https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/",
      dict(video="heatscape-demo.mp4", poster="heatscape-demo.webp", hero="heat-hero.webp", url="terryboxuanxu.github.io/Geospatial-Heatscape",
-          notes=["The Loop, River North, the Magnificent Mile, the Museum Campus and Navy Pier, with 93,671 tree crowns measured from LiDAR.",
+          notes=["The home page is a rail of thirty city centres, each drawn from its own aerial imagery. Pick one, or see all thirty as a grid.",
+                 "The Chicago map covers the Loop, River North, the Magnificent Mile, the Museum Campus and Navy Pier, with every tree crown measured from LiDAR.",
                  "Landmarks and addresses come from the city's own index. Here: Union Station to Cloud Gate.",
-                 "At 3 PM on a July day the shadiest route cuts 4.3 minutes of direct sun for 6 seconds of extra walking.",
-                 "Shadows are recomputed for the new sun position and the two routes are compared again.",
-                 "In January the goal is sun: the sunniest route adds 3.7 minutes of it for 28 seconds of walking."]),
+                 "The shortest route spends 4.4 minutes in direct sun; the shadiest spends 10 seconds and keeps 99% of the walk in shade.",
+                 "At 5:45 PM the shadows are longer: the shadiest route saves 3.7 minutes of sun for 1.1 minutes more walking, and a balanced route appears in between.",
+                 "In January the goal is sun: the sunniest route adds 3.7 minutes of it for 28 seconds of walking. Leafless trees are not counted in winter."]),
      dict(url="terryboxuanxu.github.io/Geospatial-Heatscape", note="Load the planner here and try your own trip in any of the thirty cities. Each city downloads its own buildings, trees and street network.", size="About 3–20 MB per city · best on a laptop"),
      [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "What it shows"), ("planning", "For planning"), ("role", "Role &amp; tools")],
      heat_body, ("dusk.html", "Dusk Till Dawn"))
 
 dusk_body = f'''
 <h2 id="question"><span class="k">01</span>Question</h2>
-<p>Where is it day and where is it night, right now and at any hour of a chosen day? And what does a long flight look like when you follow the daylight along it instead of the clock?</p>
+<p>On a long flight, which side of the plane gets the sunrise, and which departure time gives you a sunset instead of a dark window? Airlines sell seats by legroom and price; nothing tells you what you will see.</p>
 
-<h2 id="data"><span class="k">02</span>Data</h2>
-<ul><li><strong>NASA Blue Marble Next Generation</strong> for daylight imagery and terrain.</li><li><strong>NASA Black Marble</strong> (Earth at Night) for city lights.</li><li><strong>OpenFlights</strong> airports and a catalogue of nonstop routes for Flight in Light.</li></ul>
+<h2 id="origin"><span class="k">02</span>Where it started</h2>
+<p>Dusk Till Dawn began as two pages for the 2026 #30DayMapChallenge: city lights crossing the terminator, and a New York to Tokyo flight that followed the daylight on a globe. Following the light along a route turned out to be the interesting part, so I rebuilt it as a planner around one decision: where to sit and when to fly.</p>
 
-<h2 id="method"><span class="k">03</span>Method</h2>
-<div class="flow"><div><small>Step 1</small><b>Sun position</b><span>Solar geometry for any date and time sets the terminator</span></div><div><small>Step 2</small><b>Blend</b><span>Day imagery and night lights mixed across twilight in WebGL</span></div><div><small>Step 3</small><b>Route</b><span>Great-circle path between any two airports with a nonstop</span></div><div><small>Step 4</small><b>Unfold</b><span>The globe morphs into gnomonic and Mercator maps</span></div></div>
-<p>Light / Dark covers North America, Europe and East Asia with regional clocks and time zones. Flight in Light ties the plane's position to an illustrative itinerary, so the light under the wing changes as the flight crosses the terminator. In the gnomonic view every great circle is a straight line, which makes the shape of the route obvious.</p>
+<h2 id="data"><span class="k">03</span>Data</h2>
+<ul><li><strong>OurAirports</strong> and airportsdata: 3,882 airports with scheduled service, with time zones.</li><li><strong>U.S. DOT Bureau of Transportation Statistics</strong> T-100 segments and on-time data: which carriers and aircraft have flown a route, and when.</li><li><strong>Manufacturer airport planning documents</strong> for the dimensions of 13 aircraft types; published seat maps for typical cabin layouts.</li><li><strong>NASA Blue Marble and Black Marble</strong> for the globe by day and by night.</li></ul>
 
-<h2 id="findings"><span class="k">04</span>What it shows</h2>
-<p>The default itinerary leaves New York at 1 PM and lands in Tokyo after dark the next calendar day. Scrubbing the flight shows where along the route the light changes, which departure and arrival times alone do not. On the regional maps, the line between day and night is rarely a clean north–south line; its tilt changes through the year.</p>
+<h2 id="method"><span class="k">04</span>Method</h2>
+<div class="flow"><div><small>Step 1</small><b>Route</b><span>Great-circle path, timed for each simulated departure</span></div><div><small>Step 2</small><b>Sun</b><span>Solar position at every point of the flight</span></div><div><small>Step 3</small><b>Seat</b><span>Which side the sun is on, and whether the wing is in the way</span></div><div><small>Step 4</small><b>See it</b><span>Aircraft, 3D cabin and the view from that window</span></div></div>
+<p>Each departure time is scored by what matters to the traveller (sunrise, a view of the city, or darkness to sleep), and the planner recommends a side and a seat. Aircraft are drawn from published dimensions with illustrative liveries; the cabin, the seat map and the window position all read the same typical layout, so a seat number means the same thing in every view.</p>
 
-<h2 id="role"><span class="k">05</span>My role &amp; tools</h2>
-<p>Solo work for the 2026 #30DayMapChallenge (days 17 and 22). WebGL, JavaScript, NASA imagery, OpenFlights.</p>
-<div class="callout">The itinerary is illustrative, not a real schedule; lights are composites from NASA imagery, not live data.</div>
+<h2 id="findings"><span class="k">05</span>What it shows</h2>
+<p>For New York to Tokyo in January, the planner rates the 07:00 departure best for a sunrise on the left side; leaving at noon trades it for a sunset, and the 21:00 departure sees almost no daylight. That choice is usually made on price and arrival time alone; the planner adds the view as a third column.</p>
+<div class="show-grid two" style="margin:26px 0">
+  <figure class="fig" style="margin:0" data-lb="dk" data-full="../assets/img2/dusk-plane.webp" data-cap="The 07:00 departure: an American Airlines Boeing 787-9, the light along the route and seat 43A on the seat map"><img src="../assets/img2/dusk-plane.webp" alt="The aircraft, light chart and seat map for the 07:00 departure" loading="lazy"><figcaption>The aircraft on the route, the light along it, and the recommended seat.</figcaption></figure>
+  <figure class="fig" style="margin:0" data-lb="dk" data-full="../assets/img2/dusk-window.webp" data-cap="The view from seat 43A as the sun comes up"><img src="../assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy"><figcaption>Seat 43A: the sun just above the horizon.</figcaption></figure>
+</div>
+
+<h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
+<p>Solo project: concept, data, interface and 3D. JavaScript, three.js, SunCalc, Python for the data builds.</p>
+<div class="callout">A planning aid, not a schedule: departure times are simulated and cabin layouts are typical, so real routings, seats and aircraft vary. No prices or availability; it links out to the airline to check.</div>
+<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 '''
-if os.path.exists(SITE + "tools/demo-steps/dusk.json"):
-    case("dusk", "Dusk Till Dawn",
-         "Two WebGL maps about light: daylight and city lights moving across three regions, and a flight from New York to Tokyo that follows the daylight and unfolds from a globe into a flat map.",
-         [("3", "regions with local clocks"), ("2", "interactive maps"), ("3", "views: globe, gnomonic, Mercator")],
-         [("Year", "Nov 2026"), ("Context", "30 Day Map Challenge"), ("Role", "Solo"), ("Stack", "WebGL · NASA imagery")],
-         "https://terryboxuanxu.github.io/dusk-till-dawn/earth/index.html#earth",
-         dict(video="dusk-demo.mp4", poster="dusk-demo.webp", hero="dusk-hero.webp", url="terryboxuanxu.github.io/dusk-till-dawn",
-              notes=["Satellite daylight and NASA Black Marble night lights over North America, with clocks for each time zone.",
-                     "The terminator follows the real sun for the chosen day; cities light up as it passes over them.",
-                     "Flight in Light works for any nonstop route in its airport catalogue. Here: JFK to Tokyo Haneda.",
-                     "The plane crosses daylight and night along the great circle, with local times at both ends.",
-                     "The same route on a globe, a gnomonic map, where great circles are straight lines, and Mercator."]),
+case("dusk", "Dusk Till Dawn",
+     "A window-seat planner for long flights: compare departure times by the light outside, see the aircraft that flies the route, then walk its 3D cabin to your seat and look out.",
+     [("3,882", "airports with scheduled service"), ("13", "aircraft types from published dimensions"), ("95", "airline liveries")],
+     [("Year", "Nov–Dec 2026"), ("Began as", "30 Day Map Challenge"), ("Role", "Solo"), ("Stack", "three.js · SunCalc · BTS data")],
+     "https://terryboxuanxu.github.io/dusk-till-dawn/",
+     dict(video="dusk-demo.mp4", poster="dusk-demo.webp", hero="dusk-hero.webp", url="terryboxuanxu.github.io/dusk-till-dawn",
+          notes=["Search any pair of airports with scheduled service, pick a date and what matters most: sunrise, the city view or sleep.",
+                 "Each simulated departure is scored by the light along the route: 07:00 gives a sunrise on the left, 12:00 a sunset, 21:00 almost no daylight.",
+                 "The light along the route shows when the sun rises and sets and which side it is on, with a recommended seat on a typical seat map.",
+                 "Carrier and aircraft come from the route's BTS history: here an American Airlines Boeing 787-9, drawn from published dimensions with an illustrative livery.",
+                 "A walkable 3D cabin built from a typical layout for the type. Drag to look around, walk forward or back, and choose a window.",
+                 "The window plays the flight from takeoff to landing for that seat, with the sun where it would be at each point of the route."]),
+     None,
+     [("question", "Question"), ("origin", "Where it started"), ("data", "Data"), ("method", "Method"), ("findings", "What it shows"), ("role", "Role &amp; tools")],
+     dusk_body, ("marketglass.html", "MarketGlass"))
+
+
+# ---------- Product case studies ----------
+mg_body = f'''
+<h2 id="why"><span class="k">01</span>Why I built it</h2>
+<p>I wanted practice at a decision made under uncertainty: buy, sell or wait, without real money and without hindsight. Most simulators show the whole chart at once, and the moment you can see what happened next, the exercise stops being a decision. MarketGlass hides the future until you commit.</p>
+
+<h2 id="who"><span class="k">02</span>Who it's for</h2>
+<p>Students and new investors (me first) who want repetitions, not a brokerage. It runs in the browser with no account; progress stays in the browser on the published version, or in a local database when run on your own machine.</p>
+
+<h2 id="decisions"><span class="k">03</span>Design decisions</h2>
+<ul>
+<li><strong>The next open stays hidden until you commit.</strong> A buy or sell fills at the next session's open, which is revealed only afterwards. Skipping a day is also a decision.</li>
+<li><strong>Glass only on the controls.</strong> Charts and numbers sit on a quiet dark ground; the frosted glass is kept for buttons, tabs and the navigation, so the eye knows where to act.</li>
+<li><strong>Red and green are never alone.</strong> Every gain and loss also carries ▲ or ▼, so the direction reads without colour.</li>
+<li><strong>Honest about what is simulated.</strong> Daily prices are real history; the minute-by-minute day is synthetic and says so on screen. Orders are labelled as paper orders everywhere.</li>
+<li><strong>Keyboard first.</strong> B to buy, S to sell, → for the next day; 1–3 to answer a question.</li>
+</ul>
+
+<h2 id="inside"><span class="k">04</span>What's inside</h2>
+<div class="flow"><div><small>Practice</small><b>Historical replay</b><span>Five stocks, 501 sessions each, $1,000 of paper money</span></div><div><small>Practice</small><b>Question bank</b><span>600 chart questions in three levels, with feedback</span></div><div><small>Markets</small><b>Multi-chart</b><span>A watch grid of several stocks side by side</span></div><div><small>Markets</small><b>Stock details</b><span>A simulated day in 390 minute bars with an order ticket</span></div></div>
+<div class="show-grid two" style="margin:26px 0">
+  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/marketglass-quiz.webp" data-cap="Question bank: Beginner, Advanced and Expert, 200 questions each"><img src="../assets/img2/marketglass-quiz.webp" alt="MarketGlass question bank" loading="lazy"><figcaption>Question bank: three levels of 200 questions.</figcaption></figure>
+  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/marketglass-minute.webp" data-cap="A synthetic trading day in one-minute bars, with a paper order ticket"><img src="../assets/img2/marketglass-minute.webp" alt="MarketGlass minute simulation" loading="lazy"><figcaption>Minute simulation with a paper order ticket.</figcaption></figure>
+</div>
+
+<h2 id="cut"><span class="k">05</span>What I left out</h2>
+<p>No real orders, no broker connection, no price predictions and no news feed in the practice modes. Each would make the tool feel more like an app for trading and less like a place to practise, which is the point.</p>
+
+<h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
+<p>Solo side project: the problem, the interaction and visual design, and the build. It runs as a static web page, with a small local server for storage and the simulated minute data. The interface switches between English and Chinese.</p>
+<div class="callout">A learning tool, not investment advice. Daily prices are historical; minute data in the simulation are generated, not real quotes.</div>
+{LB}
+'''
+case("marketglass", "MarketGlass",
+     "A paper-trading simulator that replays real daily prices one session at a time, so every buy or sell is a decision made without hindsight.",
+     [("501", "real sessions per stock"), ("600", "chart questions in three levels"), ("$0", "real money: paper trading only")],
+     [("Year", "Dec 2026"), ("Type", "Side project · web app"), ("Role", "Solo: product and design"), ("Runs", "In the browser · no account")],
+     "https://terryboxuanxu.github.io/personal_stock_trader/",
+     dict(video="marketglass-demo.mp4", poster="marketglass-demo.webp", hero="marketglass-hero.webp", url="terryboxuanxu.github.io/personal_stock_trader",
+          notes=["Five large U.S. stocks, each with 501 real trading sessions. You start with $1,000 of paper money and see only the past.",
+                 "Pick an amount and press Buy: the order fills at the next session's open, revealed only after you commit. Skip ahead one session at a time, then sell.",
+                 "Apple, Meta, Microsoft, NVIDIA and Tesla. Every move is shown in green or red and with ▲ or ▼, so direction never depends on colour alone.",
+                 "Three levels of 200 questions: read the chart, pick the next close from three answers, and see right away whether you were right.",
+                 "A simulated trading day of 390 one-minute bars, one every five seconds, with a paper order ticket. The minute prices are synthetic and labelled as such."]),
+     dict(url="terryboxuanxu.github.io/personal_stock_trader", note="The published version runs inside this page: historical replay, the question bank and paper orders, with progress kept in your browser.", size="Static version · no account needed"),
+     [("why", "Why"), ("who", "Who it's for"), ("decisions", "Decisions"), ("inside", "What's inside"), ("cut", "What I left out"), ("role", "Role &amp; tools")],
+     mg_body, ("nocturne.html", "Nocturne"), back=("../products.html", "← Products"), active="products")
+
+noc_body = f'''
+<h2 id="why"><span class="k">01</span>Why</h2>
+<p>Tasks, workouts, body measurements, meals, study time and money usually live in five different apps, each with its own look and its own habits to keep up. Nocturne puts them in one console that opens on a single word, a statue and a line to start the day, then gets out of the way.</p>
+
+<h2 id="privacy"><span class="k">02</span>How it is shown here</h2>
+<p>The console holds my own records, so the app itself stays private. Everything on this page is design work from the Figma file: frames, specs and prototypes filled with fictional demo data. No screen shows a real record.</p>
+
+<h2 id="system"><span class="k">03</span>The system</h2>
+<p>One ink, white at fixed opacities, and glass reserved for surfaces you can touch. A single typeface at a few weights, tabular numerals for anything that counts, one motion curve. The foundations and components sit in one Figma file and drive both the desktop console and the iOS app, so the two feel like one product.</p>
+<figure class="fig" data-lb="nc" data-full="../assets/img2/noc-foundations.webp" data-cap="Foundations: colour, type, radius, spacing and the glass recipe"><img src="../assets/img2/noc-foundations.webp" alt="Nocturne foundations: colour, type, radius, spacing and glass" loading="lazy"><figcaption>Foundations: colour, type, radius, spacing and the glass recipe.</figcaption></figure>
+<figure class="fig" data-lb="nc" data-full="../assets/img2/noc-components.webp" data-cap="Components shared by both platforms"><img src="../assets/img2/noc-components.webp" alt="Nocturne components: buttons, segmented control, chips, task row, stat tile, icons, tab bar and progress ring" loading="lazy"><figcaption>Components shared by the desktop console and the iOS app.</figcaption></figure>
+
+<h2 id="desktop"><span class="k">04</span>Desktop console</h2>
+<p>Seven modules on one dock: To-do, Goals, Workouts, Body metrics, Meals, Study and Finances. Each page leads with the two or three numbers that matter that day, then the detail. A command palette (Ctrl+K, or ⌘K on a Mac) jumps to any page or creates any record without the mouse.</p>
+<figure class="fig" data-lb="nc" data-full="../assets/img2/noc-desktop.webp" data-cap="Desktop frames: Home, Finances, To-do and Body metrics"><img src="../assets/img2/noc-desktop.webp" alt="Nocturne desktop frames: Home, Finances, To-do and Body metrics" loading="lazy"><figcaption>Desktop frames with demo data.</figcaption></figure>
+
+<h2 id="ios"><span class="k">05</span>iOS companion</h2>
+<p>The phone app is redrawn for one hand rather than shrunk: four tabs and a raised add button in the middle, a lock-screen widget with the day's progress, a focus timer for study, and a transaction sheet with its own keypad. It is designed in Figma and linked as a clickable prototype, in the same system as the console.</p>
+<figure class="fig" data-lb="nc" data-full="../assets/img2/noc-ios.webp" data-cap="iOS frames linked as a prototype"><img src="../assets/img2/noc-ios.webp" alt="Nocturne iOS frames linked as a prototype" loading="lazy"><figcaption>iOS frames, linked as a prototype.</figcaption></figure>
+<figure class="fig" data-lb="nc" data-full="../assets/img2/noc-redline.webp" data-cap="Spacing specs on the Money screen"><img src="../assets/img2/noc-redline.webp" alt="Spacing specs on the Money screen" loading="lazy"><figcaption>Specs on the Money screen: 20 pt margins, 12 pt between cards.</figcaption></figure>
+
+<h2 id="role"><span class="k">06</span>My role</h2>
+<p>Solo side project: product, interface and design system for both platforms. The desktop console runs as a private web app; the iOS companion is a Figma design and prototype.</p>
+<div class="callout">All names, numbers and entries shown are fictional demo data.</div>
+{LB}
+'''
+if os.path.exists(SITE + "tools/demo-steps/nocturne.json"):
+    case("nocturne", "Nocturne",
+         "A private console for the day, with an iOS companion app in the same design system. Shown as design files and prototypes with fictional demo data.",
+         [("7", "modules in one console"), ("2", "platforms, one design system"), ("0", "real records shown")],
+         [("Year", "2026"), ("Type", "Side project · desktop and iOS design"), ("Role", "Solo: product, UI, design system"), ("Tools", "Figma"), ("Data", "Fictional demo data")],
          None,
-         [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "What it shows"), ("role", "Role &amp; tools")],
-         dusk_body, ("../architecture.html#medilink", "MediLink"))
+         dict(video="nocturne-demo.mp4", poster="nocturne-demo.webp", hero="noc-canvas.webp", rec="Desktop console and iOS prototype, with fictional demo data.",
+              notes=["The console opens on a word, a classical statue and a quote, chosen fresh each day, before any numbers.",
+                     "Tasks with due dates and priorities. Checking one off moves the ring; overdue and upcoming counts sit beside it.",
+                     "The month's income, spending and net, spending by category and every transaction, with transfers between your own accounts left out.",
+                     "A command palette: type a few letters to jump to a page or create a record.",
+                     "The companion keeps the same ink, glass and type, redrawn for a 390-point screen. The lock-screen widget opens Today.",
+                     "Four tabs, with a raised button in the middle for anything new. Each screen is a Figma frame, linked as a prototype.",
+                     "The transaction sheet slides up over any tab with its own keypad, and the new entry lands at the top of the list."]),
+         None,
+         [("why", "Why"), ("privacy", "How it is shown"), ("system", "The system"), ("desktop", "Desktop console"), ("ios", "iOS companion"), ("role", "Role")],
+         noc_body, ("parking.html", "Downtown Parking Footprint"), back=("../products.html", "← Products"), active="products")
 
 # MediLink now lives in the flipbook; keep the old URL working
 open(SITE + "projects/medilink.html", "w").write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../architecture.html#medilink"><link rel="canonical" href="../architecture.html#medilink"><title>MediLink</title><a href="../architecture.html#medilink">MediLink</a>')

@@ -1,0 +1,30 @@
+{
+ "duration": 32.37,
+ "steps": [
+  {
+   "n": "01",
+   "text": "Replay real daily prices, one session at a time",
+   "at": 0
+  },
+  {
+   "n": "02",
+   "text": "Buy at the next open, which stays hidden until you commit",
+   "at": 2.8
+  },
+  {
+   "n": "03",
+   "text": "Switch stocks: five companies, 501 sessions each",
+   "at": 11.67
+  },
+  {
+   "n": "04",
+   "text": "Question bank: read the chart, predict the next close",
+   "at": 13.97
+  },
+  {
+   "n": "05",
+   "text": "Minute-by-minute simulation with a paper order ticket",
+   "at": 23.57
+  }
+ ]
+}

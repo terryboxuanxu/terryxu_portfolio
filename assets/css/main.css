@@ -788,3 +788,26 @@ a[data-pv-host] { display: block; }
 .cx-hero .wrap > .label { display: inline-block; }
 .cx-hero h1 { display: block; width: fit-content; }
 .cx-bg img { max-width: none; }
+
+/* Home: three doors (Spatial / Products / Architecture) */
+.doors.three { grid-template-columns: repeat(3, 1fr); }
+.doors.three .door { min-height: 400px; }
+.doors.three .door h3 { font-size: clamp(28px, 2.7vw, 40px); }
+@media (max-width: 960px) { .doors.three { grid-template-columns: 1fr; } .doors.three .door { min-height: 320px; } }
+
+/* Cities map: scroll sideways on phones instead of shrinking to a strip */
+.lived .map-in { position: relative; }
+@media (max-width: 700px) {
+  .lived .map { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .lived .map::-webkit-scrollbar { display: none; }
+  .lived .map-in { width: 860px; }
+}
+
+/* Six-item nav on phones: the signature already links home */
+@media (max-width: 700px) {
+  .nav a.link[href$="index.html"] { display: none; }
+  .nav { padding-left: 10px; }
+  .nav .mark { margin-right: 2px; }
+  .nav a.link { padding: 8px 11px; }
+}
+@media (max-width: 380px) { .nav a.link { padding: 8px 8px; font-size: 12.5px; } }
