@@ -135,7 +135,7 @@ wheel_items = [
     ("projects/parking.html", '<img src="assets/img2/parking-app.webp" alt="Downtown Parking Footprint app showing St. Louis">', "Spatial · AI · 50 cities", "Downtown Parking Footprint", "Web app"),
     ("projects/heatscape.html", '<video muted loop playsinline preload="metadata" poster="assets/img2/heatscape-demo.webp" src="assets/media/heatscape-preview.mp4"></video>', "Spatial · Pedestrian routing", "HeatScape", "Web app"),
     ("projects/marketglass.html", '<img src="assets/img2/marketglass-demo.webp" alt="MarketGlass historical replay with a paper buy of NVIDIA">', "Product · Paper trading", "MarketGlass", "Web app"),
-    ("architecture.html#medilink", '<img src="assets/img2/cover-medilink.webp" alt="MediLink exterior render">', "Architecture · Directed research", "MediLink", "Award"),
+    ("architecture.html#medilink", '<img src="assets/img2/cover-medilink.webp" alt="MediLink exterior render">', "Architecture · Directed research", "MediLink", "Nominated"),
     ("projects/dusk.html", '<img src="assets/img2/dusk-cabin.webp" alt="Dusk Till Dawn: the 3D cabin of a Boeing 787-9 at sunrise">', "Cartography · 3D · Flights", "Dusk Till Dawn", "Web app"),
     ("projects/nocturne.html", '<img src="assets/img2/noc-ios3.webp" alt="Nocturne iOS companion app design frames">', "Product · UI design", "Nocturne", "Design"),
     ("architecture.html#convergent", '<img src="assets/img2/cover-convergent.webp" alt="Convergent Axis render">', "Architecture · Transit hub", "Convergent Axis", "Beijing"),
@@ -201,7 +201,7 @@ home = f'''
       <div class="xp-row rv d1"><span class="when">Jan — May 2026</span><div><h4>Research Studio Assistant</h4><p>Studio publications, graphics and model photography for the Directed Research studio</p></div><span class="where">Syracuse Architecture</span></div>
       <div class="xp-row rv d2"><span class="when">May — Aug 2024</span><div><h4>Summer Intern</h4><p>Nursing home and hospital, hot spring hotel, geology museum and café projects; client meetings</p></div><span class="where">WAY Studio, Beijing</span></div>
       <div class="xp-row rv d3"><span class="when">2026 — 2027</span><div><h4>Master of Urban Spatial Analytics</h4><p>Weitzman School of Design</p></div><span class="where">University of Pennsylvania</span></div>
-      <div class="xp-row rv d4"><span class="when">2021 — 2026</span><div><h4>Bachelor of Architecture, minor in Real Estate</h4><p>Dean's List every year · James A. Britton Memorial Award, 2026</p></div><span class="where">Syracuse University</span></div>
+      <div class="xp-row rv d4"><span class="when">2021 — 2026</span><div><h4>Bachelor of Architecture, minor in Real Estate</h4><p>Dean's List every year · Nominated for the James A. Britton Memorial Award, 2026</p></div><span class="where">Syracuse University</span></div>
     </div>
   </div>
 </section>
@@ -378,11 +378,11 @@ products = f'''
   <article class="show" id="nocturne">
     <div class="show-head">
       <span class="idx rv">02</span>
-      <div><h2 class="metal rv d1" id="t-nocturne" data-vt-name="vt-nocturne">Nocturne</h2><p class="rv d2">A private console for the day: tasks, goals, workouts, body metrics, meals, study and money in one dark, quiet interface, and an iOS companion app designed in the same system. Nocturne holds my own records, so it stays private; what you see here are the design files and prototypes, filled with fictional demo data.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">UI design</span><span class="chip">Design system</span><span class="chip">iOS app design</span><span class="chip">Prototyping</span><span class="chip">Solo</span></div></div>
+      <div><h2 class="metal rv d1" id="t-nocturne" data-vt-name="vt-nocturne">Nocturne</h2><p class="rv d2">A private console for the day: tasks, goals, workouts, body metrics, meals, study and money in one dark, quiet interface, and an iOS companion app designed in the same system. Nocturne holds my own records, so it stays private; what you see here is the Figma file and its prototypes, filled with fictional demo data.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Figma</span><span class="chip">UI design</span><span class="chip">Design system</span><span class="chip">iOS app design</span><span class="chip">Prototyping</span><span class="chip">Solo</span></div></div>
       <div class="act rv d2"><a class="btn solid" href="projects/nocturne.html" data-vt="#t-nocturne">Case study {ARROW}</a><a class="btn" href="projects/nocturne.html#demo">Watch the prototype</a></div>
     </div>
     <div class="show-grid">
-      <div class="shot rv" data-lb="noc" data-full="assets/img2/noc-canvas.webp" data-cap="The Nocturne design file: iOS companion app, desktop console and design system"><img src="assets/img2/noc-canvas.webp" alt="Nocturne design canvas with iOS frames, desktop frames, foundations and components" loading="lazy"></div>
+      <div class="shot rv" data-lb="noc" data-full="assets/img2/noc-canvas.webp" data-cap="The Nocturne Figma file: iOS companion app, desktop console and design system"><img src="assets/img2/noc-canvas.webp" alt="Nocturne design canvas with iOS frames, desktop frames, foundations and components" loading="lazy"></div>
       <div class="show-side">
         <div class="shot rv d1" data-lb="noc" data-full="assets/img2/noc-ios.webp" data-cap="iOS companion app: lock screen, Today, To-do, Body, Money and the new transaction sheet, linked as a prototype"><img src="assets/img2/noc-ios3.webp" alt="Nocturne iOS frames for Today, To-do and Body, linked as a prototype" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
         <div class="shot rv d2" data-lb="noc" data-full="assets/img2/noc-redline.webp" data-cap="Spacing specs on the Money screen: 20 pt margins, 12 pt between cards, a tab bar 14 pt from the edges"><img src="assets/img2/noc-redline.webp" alt="Nocturne spacing specs on the iOS Money screen" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
@@ -432,7 +432,7 @@ arch = f'''
       <span class="num">01 · Directed Research · Spring 2026</span>
       <h3 class="metal">MediLink</h3>
       <p class="sub">Care in Motion · St Mary's Hospital, Paddington, London</p>
-      <div class="award">James A. Britton Memorial Award · Citation for Excellence in Design Research</div>
+      <div class="award">Nominated · James A. Britton Memorial Award</div>
       <p>St Mary's Hospital reframed as a Program Bank: a permanent structure that stores, deploys and redistributes mobile healthcare pods, so capacity can move to where it is needed across Paddington.</p>
       <div class="meta">With Adam Zhao and Andrew Zheng<br>Instructor: Dr. Daekwon Park<br>In collaboration with HOK<br>Research, site analysis, pod system, drawings, physical models</div>
       <span class="btn solid open">Open project · 15 pages {ARROW}</span>
@@ -507,6 +507,7 @@ rows = [
     ("Product definition", "problem, user, scope", [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]),
     ("UI & interaction design", "flows, states, accessibility", [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]),
     ("Design systems · prototyping", "tokens, components, specs", [0, 0, 0, 1, 1, 0, 0, 0, 0, 0]),
+    ("Figma", "frames, components, prototypes", [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]),
     ("Design", None),
     ("Rhino · Grasshopper · Revit", "", [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]),
     ("Rendering", "Enscape, Twinmotion, Unreal", [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]),
@@ -562,7 +563,7 @@ resume = f'''
 
     <h3>Products</h3><div class="cv-items">
       {item("MarketGlass", "Paper-trading simulator · product and design · solo", "Dec 2026", ["Replays real daily prices one session at a time and reveals the next open only after a decision, so practice has no hindsight.", "600-question chart bank in three levels; colour-blind-safe gains and losses; English and Chinese interface."])}
-      {item("Nocturne", "Private daily console and iOS companion app · UI and design system · solo", "2026", ["Seven modules (tasks, goals, workouts, body, meals, study, money) in one design system across desktop and iOS, with a command palette and prototypes."])}
+      {item("Nocturne", "Private daily console and iOS companion app · UI and design system in Figma · solo", "2026", ["Seven modules (tasks, goals, workouts, body, meals, study, money) in one design system across desktop and iOS, with a command palette and Figma prototypes."])}
     </div>
 
     <h3>Experience</h3><div class="cv-items">
@@ -583,7 +584,7 @@ resume = f'''
 
     <h3>Honours</h3><div class="cv-items">
       {item("MUSA Program Scholarship", "University of Pennsylvania, Weitzman School of Design", "2026")}
-      {item("James A. Britton Memorial Award, Citation for Excellence in Design Research", "Syracuse University", "2026")}
+      {item("Nominee, James A. Britton Memorial Award", "Syracuse University", "2026")}
       {item("School of Architecture Dean's List", "Syracuse University", "2021 — 2026")}
       {item("Invest in Success Scholarship", "Syracuse University", "2020 — 2026")}
     </div>
@@ -591,7 +592,7 @@ resume = f'''
     <h3>Skills</h3><div class="cv-items">
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Data &amp; spatial</b> · Python (GeoPandas, OSMnx, scikit-learn), R (tidyverse, sf, tidycensus), ArcGIS, LiDAR, census and travel survey data</div></div>
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Web &amp; mapping</b> · MapLibre, WebGL, three.js, HTML/CSS/JS, Quarto, GitHub Pages</div></div>
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Product &amp; UI</b> · product definition, interaction design, design systems, prototyping</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Product &amp; UI</b> · Figma, product definition, interaction design, design systems, prototyping</div></div>
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Design</b> · Rhino, Grasshopper, Revit, Enscape, Twinmotion, Unreal, Adobe CC, model making</div></div>
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Languages</b> · Mandarin (native), English (fluent), Italian (elementary)</div></div>
     </div>
@@ -832,10 +833,10 @@ noc_body = f'''
 <p>Tasks, workouts, body measurements, meals, study time and money usually live in five different apps, each with its own look and its own habits to keep up. Nocturne puts them in one console that opens on a single word, a statue and a line to start the day, then gets out of the way.</p>
 
 <h2 id="privacy"><span class="k">02</span>How it is shown here</h2>
-<p>The console holds my own records, so the app itself stays private. Everything on this page is design work: frames, specs and prototypes filled with fictional demo data. No screen shows a real record.</p>
+<p>The console holds my own records, so the app itself stays private. Everything on this page is design work from the Figma file: frames, specs and prototypes filled with fictional demo data. No screen shows a real record.</p>
 
 <h2 id="system"><span class="k">03</span>The system</h2>
-<p>One ink, white at fixed opacities, and glass reserved for surfaces you can touch. A single typeface at a few weights, tabular numerals for anything that counts, one motion curve. The same tokens drive the desktop console and the iOS app, so the two feel like one product.</p>
+<p>One ink, white at fixed opacities, and glass reserved for surfaces you can touch. A single typeface at a few weights, tabular numerals for anything that counts, one motion curve. The foundations and components sit in one Figma file and drive both the desktop console and the iOS app, so the two feel like one product.</p>
 <figure class="fig" data-lb="nc" data-full="../assets/img2/noc-foundations.webp" data-cap="Foundations: colour, type, radius, spacing and the glass recipe"><img src="../assets/img2/noc-foundations.webp" alt="Nocturne foundations: colour, type, radius, spacing and glass" loading="lazy"><figcaption>Foundations: colour, type, radius, spacing and the glass recipe.</figcaption></figure>
 <figure class="fig" data-lb="nc" data-full="../assets/img2/noc-components.webp" data-cap="Components shared by both platforms"><img src="../assets/img2/noc-components.webp" alt="Nocturne components: buttons, segmented control, chips, task row, stat tile, icons, tab bar and progress ring" loading="lazy"><figcaption>Components shared by the desktop console and the iOS app.</figcaption></figure>
 
@@ -844,12 +845,12 @@ noc_body = f'''
 <figure class="fig" data-lb="nc" data-full="../assets/img2/noc-desktop.webp" data-cap="Desktop frames: Home, Finances, To-do and Body metrics"><img src="../assets/img2/noc-desktop.webp" alt="Nocturne desktop frames: Home, Finances, To-do and Body metrics" loading="lazy"><figcaption>Desktop frames with demo data.</figcaption></figure>
 
 <h2 id="ios"><span class="k">05</span>iOS companion</h2>
-<p>The phone app is redrawn for one hand rather than shrunk: four tabs and a raised add button in the middle, a lock-screen widget with the day's progress, a focus timer for study, and a transaction sheet with its own keypad. It is a design and a clickable prototype, made in the same system as the console.</p>
+<p>The phone app is redrawn for one hand rather than shrunk: four tabs and a raised add button in the middle, a lock-screen widget with the day's progress, a focus timer for study, and a transaction sheet with its own keypad. It is designed in Figma and linked as a clickable prototype, in the same system as the console.</p>
 <figure class="fig" data-lb="nc" data-full="../assets/img2/noc-ios.webp" data-cap="iOS frames linked as a prototype"><img src="../assets/img2/noc-ios.webp" alt="Nocturne iOS frames linked as a prototype" loading="lazy"><figcaption>iOS frames, linked as a prototype.</figcaption></figure>
 <figure class="fig" data-lb="nc" data-full="../assets/img2/noc-redline.webp" data-cap="Spacing specs on the Money screen"><img src="../assets/img2/noc-redline.webp" alt="Spacing specs on the Money screen" loading="lazy"><figcaption>Specs on the Money screen: 20 pt margins, 12 pt between cards.</figcaption></figure>
 
 <h2 id="role"><span class="k">06</span>My role</h2>
-<p>Solo side project: product, interface and design system for both platforms. The desktop console runs as a private web app; the iOS companion is a design and prototype.</p>
+<p>Solo side project: product, interface and design system for both platforms. The desktop console runs as a private web app; the iOS companion is a Figma design and prototype.</p>
 <div class="callout">All names, numbers and entries shown are fictional demo data.</div>
 {LB}
 '''
@@ -857,7 +858,7 @@ if os.path.exists(SITE + "tools/demo-steps/nocturne.json"):
     case("nocturne", "Nocturne",
          "A private console for the day, with an iOS companion app in the same design system. Shown as design files and prototypes with fictional demo data.",
          [("7", "modules in one console"), ("2", "platforms, one design system"), ("0", "real records shown")],
-         [("Year", "2026"), ("Type", "Side project · desktop and iOS design"), ("Role", "Solo: product, UI, design system"), ("Data", "Fictional demo data")],
+         [("Year", "2026"), ("Type", "Side project · desktop and iOS design"), ("Role", "Solo: product, UI, design system"), ("Tools", "Figma"), ("Data", "Fictional demo data")],
          None,
          dict(video="nocturne-demo.mp4", poster="nocturne-demo.webp", hero="noc-canvas.webp", rec="Desktop console and iOS prototype, with fictional demo data.",
               notes=["The console opens on a word, a classical statue and a quote, chosen fresh each day, before any numbers.",
@@ -865,7 +866,7 @@ if os.path.exists(SITE + "tools/demo-steps/nocturne.json"):
                      "The month's income, spending and net, spending by category and every transaction, with transfers between your own accounts left out.",
                      "A command palette: type a few letters to jump to a page or create a record.",
                      "The companion keeps the same ink, glass and type, redrawn for a 390-point screen. The lock-screen widget opens Today.",
-                     "Four tabs, with a raised button in the middle for anything new. Each screen is a frame, linked as a prototype.",
+                     "Four tabs, with a raised button in the middle for anything new. Each screen is a Figma frame, linked as a prototype.",
                      "The transaction sheet slides up over any tab with its own keypad, and the new entry lands at the top of the list."]),
          None,
          [("why", "Why"), ("privacy", "How it is shown"), ("system", "The system"), ("desktop", "Desktop console"), ("ios", "iOS companion"), ("role", "Role")],
