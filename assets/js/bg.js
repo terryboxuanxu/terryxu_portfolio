@@ -32,7 +32,7 @@ float hgt(vec2 p){
  h+=W*.07*exp(-pow((y-(1.25-W*1.5))*5.,2.));
  return h;}
 void main(){
- vec2 uv=gl_FragCoord.xy/R.y;vec2 p=uv*.92+vec2(0.,S*.12);
+ vec2 uv=gl_FragCoord.xy/R.y;vec2 p=uv*.92;
  float e=1.5/R.y,h=hgt(p);
  vec3 n=normalize(vec3((h-hgt(p+vec2(e,0.)))/e*.85,(h-hgt(p+vec2(0.,e)))/e*.85,1.));
  vec3 r=reflect(vec3(0.,0.,-1.),n);
@@ -60,7 +60,7 @@ void main(){
   const U = {}; ['R', 'T', 'M', 'S', 'W', 'K'].forEach((k) => (U[k] = gl.getUniformLocation(prog, k)));
 
   // resolution: the surface is soft, so a fraction of the screen's pixels is plenty
-  const SCALE = coarse ? 0.38 : 0.5;
+  const SCALE = coarse ? 0.34 : 0.42;
   let w = 0, h = 0;
   function size() {
     const nw = Math.max(1, Math.round(innerWidth * SCALE)), nh = Math.max(1, Math.round(innerHeight * SCALE));
@@ -85,11 +85,18 @@ void main(){
   window.__bgWave = () => { if (!reduce) wave = 1; };
   addEventListener('pagereveal', (e) => { if (e.viewTransition && !reduce) wave = 1; });
 
-  let raf = 0, lastF = 0;
-  const minDt = coarse ? 1000 / 30 : 0;
+  // The surface moves slowly, so 30 fps is plenty. While the page is scrolling it holds still (it is fixed,
+  // so nothing looks wrong) and the GPU is left entirely to the scroll: no dropped frames, no doubled text.
+  let raf = 0, lastF = 0, scrolling = false, st = 0;
+  const minDt = 1000 / 30;
+  const onScroll = () => { scrolling = true; clearTimeout(st); st = setTimeout(() => { scrolling = false; }, 220); };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('wheel', onScroll, { passive: true });
+  addEventListener('touchmove', onScroll, { passive: true });
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    if (minDt && now - lastF < minDt) return;
+    if (scrolling) { lastF = now; return; }
+    if (now - lastF < minDt) return;
     const dt = Math.min(64, now - (lastF || now)); lastF = now;
     const k = 1 - Math.pow(0.001, dt / 1000);               // frame-rate independent easing
     mx += (tx - mx) * k * 2.2; my += (ty - my) * k * 2.2; amp += (tamp - amp) * k * 1.4;
@@ -99,7 +106,7 @@ void main(){
   }
   function draw(now) {
     const t = (t0 + (reduce ? 0 : now)) / 1000;
-    const calm = 1 - 0.45 * Math.min(1, scroll / 1.2);        // quieter once you are reading
+    const calm = 1 - 0.6 * Math.min(1, scroll / 1.0);        // quieter once you are reading
     gl.uniform2f(U.R, w, h); gl.uniform1f(U.T, t % 3600);
     gl.uniform3f(U.M, mx, my, amp);
     gl.uniform1f(U.S, scroll); gl.uniform1f(U.W, wave); gl.uniform1f(U.K, calm);
