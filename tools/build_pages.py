@@ -41,9 +41,9 @@ var f=window.navigation&&navigation.activation&&navigation.activation.from;if(!f
 def page(path, title, desc, body, active="", plans=True, extra_head=""):
     depth = path.count("/")
     R = "../" * depth
-    nav_items = [("index.html", "Home", "home"), ("spatial.html", "Spatial", "spatial"), ("products.html", "Products", "products"), ("architecture.html", "Architecture", "arch"),
-                 ("tools.html", "Tools", "tools"), ("resume.html", "Résumé", "resume")]
-    nav = "".join(f'<a class="link{" active" if k == active else ""}{" hide-sm" if k in ("tools",) else ""}" href="{R}{h}">{t}</a>' for h, t, k in nav_items)
+    nav_items = [("index.html", "Home", "home"), ("work.html", "Work", "work"), ("architecture.html", "Architecture", "arch"),
+                 ("skills.html", "Skills", "skills"), ("resume.html", "Résumé", "resume")]
+    nav = "".join(f'<a class="link{" active" if k == active else ""}" href="{R}{h}">{t}</a>' for h, t, k in nav_items)
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,7 +62,6 @@ def page(path, title, desc, body, active="", plans=True, extra_head=""):
 </head>
 <body data-root="{R}" data-av="{AV}">
 <div class="bg" aria-hidden="true"></div>
-<div class="cursor-light" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main"><a href="{R}index.html" aria-label="Home" class="mark">{sig("n", "")}</a>{nav}</nav>
 <main>
@@ -149,39 +148,49 @@ cities = json.load(open(SITE + "assets/data/cities-lived.json"))
 pins = "".join(f'<div class="pin{" now below" if c["name"] == "Philadelphia" else ""}" style="left:{c["x"]*100:.2f}%;top:{c["y"]*100:.2f}%"><i></i><span>{c["name"]}</span></div>' for c in cities)
 
 home = f'''
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="rv">{sig("h", "", anim=True)}</div>
-      <span class="label rv d1">Urban spatial analytics · Architecture</span>
-      <h1 class="display"><span class="rv-line"><span class="metal">Decoding cities</span></span><span class="rv-line"><span class="metal">through <b>data</b></span></span><span class="rv-line"><span class="metal">and <b>design.</b></span></span></h1>
-      <p class="lead rv d2">I'm Terry Boxuan Xu, a Master of Urban Spatial Analytics student at the University of Pennsylvania, trained first as an architect. I build web tools and analyses about how cities move, park and shade, design small software products of my own, and still design buildings.</p>
-      <div class="btns rv d3"><a class="btn solid" href="spatial.html">Spatial work {ARROW}</a><a class="btn" href="products.html">Products</a><a class="btn" href="architecture.html">Architecture</a></div>
-      <div class="hero-meta rv d4"><div>Now<b>MUSA, Penn · 2027</b></div><div>Before<b>B.Arch, Syracuse · 2026</b></div><div>Based in<b>Philadelphia</b></div></div>
-    </div>
-    <div class="wheel rv d2" aria-label="Featured projects"><div class="wheel-stage">{wheel}</div><div class="wheel-ui"></div></div>
+<header class="hero hero-v5">
+  <div class="wrap">
+    <div class="rv">{sig("h", "", anim=True)}</div>
+    <span class="label rv d1">Transportation &amp; mobility analytics · Architecture</span>
+    <h1 class="display"><span class="rv-line"><span class="metal">Reading how</span></span><span class="rv-line"><span class="metal">cities <b>move.</b></span></span></h1>
+    <p class="lead rv d2">I'm Terry Boxuan Xu, a Master of Urban Spatial Analytics student at the University of Pennsylvania, trained first as an architect. I study how people park, walk, ride and fly through cities, and turn the data into answers that planners can check and use.</p>
+    <div class="btns rv d3"><a class="btn solid" href="work.html">See the work {ARROW}</a><a class="btn" href="resume.html">Résumé</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+    <div class="hero-meta rv d4"><div>Now<b>MUSA, Penn · May 2027</b></div><div>Before<b>B.Arch, Syracuse · 2026</b></div><div>Looking for<b>Transportation &amp; mobility analyst roles</b></div></div>
   </div>
+  <a class="scroll-cue rv d5" href="#bring" aria-label="Scroll down"><i></i></a>
 </header>
 
-<section class="statement">
+<section class="statement" id="bring">
   <div class="wrap">
-    <span class="label rv">Why both</span>
-    <p class="big rv d1">I learned to design one building at a time. Now I'm learning to read the whole city with data. <em>Models can compute a city, but they can't tell which version is worth living in.</em> That judgment, taste, is what I bring from architecture.</p>
+    <span class="label rv">What I bring</span>
+    <p class="big rv d1">I learned to design one building at a time; now I measure how whole cities move. <em>Data can show where people park, walk and get hurt. Reading why takes someone who has drawn the street.</em> That spatial judgment is what I bring from architecture.</p>
     <div class="cols rv d2">
-      <div><span class="n">01</span><h4>Measure</h4><p>Open data, census, LiDAR and aerial imagery, cleaned and checked before anything is mapped.</p></div>
-      <div><span class="n">02</span><h4>Model</h4><p>Routing, screening rules and machine learning, with the limits written down next to the results.</p></div>
-      <div><span class="n">03</span><h4>Make it legible</h4><p>Interfaces and drawings designed so planners and the public can actually use the answer.</p></div>
+      <div><span class="n">01</span><h4>Spatial judgment</h4><p>Site analysis, circulation and transfer design from five years of architecture. I check a number against the street before I trust it.</p></div>
+      <div><span class="n">02</span><h4>Checked analysis</h4><p>SQL, Python and R on census, travel-survey, crash, LiDAR and open map data, with the method and its limits written next to every result.</p></div>
+      <div><span class="n">03</span><h4>Clear answers</h4><p>Maps, interactive tools, drawings and reports made so a planner, a client or the public can act on the result.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><div><span class="label rv">Work</span><h2 class="h2 rv d1">Three kinds of work,<br>one way of seeing.</h2></div></div>
+    <div class="sec-head"><div><span class="label rv">Work</span><h2 class="h2 rv d1">Three directions,<br>one way of seeing.</h2></div><p class="rv d2">Start with transportation, where I am heading. Each project page says what the question was, which data it used, what I found, where the method stops, and which part was mine.</p></div>
     <div class="doors three">
-      <a class="door panel rv" href="spatial.html"><img class="as-is" src="assets/img2/parking-door.webp" alt="" loading="lazy" style="object-position:60% 50%"><div class="in-d"><span class="label">01 · Spatial analytics</span><div><h3 class="metal">Spatial</h3><p>Web tools and analyses on transportation, land use and the walking environment.</p></div><span class="arrow">{ARROW}</span></div></a>
-      <a class="door panel rv d1" href="products.html"><img class="as-is" src="assets/img2/noc-ios3.webp" alt="" loading="lazy" style="object-position:50% 30%"><div class="in-d"><span class="label">02 · Products</span><div><h3 class="metal">Products</h3><p>MarketGlass and Nocturne: software I designed for my own daily use, from the problem to the last pixel.</p></div><span class="arrow">{ARROW}</span></div></a>
-      <a class="door panel rv d2" href="architecture.html"><img src="assets/img2/medilink-model-2.webp" alt="" loading="lazy" style="object-position:50% 30%"><div class="in-d"><span class="label">03 · Architecture</span><div><h3 class="metal">Architecture</h3><p>Five years of studio work, led by MediLink, an adaptive hospital for London.</p></div><span class="arrow">{ARROW}</span></div></a>
+      <a class="door panel rv" href="work.html#transport"><img class="as-is" src="assets/img2/parking-door.webp" alt="" loading="lazy" style="object-position:60% 50%"><div class="in-d"><span class="label">01 · 4 projects</span><div><h3 class="metal">Transportation &amp; mobility</h3><p>Downtown parking, shade on the walk, crash risk near schools and how a region travels.</p></div><span class="arrow">{ARROW}</span></div></a>
+      <a class="door panel rv d1" href="work.html#air"><img src="assets/img2/dusk-cabin.webp" alt="" loading="lazy" style="object-position:50% 50%"><div class="in-d"><span class="label">02 · 2 projects</span><div><h3 class="metal">Air travel &amp; transit hubs</h3><p>A window-seat planner for long flights, and a transit hub in Beijing reorganised around transfers.</p></div><span class="arrow">{ARROW}</span></div></a>
+      <a class="door panel rv d2" href="architecture.html"><img src="assets/img2/medilink-model-2.webp" alt="" loading="lazy" style="object-position:50% 30%"><div class="in-d"><span class="label">03 · 10 projects</span><div><h3 class="metal">Architecture</h3><p>Five years of studio work, led by MediLink, an adaptive hospital for London.</p></div><span class="arrow">{ARROW}</span></div></a>
+    </div>
+    <p class="doors-more rv"><a href="work.html#courses">Maps and coursework</a><span>·</span><a href="work.html#side">Side projects</a><span>·</span><a href="skills.html">Skills, by level</a></p>
+  </div>
+</section>
+
+<section class="now" id="now">
+  <div class="wrap xp">
+    <div><span class="label rv">Now</span><h2 class="h2 rv d1" style="margin-top:22px">What I'm<br>working on.</h2></div>
+    <div class="xp-list">
+      <div class="xp-row rv"><span class="when">Winter 2026–27</span><div><h4>Philadelphia transportation data in SQL, Python and Excel</h4><p>A winter project on bike-share and transit data, and a deeper pass through transportation planning methods.</p></div><span class="where">Self-directed</span></div>
+      <div class="xp-row rv d1"><span class="when">Spring 2027</span><div><h4>Smart Cities Practicum</h4><p>A semester-long analysis for a public-sector client, from the brief to the delivered tool.</p></div><span class="where">MUSA 8010, Penn</span></div>
+      <div class="xp-row rv d2"><span class="when">From June 2027</span><div><h4>Transportation and mobility analyst roles</h4><p>Planning consultancies, transit agencies and mobility data teams.</p></div><span class="where">Open to talk</span></div>
     </div>
   </div>
 </section>
@@ -195,13 +204,13 @@ home = f'''
 
 <section id="experience">
   <div class="wrap xp">
-    <div><span class="label rv">Experience</span><h2 class="h2 rv d1" style="margin-top:22px">Experience</h2></div>
+    <div><span class="label rv">Experience</span><h2 class="h2 rv d1" style="margin-top:22px">Experience &amp;<br>education</h2></div>
     <div class="xp-list">
-      <div class="xp-row rv"><span class="when">Nov 2026 — now</span><div><h4>Marketing Team Assistant</h4><p>Graphic design for International Student &amp; Scholar Services (ISSS), International Center</p></div><span class="where">University of Pennsylvania</span></div>
-      <div class="xp-row rv d1"><span class="when">Jan — May 2026</span><div><h4>Research Studio Assistant</h4><p>Studio publications, graphics and model photography for the Directed Research studio</p></div><span class="where">Syracuse Architecture</span></div>
-      <div class="xp-row rv d2"><span class="when">May — Aug 2024</span><div><h4>Summer Intern</h4><p>Nursing home and hospital, hot spring hotel, geology museum and café projects; client meetings</p></div><span class="where">WAY Studio, Beijing</span></div>
-      <div class="xp-row rv d3"><span class="when">2026 — 2027</span><div><h4>Master of Urban Spatial Analytics</h4><p>Weitzman School of Design</p></div><span class="where">University of Pennsylvania</span></div>
-      <div class="xp-row rv d4"><span class="when">2021 — 2026</span><div><h4>Bachelor of Architecture, minor in Real Estate</h4><p>Dean's List every year · Nominated for the James A. Britton Memorial Award, 2026</p></div><span class="where">Syracuse University</span></div>
+      <div class="xp-row rv"><span class="when">2026 — 2027</span><div><h4>Master of Urban Spatial Analytics</h4><p>Weitzman School of Design · MUSA Program Scholarship</p></div><span class="where">University of Pennsylvania</span></div>
+      <div class="xp-row rv d1"><span class="when">Nov 2026 — now</span><div><h4>Marketing Team Assistant</h4><p>Graphic design for International Student &amp; Scholar Services (ISSS), International Center</p></div><span class="where">University of Pennsylvania</span></div>
+      <div class="xp-row rv d2"><span class="when">2021 — 2026</span><div><h4>Bachelor of Architecture, minor in Real Estate</h4><p>Dean's List every year · Nominated for the James A. Britton Memorial Award, 2026</p></div><span class="where">Syracuse University</span></div>
+      <div class="xp-row rv d3"><span class="when">Jan — May 2026</span><div><h4>Research Studio Assistant</h4><p>Studio publications, graphics and model photography for the Directed Research studio</p></div><span class="where">Syracuse Architecture</span></div>
+      <div class="xp-row rv d4"><span class="when">May — Aug 2024</span><div><h4>Summer Intern</h4><p>Nursing home and hospital, hot spring hotel, geology museum and café projects; client meetings</p></div><span class="where">WAY Studio, Beijing</span></div>
     </div>
   </div>
 </section>
@@ -210,12 +219,13 @@ home = f'''
   <div class="wrap">
     <span class="label rv">Contact</span>
     <div class="rv d1"><a class="big-mail metal" href="mailto:terryxu0515@gmail.com">terryxu0515@gmail.com</a></div>
-    <div class="btns rv d2" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="https://github.com/terryboxuanxu" target="_blank" rel="noopener">GitHub {EXT}</a><a class="btn" href="resume.html">Résumé {ARROW}</a></div>
+    <div class="btns rv d2" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="resume.html">Résumé {ARROW}</a><a class="btn" href="https://github.com/terryboxuanxu" target="_blank" rel="noopener">GitHub {EXT}</a></div>
   </div>
 </section>
 '''
-page("index.html", "Terry Boxuan Xu · Urban Spatial Analytics & Architecture",
-     "Terry Boxuan Xu: urban spatial analytics (transportation, land use, data) and architecture. MUSA, University of Pennsylvania.", home, "home")
+page("index.html", "Terry Boxuan Xu · Transportation & Mobility Analytics, Architecture",
+     "Terry Boxuan Xu: transportation and mobility analytics with an architecture background. Master of Urban Spatial Analytics, University of Pennsylvania, May 2027.", home, "home")
+
 
 # =====================================================================
 # SPATIAL
@@ -235,166 +245,193 @@ def pv(poster, clip, alt):
     """Poster image that plays a short muted clip on hover (or in view on touch screens)."""
     return f'<span class="pv"><img src="assets/img2/{poster}" alt="{alt}" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/{clip}"></video><span class="pv-hint">Preview</span></span>'
 
-spatial = f'''
-<header class="page-hero">
-  <div class="wrap">
-    <span class="label rv">01 · Spatial analytics</span>
-    <h1 class="display"><span class="rv-line"><span class="metal">Tools for reading</span></span><span class="rv-line"><span class="metal">the <b>city.</b></span></span></h1>
-    <p class="lead rv d2">Web tools and analyses on transportation, land use and the walking environment, most of them built at Penn. Each one is a working tool or a finished analysis, not just a figure.</p>
-  </div>
-</header>
 
-<section class="cover-wrap" data-tags="landuse data transport">
-  <div class="wrap">
-    <div class="cover-feature panel rv" data-pv-host>
-      <div class="cf-in">
-        <span class="label">01 · Featured · Web app</span>
-        <h2 class="metal" id="cover-title" data-vt-name="vt-parking">Downtown Parking Footprint</h2>
-        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else. Measured in 50 cities with one rule, screened lot by lot, checked against the Parking Reform Network's map, with an AI model that finds lots missing from OpenStreetMap.</p>
-        <div class="cf-stats"><span><b>50</b>downtowns</span><span><b>13,346</b>lots measured</span><span><b>534</b>found by AI</span></div>
-        <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title">Open case study {ARROW}</a><a class="btn" href="projects/parking.html#demo">Watch the demo</a><a class="btn ghost" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
-      </div>
-      <a class="cf-shot" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo">{browser("terryboxuanxu.github.io/downtown-parking-footprint", pv("parking-app.webp", "parking-preview.mp4", "The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking, 27.2% by the Parking Reform Network method"))}</a>
-    </div>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="filter-bar">
-    <div class="seg" role="tablist" aria-label="Filter by topic"><span class="pill"></span>
-      <button class="on" data-f="all">All</button><button data-f="transport">Transportation</button><button data-f="landuse">Planning &amp; land use</button><button data-f="data">Data &amp; AI</button><button data-f="carto">Cartography</button>
-    </div>
-    <span class="count"></span>
-  </div>
-
-  <!-- 02 HeatScape -->
-  <article class="show" id="heatscape" data-tags="transport data">
-    <div class="show-head">
-      <span class="idx rv">02</span>
-      <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Pick one of thirty downtowns, a start and an end: building heights and tree crowns come from USGS LiDAR, and a time-aware router finds the shadier way in summer and the sunnier one in winter.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">OSMnx</span><span class="chip">LiDAR · 3DEP</span><span class="chip">scikit-learn</span><span class="chip">Web Workers</span><span class="chip">MUSA 5500 · Solo</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="projects/heatscape.html" data-vt="#t-heatscape">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
-    </div>
-    <div class="show-grid">
-      <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo">{browser("terryboxuanxu.github.io/Geospatial-Heatscape", pv("heatscape-demo.webp", "heatscape-preview.mp4", "HeatScape comparing the shortest and the shadiest walk from Union Station to Cloud Gate in Chicago"))}</a>
-      <div class="show-side">
-        <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: the shadiest (green) and the shortest (orange) walk from Union Station to Cloud Gate, 4.3 minutes less direct sun for 6 seconds more walking"><img src="assets/img2/heat-routes.webp" alt="Shadiest and shortest routes in Chicago" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-        <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-winter.webp" data-cap="The same trip in January: winter flips the goal to the sunniest route"><img src="assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-      </div>
-    </div>
-    <div class="stats rv"><div><b data-count="30">30</b><span>U.S. city centres</span></div><div><b>2 m</b><span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
-  </article>
-
-  <!-- 03 Dusk Till Dawn -->
-  <article class="show" id="dusk" data-tags="carto data transport">
-    <div class="show-head">
-      <span class="idx rv">03</span>
-      <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">A window-seat planner for long flights. Pick a trip and compare departure times by the light you will see outside: sunrise, sunset, the city at takeoff. Then check the aircraft that flies the route, walk its 3D cabin to your seat and look out of the window. It began as two maps for the 30 Day Map Challenge.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Solar geometry</span><span class="chip">three.js</span><span class="chip">BTS flight data</span><span class="chip">NASA imagery</span><span class="chip">Solo</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
-    </div>
-    <div class="show-grid">
-      <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Dusk Till Dawn demo">{browser("terryboxuanxu.github.io/dusk-till-dawn", pv("dusk-demo.webp", "dusk-preview.mp4", "Dusk Till Dawn comparing three departure times from New York to Tokyo by the light outside the window"))}</a>
-      <div class="show-side">
-        <div class="shot rv d1" data-lb="dusk" data-full="assets/img2/dusk-cabin.webp" data-cap="Walk the 3D cabin of the Boeing 787-9 to seat 43A, with the light outside for the chosen departure"><img src="assets/img2/dusk-cabin.webp" alt="The 3D cabin of a Boeing 787-9 at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-        <div class="shot rv d2" data-lb="dusk" data-full="assets/img2/dusk-window.webp" data-cap="Seat 43A, left window: sunrise over the Pacific on the 07:00 departure from New York to Tokyo"><img src="assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-      </div>
-    </div>
-    <div class="stats rv"><div><b>3,882</b><span>airports with scheduled service</span></div><div><b data-count="13">13</b><span>aircraft types, drawn to published dimensions</span></div><div><b data-count="95">95</b><span>airline liveries</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
-  </article>
-
-  <!-- 04 Map challenge -->
-  <article class="show" id="maps" data-tags="carto">
-    <div class="show-head">
-      <span class="idx rv">04</span>
-      <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">The 2026 #30DayMapChallenge with the MUSA community: static maps in R with ggplot2 and sf. A practice in finishing: every map has a question, a palette and a title. Two of the days grew into Dusk Till Dawn.</p></div>
-      <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/dusk-till-dawn" target="_blank" rel="noopener">All maps and code {EXT}</a></div>
-    </div>
-    <div class="gallery">{gallery}</div>
-  </article>
-
-  <!-- Coursework archive (collapsed) -->
-  <details class="more-work archive" id="courses" data-tags="transport landuse data" data-tally="no">
-    <summary><h3>Coursework archive</h3><span class="pm"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg></span></summary>
-    <div class="archive-in">
-    <p class="muted" style="margin:0 0 30px;max-width:44em">Shorter analyses from Penn courses. Each card states the question and the answer.</p>
-    <div class="course-head rv" data-tags="landuse data" data-tally="no"><div><h3>MUSA 5080 · Public Policy Analytics</h3><p>Fall 2026 · R, tidycensus, sf · solo except the Chicago model and the Final Challenge (teams)</p></div></div>
-    <div class="show-grid" data-tags="landuse data" data-tally="no" style="margin-bottom:22px">
-      <div class="rv">{browser("terryboxuanxu.github.io/MUSA-5080-portfolio", '<a href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/" target="_blank" rel="noopener"><img src="assets/img2/ui-musa.webp" alt="The Assignments page of the MUSA 5080 course site, led by the Final Challenge" loading="lazy"></a>')}</div>
-      <div class="note panel rv d1"><div class="bd"><small>Final Challenge · team of four</small><h4>Which five school streets should Philadelphia inspect first?</h4><p>We forecast school-hour crashes across 1,826 campus–street pairs and asked which schools the screening might overlook. My part: shaping the question with the team, organising the repository with a teammate, and revising the report's sections on camera eligibility and equity.</p><a class="more" href="https://dogzzl1xy.github.io/ppa_final/" target="_blank" rel="noopener">Read the report</a> <a class="more" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener" style="margin-left:18px">Course site</a></div></div>
-    </div>
-    <div class="notes" data-tags="landuse data" data-tally="no">
-      <a class="note panel rv" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment3.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-poverty.webp" alt="" loading="lazy"></div><div class="bd"><small>Verify the claim</small><h4>Did poverty really change in Philadelphia's tracts?</h4><p>Rebuilt a news story's data from ACS 2006–10 and 2013–17. At 90% confidence, 313 of 376 tracts show no detectable change.</p><span class="more">Read the analysis</span></div></a>
-      <a class="note panel rv d1" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment5.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-chicago.webp" alt="" loading="lazy"></div><div class="bd"><small>Prediction · team</small><h4>What predicts a Chicago house price?</h4><p>Location and crime features with a north/south term and 10-fold cross-validation, checked for errors across neighbourhoods.</p><span class="more">Read the analysis</span></div></a>
-      <a class="note panel rv d2" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment6.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-parole.webp" alt="" loading="lazy"></div><div class="bd"><small>Algorithmic fairness</small><h4>Is a parole risk model fair if it ignores race?</h4><p>Leaving race out did not equalise errors. I compare thresholds for supervision versus reentry services.</p><span class="more">Read the analysis</span></div></a>
-    </div>
-    <div style="height:56px"></div>
-    <div class="course-head rv" data-tags="transport data" data-tally="no"><div><h3>CPLN 5500 · Introduction to Transportation Planning</h3><p>Fall 2026 · Prof. Erick Guerra · with Yogi Patnaik</p></div></div>
-    <div class="hts-grid" data-tags="transport data" data-tally="no" style="margin-bottom:56px">
-      <div class="panel hts-chart rv">{hts_chart()}</div>
-      <div class="note panel rv d1"><div class="bd"><small>Household travel survey · R · team</small><h4>Who drives, and who walks?</h4><p>A weighted analysis of the DVRPC household travel survey for the Philadelphia region, joining the household, person and trip tables. Below $10,000 a year, 28% of trips are by car and about two in three are on foot or by transit. From $50,000 up, cars carry more than 80%.</p>
-        <div class="hts-stats"><div><b>5.6M</b><span>residents represented</span></div><div><b>75 min</b><span>of travel per person per day</span></div><div><b>0.9%</b><span>of trips by bike</span></div></div></div></div>
-    </div>
-    </div>
-  </details>
-</div>
-
-<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
-'''
-page("spatial.html", "Spatial Analytics · Terry Boxuan Xu",
-     "Web products and analyses on transportation, land use and the walking environment: Downtown Parking Footprint, HeatScape, Dusk Till Dawn, map challenge and coursework.", spatial, "spatial")
 
 
 # =====================================================================
 # PRODUCTS
 # =====================================================================
 LB = '''<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>'''
-products = f'''
+
+def crash_chart():
+    # Pedestrian screen (2023-25 test years): share of street-years with a pedestrian crash that the top-5% screen flagged.
+    rows = [("High-income tracts", 25.0, "31 of 124"), ("Low-income tracts", 17.9, "36 of 201"), ("District high schools", 27.9, "24 of 86"), ("District K–8 schools", 10.5, "18 of 172")]
+    aria = 'role="img" aria-label="Share of street-years with a pedestrian crash that the screen flagged: 25.0% in high-income tracts, 17.9% in low-income tracts, 27.9% at district high schools, 10.5% at district K–8 schools"'
+    hi = lambda lab: " hi" if "Low" in lab or "K–8" in lab else ""
+    # wide: labels left of the bars
+    W, L, R, T, rh = 560, 170, 90, 30, 46
+    H = T + rh * len(rows) + 34
+    x = lambda v: L + (W - L - R) * v / 40
+    g = "".join(f'<line x1="{x(v):.1f}" y1="{T-8}" x2="{x(v):.1f}" y2="{T + rh*len(rows)}" class="gl"/><text x="{x(v):.1f}" y="{T + rh*len(rows) + 22}" class="tk" text-anchor="middle">{v}%</text>' for v in (0, 10, 20, 30, 40))
+    b = ""
+    for i, (lab, v, n) in enumerate(rows):
+        y = T + i * rh + 8
+        b += f'<text x="{L-14}" y="{y+17}" class="lb2" text-anchor="end">{lab}</text><rect x="{L}" y="{y}" width="{x(v)-L:.1f}" height="24" rx="3" class="bar{hi(lab)}"/><text x="{x(v)+8:.1f}" y="{y+17}" class="val">{v}% <tspan class="sub">{n}</tspan></text>'
+        if i == 1: b += f'<line x1="{L-150}" y1="{y+rh-3}" x2="{W-10}" y2="{y+rh-3}" class="sep"/>'
+    wide = f'<svg class="crash-chart wide" viewBox="0 0 {W} {H}" {aria}>{g}{b}</svg>'
+    # narrow (phones): label above each bar
+    W2, R2, rh2 = 340, 100, 52
+    x2 = lambda v: (W2 - R2) * v / 40
+    b2 = ""
+    for i, (lab, v, n) in enumerate(rows):
+        y = 6 + i * rh2 + (10 if i > 1 else 0)
+        b2 += f'<text x="0" y="{y+12}" class="lb2">{lab}</text><rect x="0" y="{y+20}" width="{x2(v):.1f}" height="18" rx="3" class="bar{hi(lab)}"/><text x="{x2(v)+8:.1f}" y="{y+34}" class="val">{v}% <tspan class="sub">{n}</tspan></text>'
+    H2 = 6 + len(rows) * rh2 + 14
+    narrow = f'<svg class="crash-chart narrow" viewBox="0 0 {W2} {H2}" {aria}>{b2}</svg>'
+    return wide + narrow
+
+def side_card(href, img, small, title, text, d=""):
+    return f'<a class="side-card panel rv {d}" href="{href}"><div class="im"><img src="assets/img2/{img}" alt="" loading="lazy"></div><div class="bd"><small>{small}</small><h4>{title}</h4><p>{text}</p></div><span class="ib">{ARROW}</span></a>'
+
+work = f'''
 <header class="page-hero">
   <div class="wrap">
-    <span class="label rv">02 · Products</span>
-    <h1 class="display"><span class="rv-line"><span class="metal">Software I wanted</span></span><span class="rv-line"><span class="metal">to <b>use myself.</b></span></span></h1>
-    <p class="lead rv d2">Two side projects where I am the first user: a market simulator for practising decisions with no money at stake, and a private console for the day with its iPhone companion. I treat each one as a product case: the problem, the user, the decisions and what I left out.</p>
+    <span class="label rv">Work</span>
+    <h1 class="display"><span class="rv-line"><span class="metal">Questions about</span></span><span class="rv-line"><span class="metal">how people <b>move.</b></span></span></h1>
+    <p class="lead rv d2">Grouped by direction: transportation and mobility first, then air travel and transit hubs, then maps and coursework. Every case study states the question, the data, the result, where the method stops, and which part was mine.</p>
+    <nav class="jump rv d3" aria-label="Sections"><a href="#transport"><span>01</span>Transportation &amp; mobility</a><a href="#air"><span>02</span>Air travel &amp; hubs</a><a href="#courses"><span>03</span>Maps &amp; coursework</a><a href="architecture.html"><span>04</span>Architecture</a><a href="#side"><span>+</span>Side projects</a></nav>
   </div>
 </header>
 
-<div class="wrap" style="padding-bottom:40px">
-  <!-- 01 MarketGlass -->
-  <article class="show" id="marketglass">
-    <div class="show-head">
-      <span class="idx rv">01</span>
-      <div><h2 class="metal rv d1" id="t-marketglass" data-vt-name="vt-marketglass">MarketGlass</h2><p class="rv d2">A paper-trading simulator that replays real daily prices one session at a time. You decide before the next open is revealed, so hindsight can't creep in. A question bank turns chart reading into practice, and a minute-by-minute mode adds an order ticket. No real money and no broker: it is a place to practise.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Product design</span><span class="chip">Interaction design</span><span class="chip">Accessible colour</span><span class="chip">English · 中文</span><span class="chip">Solo</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="projects/marketglass.html" data-vt="#t-marketglass">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/personal_stock_trader/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
-    </div>
-    <div class="show-grid">
-      <a class="rv" href="projects/marketglass.html#demo" data-pv-host aria-label="Watch the MarketGlass demo">{browser("", pv("marketglass-demo.webp", "marketglass-preview.mp4", "MarketGlass historical replay: a $100 paper buy of NVIDIA filled at the next open"))}</a>
-      <div class="show-side">
-        <div class="shot rv d1" data-lb="mg" data-full="assets/img2/marketglass-quiz.webp" data-cap="Question bank: read the chart, then pick the next close from three answers"><img src="assets/img2/marketglass-quiz.webp" alt="MarketGlass question bank" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-        <div class="shot rv d2" data-lb="mg" data-full="assets/img2/marketglass-minute.webp" data-cap="Stock details: a simulated trading day in one-minute bars, with a paper order ticket"><img src="assets/img2/marketglass-minute.webp" alt="MarketGlass minute-by-minute simulation with a paper order ticket" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+<section class="group" id="transport">
+  <div class="wrap">
+    <div class="group-head"><span class="label rv">01 · Transportation &amp; mobility</span><h2 class="h2 rv d1">Where people park,<br>walk and cross.</h2><p class="rv d2">Street-level questions about land, comfort and safety, measured with one consistent method and drawn so the answer can be checked.</p></div>
+    <div class="cover-feature panel rv" data-pv-host>
+      <div class="cf-in">
+        <span class="label">Featured · Web app · MUSA 6950 · Solo</span>
+        <h2 class="metal" id="cover-title" data-vt-name="vt-parking">Downtown Parking Footprint</h2>
+        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else. Measured in 50 cities with one rule, screened lot by lot, checked against the Parking Reform Network's map, with an AI model that finds lots missing from OpenStreetMap.</p>
+        <div class="cf-stats"><span><b>50</b>downtowns</span><span><b>13,346</b>lots measured</span><span><b>0.86</b>rank agreement with PRN</span></div>
+        <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title">Case study {ARROW}</a><a class="btn" href="projects/parking.html#demo">Watch the demo</a><a class="btn ghost" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
       </div>
+      <a class="cf-shot" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo">{browser("terryboxuanxu.github.io/downtown-parking-footprint", pv("parking-app.webp", "parking-preview.mp4", "The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking, 27.2% by the Parking Reform Network method"))}</a>
     </div>
-    <div class="stats rv"><div><b data-count="501">501</b><span>real sessions per stock</span></div><div><b data-count="600">600</b><span>chart questions in three levels</span></div><div><b>▲ ▼</b><span>direction never shown by colour alone</span></div><div><b>$0</b><span>real money: paper trading only</span></div></div>
-  </article>
 
-  <!-- 02 Nocturne -->
-  <article class="show" id="nocturne">
-    <div class="show-head">
-      <span class="idx rv">02</span>
-      <div><h2 class="metal rv d1" id="t-nocturne" data-vt-name="vt-nocturne">Nocturne</h2><p class="rv d2">A private console for the day: tasks, goals, workouts, body metrics, meals, study and money in one dark, quiet interface, and an iOS companion app designed in the same system. Nocturne holds my own records, so it stays private; what you see here is the Figma file and its prototypes, filled with fictional demo data.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Figma</span><span class="chip">UI design</span><span class="chip">Design system</span><span class="chip">iOS app design</span><span class="chip">Prototyping</span><span class="chip">Solo</span></div></div>
-      <div class="act rv d2"><a class="btn solid" href="projects/nocturne.html" data-vt="#t-nocturne">Case study {ARROW}</a><a class="btn" href="projects/nocturne.html#demo">Watch the prototype</a></div>
-    </div>
-    <div class="show-grid">
-      <div class="shot rv" data-lb="noc" data-full="assets/img2/noc-canvas.webp" data-cap="The Nocturne Figma file: iOS companion app, desktop console and design system"><img src="assets/img2/noc-canvas.webp" alt="Nocturne design canvas with iOS frames, desktop frames, foundations and components" loading="lazy"></div>
-      <div class="show-side">
-        <div class="shot rv d1" data-lb="noc" data-full="assets/img2/noc-ios.webp" data-cap="iOS companion app: lock screen, Today, To-do, Body, Money and the new transaction sheet, linked as a prototype"><img src="assets/img2/noc-ios3.webp" alt="Nocturne iOS frames for Today, To-do and Body, linked as a prototype" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-        <div class="shot rv d2" data-lb="noc" data-full="assets/img2/noc-redline.webp" data-cap="Spacing specs on the Money screen: 20 pt margins, 12 pt between cards, a tab bar 14 pt from the edges"><img src="assets/img2/noc-redline.webp" alt="Nocturne spacing specs on the iOS Money screen" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+    <article class="show" id="heatscape">
+      <div class="show-head">
+        <span class="idx rv">02</span>
+        <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Pick one of thirty downtowns, a start and an end: building heights and tree crowns come from USGS LiDAR, and a time-aware router finds the shadier way in summer and the sunnier one in winter.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Pedestrian routing</span><span class="chip">LiDAR · 3DEP</span><span class="chip">OSMnx</span><span class="chip">Random forest</span><span class="chip">MUSA 5500 · Solo</span></div></div>
+        <div class="act rv d2"><a class="btn solid" href="projects/heatscape.html" data-vt="#t-heatscape">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
       </div>
+      <div class="show-grid">
+        <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo">{browser("terryboxuanxu.github.io/Geospatial-Heatscape", pv("heatscape-demo.webp", "heatscape-preview.mp4", "HeatScape comparing the shortest and the shadiest walk from Union Station to Cloud Gate in Chicago"))}</a>
+        <div class="show-side">
+          <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: the shadiest (green) and the shortest (orange) walk from Union Station to Cloud Gate, 4.3 minutes less direct sun for 6 seconds more walking"><img src="assets/img2/heat-routes.webp" alt="Shadiest and shortest routes in Chicago" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-winter.webp" data-cap="The same trip in January: winter flips the goal to the sunniest route"><img src="assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        </div>
+      </div>
+      <div class="stats rv"><div><b data-count="30">30</b><span>U.S. city centres</span></div><div><b>2 m</b><span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div><b>4.3 min</b><span>less sun for 6 s more walking, Chicago example</span></div></div>
+    </article>
+
+    <article class="show" id="crash">
+      <div class="show-head">
+        <span class="idx rv">03</span>
+        <div><h2 class="metal rv d1">School-Street Crash Screening</h2><p class="rv d2">Which streets around Philadelphia's schools should the city's transportation team look at first? Our team forecast school-hour crashes for 1,826 campus–street pairs around 456 campuses, trained on 2016–22 and tested on 2023–25, then asked which schools the screen would overlook.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">PennDOT crash records</span><span class="chip">Poisson regression</span><span class="chip">Out-of-time test</span><span class="chip">Equity check</span><span class="chip">MUSA 5080 · Team of four</span></div></div>
+        <div class="act rv d2"><a class="btn solid" href="https://dogzzl1xy.github.io/ppa_final/" target="_blank" rel="noopener">Read the report {EXT}</a></div>
+      </div>
+      <div class="crash-grid">
+        <figure class="panel crash-fig rv"><figcaption><small>Pedestrian screen, 2023–25 test years</small><b>Share of streets with a pedestrian crash that the top-5% screen flagged</b></figcaption>{crash_chart()}<p class="src">Source: team report, out-of-time test. The screen caught fewer of the affected streets near K–8 schools and in low-income tracts.</p></figure>
+        <div class="note panel rv d1"><div class="bd"><small>My part</small><h4>The equity and camera sections, and the repository.</h4><p>I helped shape the question with the team, organised the project repository with a teammate, and revised the report's sections on equity and speed-camera eligibility. The crash models were built and evaluated by my teammates.</p>
+          <div class="hts-stats"><div><b>0.80</b><span>AUC, pedestrian model</span></div><div><b>40.3%</b><span>of flagged streets had a crash (8.8% base rate)</span></div><div><b>22.9%</b><span>of crash streets caught by the top 5%</span></div></div></div></div>
+      </div>
+    </article>
+
+    <article class="show" id="travel">
+      <div class="show-head">
+        <span class="idx rv">04</span>
+        <div><h2 class="metal rv d1">Who Drives, Who Walks</h2><p class="rv d2">A weighted analysis of the DVRPC household travel survey for the Philadelphia region, joining the household, person and trip tables. Below $10,000 a year, 28% of trips are by car and about two in three are on foot or by transit. From $50,000 up, cars carry more than 80%.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Household travel survey</span><span class="chip">Expansion weights</span><span class="chip">R</span><span class="chip">CPLN 5500 · with Yogi Patnaik</span></div></div>
+      </div>
+      <div class="hts-grid">
+        <div class="panel hts-chart rv">{hts_chart()}</div>
+        <div class="note panel rv d1"><div class="bd"><small>CPLN 5500 · Introduction to Transportation Planning · Fall 2026</small><h4>Income shapes how a region travels.</h4><p>Trips are weighted to represent the region's residents, so each share is a regional estimate rather than a count of survey answers.</p>
+          <div class="hts-stats"><div><b>5.6M</b><span>residents represented</span></div><div><b>75 min</b><span>of travel per person per day</span></div><div><b>0.9%</b><span>of trips by bike</span></div></div></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="group" id="air">
+  <div class="wrap">
+    <div class="group-head"><span class="label rv">02 · Air travel &amp; transit hubs</span><h2 class="h2 rv d1">The trip between,<br>seen by the traveller.</h2><p class="rv d2">Long-distance travel from the passenger's side: the light along a flight route, and how a hub moves people between lines.</p></div>
+    <article class="show" id="dusk">
+      <div class="show-head">
+        <span class="idx rv">05</span>
+        <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">A window-seat planner for long flights. Pick a trip and compare departure times by the light you will see outside: sunrise, sunset, the city at takeoff. Then check the aircraft that flies the route, walk its 3D cabin to your seat and look out of the window. It began as two maps for the 30 Day Map Challenge.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Solar geometry</span><span class="chip">BTS flight data</span><span class="chip">3D cabin</span><span class="chip">NASA imagery</span><span class="chip">Solo</span></div></div>
+        <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
+      </div>
+      <div class="show-grid">
+        <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Dusk Till Dawn demo">{browser("terryboxuanxu.github.io/dusk-till-dawn", pv("dusk-demo.webp", "dusk-preview.mp4", "Dusk Till Dawn comparing three departure times from New York to Tokyo by the light outside the window"))}</a>
+        <div class="show-side">
+          <div class="shot rv d1" data-lb="dusk" data-full="assets/img2/dusk-cabin.webp" data-cap="Walk the 3D cabin of the Boeing 787-9 to seat 43A, with the light outside for the chosen departure"><img src="assets/img2/dusk-cabin.webp" alt="The 3D cabin of a Boeing 787-9 at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d2" data-lb="dusk" data-full="assets/img2/dusk-window.webp" data-cap="Seat 43A, left window: sunrise on the 07:00 departure from New York to Tokyo"><img src="assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+        </div>
+      </div>
+      <div class="stats rv"><div><b>3,882</b><span>airports with scheduled service</span></div><div><b data-count="13">13</b><span>aircraft types, drawn to published dimensions</span></div><div><b data-count="95">95</b><span>airline liveries</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
+    </article>
+
+    <a class="hub-card panel rv" href="architecture.html#convergent">
+      <div class="im"><img src="assets/img2/cover-convergent.webp" alt="Convergent Axis: the reorganised Xizhimen transit hub, Beijing" loading="lazy"></div>
+      <div class="bd"><span class="idx">06</span><small>Urban design · Syracuse Architecture · 2025 · team of three</small><h3 class="metal">Convergent Axis</h3><p>Xizhimen in Beijing links three subway lines and Beijing North Railway Station through a tangle of elevated bridges. The project reorganises transfers and pedestrian routes between the station, the mall and the subway: architecture as a transportation problem.</p><span class="more">Open the drawings {ARROW}</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="group" id="courses">
+  <div class="wrap">
+    <div class="group-head"><span class="label rv">03 · Maps &amp; coursework</span><h2 class="h2 rv d1">Practice in finishing.</h2><p class="rv d2">Static maps for the 30 Day Map Challenge and shorter analyses from Penn courses. Each card states the question and the answer.</p></div>
+    <article class="show" id="maps">
+      <div class="show-head">
+        <span class="idx rv">07</span>
+        <div><h2 class="metal rv d1">30 Day Map Challenge</h2><p class="rv d2">The 2026 #30DayMapChallenge with the MUSA community: static maps in R with ggplot2 and sf. Every map has a question, a palette and a title. Two of the days grew into Dusk Till Dawn.</p></div>
+        <div class="act rv d2"><a class="btn" href="https://github.com/terryboxuanxu/dusk-till-dawn" target="_blank" rel="noopener">All maps and code {EXT}</a></div>
+      </div>
+      <div class="gallery">{gallery}</div>
+    </article>
+    <div class="course-head rv" id="musa5080"><div><h3>MUSA 5080 · Public Policy Analytics</h3><p>Fall 2026 · R, tidycensus, sf · solo except the Chicago model and the Final Challenge (teams)</p></div><a class="btn" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/" target="_blank" rel="noopener">Course site {EXT}</a></div>
+    <div class="notes">
+      <a class="note panel rv" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment3.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-poverty.webp" alt="" loading="lazy"></div><div class="bd"><small>Verify the claim</small><h4>Did poverty really change in Philadelphia's tracts?</h4><p>Rebuilt a news story's data from ACS 2006–10 and 2013–17. At 90% confidence, 313 of 376 tracts show no detectable change.</p><span class="more">Read the analysis</span></div></a>
+      <a class="note panel rv d1" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment5.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-chicago.webp" alt="" loading="lazy"></div><div class="bd"><small>Prediction · team</small><h4>What predicts a Chicago house price?</h4><p>Location and crime features with a north/south term and 10-fold cross-validation, checked for errors across neighbourhoods.</p><span class="more">Read the analysis</span></div></a>
+      <a class="note panel rv d2" href="https://terryboxuanxu.github.io/MUSA-5080-portfolio/assignments/assignment6.html" target="_blank" rel="noopener"><div class="im light"><img src="assets/img2/musa-parole.webp" alt="" loading="lazy"></div><div class="bd"><small>Algorithmic fairness</small><h4>Is a parole risk model fair if it ignores race?</h4><p>Leaving race out did not equalise errors. I compare thresholds for supervision versus reentry services.</p><span class="more">Read the analysis</span></div></a>
     </div>
-    <div class="stats rv"><div><b data-count="7">7</b><span>modules in one console</span></div><div><b data-count="2">2</b><span>platforms, one design system</span></div><div><b>⌘K</b><span>every page and record one keystroke away</span></div><div><b>0</b><span>real records shown</span></div></div>
-  </article>
-</div>
+  </div>
+</section>
+
+<section class="group" id="architecture-link">
+  <div class="wrap">
+    <a class="door panel wide rv" href="architecture.html"><img src="assets/img2/cover-medilink.webp" alt="" loading="lazy" style="object-position:50% 40%"><div class="in-d"><span class="label">04 · Architecture</span><div><h3 class="metal">Five years of studio work.</h3><p>MediLink, Convergent Axis and eight more projects, each in its original portfolio layout.</p></div><span class="arrow">{ARROW}</span></div></a>
+  </div>
+</section>
+
+<section class="group side" id="side">
+  <div class="wrap">
+    <div class="group-head small"><span class="label rv">Side projects</span><p class="rv d1">Two small things I made for myself, outside coursework.</p></div>
+    <div class="side-grid">
+      {side_card("projects/marketglass.html", "marketglass-demo.webp", "Paper trading · web app", "MarketGlass", "Replays real daily prices one session at a time, so every trade is made without hindsight.")}
+      {side_card("projects/nocturne.html", "noc-ios3.webp", "Personal console · Figma", "Nocturne", "A private daily console and its iOS companion, shown as design frames with fictional data.", "d1")}
+    </div>
+  </div>
+</section>
 {LB}
 '''
-page("products.html", "Products · Terry Boxuan Xu",
-     "Product cases by Terry Boxuan Xu: MarketGlass, a paper-trading simulator, and Nocturne, a private daily console with an iOS companion app.", products, "products")
+page("work.html", "Work · Terry Boxuan Xu",
+     "Transportation and mobility projects by Terry Boxuan Xu: downtown parking, pedestrian shade routing, school-street crash screening, household travel, flights and transit hubs.", work, "work")
+
+def redirect(path, to, title):
+    R = "../" * path.count("/")
+    html = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{title}</title><meta name="robots" content="noindex">
+<link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}">
+<script>location.replace("{to}" + (location.hash && "{to}".indexOf("#") < 0 ? location.hash : ""))</script>
+<style>html{{background:#08090a;color:#7c828c;font:14px Helvetica,Arial,sans-serif}}a{{color:#e6e8eb}}</style></head>
+<body><p style="padding:40px">This page moved: <a href="{to}">{title}</a>.</p></body></html>
+'''
+    open(SITE + path, "w").write(html); print("wrote redirect", path, "->", to)
+
+redirect("spatial.html", "work.html", "Work")
+redirect("products.html", "work.html#side", "Side projects")
+redirect("tools.html", "skills.html", "Skills")
+
+
 
 # =====================================================================
 # ARCHITECTURE
@@ -484,56 +521,68 @@ page("architecture.html", "Architecture · Terry Boxuan Xu",
 # =====================================================================
 # TOOLS (skills x projects matrix)
 # =====================================================================
-cols = ["Parking", "HeatScape", "Dusk Till Dawn", "MarketGlass", "Nocturne", "Map Challenge", "Policy Analytics", "Travel Survey", "MediLink", "Studios"]
-rows = [
-    ("Analysis", None),
-    ("Python", "pandas, GeoPandas", [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]),
-    ("R", "tidyverse, sf, tidycensus", [0, 0, 0, 0, 0, 1, 1, 1, 0, 0]),
-    ("Spatial statistics", "MOE, confidence tests", [0, 0, 0, 0, 0, 0, 1, 0, 0, 0]),
-    ("Machine learning", "U-Net, random forest, logistic", [1, 1, 0, 0, 0, 0, 1, 0, 0, 0]),
-    ("Network routing", "OSMnx, Dijkstra", [0, 1, 0, 0, 0, 0, 0, 0, 0, 0]),
-    ("Survey weighting", "expansion weights, table joins", [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]),
-    ("Data sources", None),
-    ("Census · ACS · LODES", "", [1, 0, 0, 0, 0, 0, 1, 0, 0, 0]),
-    ("OpenStreetMap", "", [1, 1, 0, 0, 0, 1, 0, 0, 0, 0]),
-    ("LiDAR · imagery", "USGS 3DEP, NAIP, Black Marble", [1, 1, 1, 0, 0, 0, 0, 0, 0, 0]),
-    ("Travel surveys", "DVRPC household travel survey", [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]),
-    ("Flight · market data", "BTS T-100, OurAirports, daily prices", [0, 0, 1, 1, 0, 0, 0, 0, 0, 0]),
-    ("Communication", None),
-    ("Web mapping · 3D", "MapLibre, WebGL, three.js, Leaflet", [1, 1, 1, 0, 0, 0, 0, 0, 0, 0]),
-    ("Cartography", "ggplot2, ArcGIS", [1, 0, 1, 0, 0, 1, 1, 0, 0, 0]),
-    ("Quarto · GitHub Pages", "", [1, 1, 1, 1, 0, 1, 1, 0, 0, 0]),
-    ("Product & interface", None),
-    ("Product definition", "problem, user, scope", [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]),
-    ("UI & interaction design", "flows, states, accessibility", [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]),
-    ("Design systems · prototyping", "tokens, components, specs", [0, 0, 0, 1, 1, 0, 0, 0, 0, 0]),
-    ("Figma", "frames, components, prototypes", [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]),
-    ("Design", None),
-    ("Rhino · Grasshopper · Revit", "", [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]),
-    ("Rendering", "Enscape, Twinmotion, Unreal", [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]),
-    ("Adobe CC", "Photoshop, Illustrator, InDesign", [1, 0, 0, 0, 0, 1, 0, 0, 1, 1]),
-    ("Model making", "laser cutting, 3D printing", [0, 0, 0, 0, 0, 0, 0, 0, 1, 1]),
+groups = [
+    ("Data analysis", [("Parking", "projects/parking.html"), ("HeatScape", "projects/heatscape.html"), ("Policy analytics", "work.html#musa5080"), ("Travel survey", "work.html#travel")], [
+        ("SQL", "joins, aggregation, window functions · SQLite, PostgreSQL"),
+        ("Python", "pandas, GeoPandas, OSMnx, scikit-learn"),
+        ("R", "tidyverse, sf, tidycensus, ggplot2"),
+        ("Excel", "PivotTables, lookups, Power Query, scenario analysis"),
+    ]),
+    ("GIS &amp; spatial analysis", [("Parking", "projects/parking.html"), ("HeatScape", "projects/heatscape.html"), ("Dusk Till Dawn", "projects/dusk.html"), ("Map Challenge", "work.html#maps")], [
+        ("ArcGIS Pro", "geoprocessing, spatial joins, map layouts"),
+        ("Network analysis", "street graphs and shortest paths with custom costs"),
+        ("LiDAR &amp; imagery", "USGS 3DEP elevation, NAIP aerial imagery"),
+        ("Web mapping", "MapLibre, interactive maps for the public"),
+    ]),
+    ("Transportation planning", [("Travel survey", "work.html#travel"), ("Crash screening", "work.html#crash"), ("Parking", "projects/parking.html"), ("HeatScape", "projects/heatscape.html")], [
+        ("Travel surveys", "household, person and trip tables, expansion weights"),
+        ("Travel demand", "trip generation, mode choice, demand regression"),
+        ("Safety analysis", "crash screening and who the screen misses"),
+        ("Evaluation", "level of service, cost–benefit, NPV"),
+        ("Walking &amp; parking", "pedestrian routes, shade, downtown parking inventories"),
+    ]),
+    ("Statistics &amp; modelling", [("Policy analytics", "work.html#musa5080"), ("HeatScape", "projects/heatscape.html"), ("Parking", "projects/parking.html"), ("Crash screening", "work.html#crash")], [
+        ("Regression", "linear, logistic and count models, cross-validation"),
+        ("Uncertainty", "margins of error, confidence tests"),
+        ("Machine learning", "random forest, U-Net image segmentation"),
+    ]),
+    ("Data sources", [("Work", "work.html")], [
+        ("Census &amp; jobs", "ACS, tidycensus, LEHD LODES"),
+        ("Travel &amp; safety", "DVRPC household travel survey, PennDOT crash records, BTS flight data"),
+        ("Open map data", "OpenStreetMap, OurAirports"),
+    ]),
+    ("Communication", [("Work", "work.html"), ("Architecture", "architecture.html")], [
+        ("Maps &amp; charts", "ggplot2, cartography, figures for reports"),
+        ("Reports &amp; sites", "Quarto, GitHub Pages"),
+        ("Graphic design", "Photoshop, Illustrator, InDesign"),
+        ("Figma", "interfaces and prototypes"),
+    ]),
+    ("Architecture &amp; design", [("Architecture", "architecture.html")], [
+        ("3D modelling &amp; drawing", "Rhino, Grasshopper, Revit"),
+        ("Rendering", "Enscape, Twinmotion, Unreal"),
+        ("Site &amp; circulation", "transfers, pedestrian flow, programme"),
+        ("Physical models", "laser cutting, 3D printing"),
+    ]),
 ]
-thead = "<tr><th></th>" + "".join(f"<th><span>{c}</span></th>" for c in cols) + "</tr>"
-tb = ""
-for r in rows:
-    if r[1] is None: tb += f'<tr class="grp"><th colspan="{len(cols)+1}">{r[0]}</th></tr>'; continue
-    n, s, v = r
-    tb += f'<tr><th>{n}{f"<small>{s}</small>" if s else ""}</th>' + "".join(f"<td>{'<i></i>' if x else ''}</td>" for x in v) + "</tr>"
-tools = f'''
+tier_html = ""
+for i, (name, used, items) in enumerate(groups):
+    rows_ = "".join(f'<div class="sk-row"><h4>{n}</h4><p>{d}</p></div>' for n, d in items)
+    links = "".join(f'<a href="{h}">{t}</a>' for t, h in used)
+    tier_html += f'<section class="sk-tier rv"><div class="sk-head"><span class="sk-n">{i+1:02d}</span><div><h2 class="metal">{name}</h2><div class="sk-used"><small>Used in</small>{links}</div></div></div><div class="sk-list">{rows_}</div></section>'
+skills = f"""
 <header class="page-hero">
   <div class="wrap">
-    <span class="label rv">Methods &amp; tools</span>
-    <h1 class="display"><span class="rv-line"><span class="metal">Every skill,</span></span><span class="rv-line"><span class="metal">with <b>proof.</b></span></span></h1>
-    <p class="lead rv d2">Which methods and tools I used in which project. A dot means the project actually depends on it.</p>
+    <span class="label rv">Skills</span>
+    <h1 class="display"><span class="rv-line"><span class="metal">What I work</span></span><span class="rv-line"><span class="metal"><b>with.</b></span></span></h1>
+    <p class="lead rv d2">Listed the way transportation and planning teams ask for them, each linked to the projects that use it.</p>
   </div>
 </header>
 <div class="wrap" style="padding-bottom:120px">
-  <div class="matrix-wrap rv"><table class="matrix"><thead>{thead}</thead><tbody>{tb}</tbody></table></div>
-  <p class="muted rv" style="font-size:13px;margin-top:18px">Languages: Mandarin (native), English (fluent), Italian (elementary).</p>
+  {tier_html}
+  <p class="muted rv" style="font-size:13px;margin-top:34px">Languages: Mandarin (native), English (fluent), Italian (elementary).</p>
 </div>
-'''
-page("tools.html", "Methods & Tools · Terry Boxuan Xu", "Skills and tools mapped to the projects that use them.", tools, "tools", plans=False)
+"""
+page("skills.html", "Skills · Terry Boxuan Xu", "Skills of Terry Boxuan Xu for transportation and spatial analysis: SQL, Python, R, Excel, ArcGIS Pro, travel surveys, travel demand, safety analysis.", skills, "skills", plans=False)
 
 # =====================================================================
 # RESUME
@@ -551,19 +600,14 @@ resume = f'''
 </header>
 <div class="wrap" style="padding-bottom:120px">
   <div class="cv">
-    <h3>Profile</h3><div class="cv-items"><p style="margin:0;color:var(--text-2);max-width:46em">Urban spatial analytics student with an architecture background. I build spatial analyses and web tools on transportation, land use and the walking environment, design small software products of my own, and communicate all of it with a designer's care for drawings and interfaces.</p></div>
+    <h3>Profile</h3><div class="cv-items"><p style="margin:0;color:var(--text-2);max-width:46em">Master of Urban Spatial Analytics student (Penn, May 2027) with a five-year Bachelor of Architecture. I analyse how people park, walk, ride and fly, using R, Python and open transportation data, and I present results as maps, interactive tools and reports. Looking for transportation and mobility analyst roles.</p></div>
 
-    <h3>Spatial projects</h3><div class="cv-items">
+    <h3>Transportation &amp; spatial projects</h3><div class="cv-items">
       {item("Downtown Parking Footprint", "Web app · Python, U-Net (TensorFlow.js), MapLibre · MUSA 6950 · solo", "Fall 2026", ["Measured surface parking in 50 U.S. downtowns with one job-density boundary rule: 13,346 lots, 5,407 acres; re-run with the Parking Reform Network's method, ranks agree at 0.86.", "Screened each lot on size, core distance, transit access and surrounding density.", "Trained a U-Net on NAIP imagery (held-out IoU 0.32 vs 0.08 baseline) to find lots missing from OpenStreetMap; after eight rounds of human review, 534 lots (647 acres) were confirmed."])}
       {item("HeatScape", "Web app · OSMnx, USGS LiDAR, scikit-learn · MUSA 5500 · solo", "Fall 2026", ["Walking routes compared by minutes in direct sun across 30 U.S. city centres, on a 2 m shade grid every 15 minutes.", "Building heights from LiDAR, with missing heights predicted by a cross-validated random forest; routing runs in the browser."])}
       {item("Dusk Till Dawn", "Web app · three.js, solar geometry, BTS flight data · solo", "Nov — Dec 2026", ["Window-seat planner for long flights: scores departure times by the light along the route and recommends a side and seat.", "Aircraft drawn from published dimensions (13 types), a walkable 3D cabin and the view from each window; 3,882 airports."])}
       {item("Household travel survey analysis", "CPLN 5500 · R · with Yogi Patnaik", "Fall 2026", ["Weighted analysis of the DVRPC household travel survey: daily travel time, bicycle share and mode choice by household income."])}
       {item("Public policy analytics", "MUSA 5080 · R, tidycensus, sf", "Fall 2026", ["ACS reliability, poverty-change verification with confidence tests, house price prediction (team), and fairness of a parole risk model.", "Final Challenge (team of four): forecast school-hour crashes on 1,826 Philadelphia campus–street pairs; co-developed the question, organised the repository and revised the camera-eligibility and equity sections."])}
-    </div>
-
-    <h3>Products</h3><div class="cv-items">
-      {item("MarketGlass", "Paper-trading simulator · product and design · solo", "Dec 2026", ["Replays real daily prices one session at a time and reveals the next open only after a decision, so practice has no hindsight.", "600-question chart bank in three levels; colour-blind-safe gains and losses; English and Chinese interface."])}
-      {item("Nocturne", "Private daily console and iOS companion app · UI and design system in Figma · solo", "2026", ["Seven modules (tasks, goals, workouts, body, meals, study, money) in one design system across desktop and iOS, with a command palette and Figma prototypes."])}
     </div>
 
     <h3>Experience</h3><div class="cv-items">
@@ -582,6 +626,11 @@ resume = f'''
       {item("Convergent Axis", "Xizhimen transit hub, Beijing · urban design", "2025")}
     </div>
 
+    <h3>Side projects</h3><div class="cv-items">
+      {item("MarketGlass", "Paper-trading simulator · product and design · solo", "Dec 2026", ["Replays real daily prices one session at a time and reveals the next open only after a decision, so practice has no hindsight.", "600-question chart bank in three levels; colour-blind-safe gains and losses; English and Chinese interface."])}
+      {item("Nocturne", "Private daily console and iOS companion app · UI and design system in Figma · solo", "2026", ["Seven modules (tasks, goals, workouts, body, meals, study, money) in one design system across desktop and iOS, with a command palette and Figma prototypes."])}
+    </div>
+
     <h3>Honours</h3><div class="cv-items">
       {item("MUSA Program Scholarship", "University of Pennsylvania, Weitzman School of Design", "2026")}
       {item("Nominee, James A. Britton Memorial Award", "Syracuse University", "2026")}
@@ -590,23 +639,23 @@ resume = f'''
     </div>
 
     <h3>Skills</h3><div class="cv-items">
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Data &amp; spatial</b> · Python (GeoPandas, OSMnx, scikit-learn), R (tidyverse, sf, tidycensus), ArcGIS, LiDAR, census and travel survey data</div></div>
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Web &amp; mapping</b> · MapLibre, WebGL, three.js, HTML/CSS/JS, Quarto, GitHub Pages</div></div>
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Product &amp; UI</b> · Figma, product definition, interaction design, design systems, prototyping</div></div>
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Design</b> · Rhino, Grasshopper, Revit, Enscape, Twinmotion, Unreal, Adobe CC, model making</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Data analysis</b> · SQL, Python (pandas, GeoPandas, OSMnx), R (tidyverse, sf, tidycensus), Excel (Power Query)</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">GIS &amp; spatial</b> · ArcGIS Pro, network analysis, LiDAR and aerial imagery, MapLibre</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Transportation</b> · travel surveys, travel demand, safety analysis, level of service, cost–benefit</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Design &amp; communication</b> · Adobe CC, Figma, Quarto, Rhino, Grasshopper, Revit, Enscape, Twinmotion, Unreal</div></div>
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Languages</b> · Mandarin (native), English (fluent), Italian (elementary)</div></div>
     </div>
   </div>
 </div>
 '''
-page("resume.html", "Résumé · Terry Boxuan Xu", "Résumé of Terry Boxuan Xu, urban spatial analytics and architecture.", resume, "resume", plans=False)
+page("resume.html", "Résumé · Terry Boxuan Xu", "Résumé of Terry Boxuan Xu: transportation and mobility analytics, urban spatial analytics and architecture.", resume, "resume", plans=False)
 
 # =====================================================================
 # CASE STUDIES
 # =====================================================================
 PLAY = '<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>'
 
-def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt, back=("../spatial.html", "← Spatial work"), active="spatial"):
+def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt, back=("../work.html", "← Work"), active="work"):
     """Product case study: hero over the app itself, a guided demo (sticky video that follows the steps),
     the live app on demand, then the written case with a table of contents."""
     path = f"projects/{slug}.html"
@@ -662,7 +711,7 @@ parking_body = f'''
 <div class="flow"><div><small>Step 1</small><b>Downtown boundary</b><span>Jobs on a 250 m grid; densest cluster ≥ 25 jobs/acre near city hall</span></div><div><small>Step 2</small><b>Measure</b><span>Clip OSM lots; area and share of downtown land</span></div><div><small>Step 3</small><b>Screen</b><span>Size, core distance, transit, surrounding coverage</span></div><div><small>Step 4</small><b>Find missing lots</b><span>U-Net on NAIP, then human review</span></div></div>
 <p>"Downtown" means different things in different cities, so I used one rule everywhere instead of official boundaries. Each lot is then checked against four criteria, each with its own slider in the app: size, distance to the downtown core, a transit stop nearby, and surrounding building coverage above the downtown median.</p>
 
-<h2 id="findings"><span class="k">04</span>Findings</h2>
+<h2 id="findings"><span class="k">04</span>Result</h2>
 <div class="stats" style="margin-top:0"><div><b data-count="13346">13,346</b><span>lots mapped</span></div><div><b data-count="5407">5,407</b><span>acres of surface parking</span></div><div><b>20%</b><span>of downtown Albuquerque</span></div><div><b>3.3</b><span>acres per 1,000 jobs, St. Louis</span></div></div>
 <p>The highest shares are in mid-sized downtowns: Albuquerque (20%), Birmingham (19%), St. Louis (18%), Buffalo (16%) and Indianapolis (15%). With the default checks on, 98 lots across the 50 downtowns pass all four.</p>
 <h3>Checked against the Parking Reform Network</h3>
@@ -670,12 +719,14 @@ parking_body = f'''
 <p>OpenStreetMap undercounts parking in some cities, so these are lower bounds. A U-Net with a MobileNet encoder, run on NAIP imagery in the browser, proposes lots that are missing from the map. Over eight rounds of review a person accepted, corrected or rejected each proposal: <strong>534 lots (647 acres)</strong> were confirmed. They are drawn dashed and reported as a separate figure, never mixed into the measured share.</p>
 <figure class="fig" data-lb="pk" data-full="../assets/img2/parking-review-rounds.webp" data-cap="Model outlines in round 7 (orange) and the accepted outlines in round 8 (blue), from the app's review set"><img src="../assets/img2/parking-review-rounds.webp" alt="Aerial images of four lots with the model's outline in round 7 and the accepted outline in round 8" loading="lazy"><figcaption>From the app's review set: the model's outline in round 7 (orange) and the accepted one in round 8 (blue).</figcaption></figure>
 
-<h2 id="planning"><span class="k">05</span>What it means for planning</h2>
+<h2 id="planning"><span class="k">05</span>Why it matters</h2>
 <p>Surface parking is the cheapest land to change downtown: it has no buildings to demolish and often sits next to transit. A consistent, lot-level inventory lets a city compare itself to peers, target parking reform where it matters, and shortlist sites for housing or open space, while the screen keeps the claims modest: these are candidates, not recommendations, until zoning and ownership are checked.</p>
 
-<h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
+<h2 id="limits"><span class="k">06</span>Limits</h2>
+<ul><li><strong>Lower bounds.</strong> OpenStreetMap misses some lots, so the measured shares understate parking.</li><li><strong>AI is a proposal, not a measurement.</strong> Lots found by the model count only after a person confirms them, and stay a separate figure.</li><li><strong>One boundary rule.</strong> My job-density downtown differs from official districts, which is why I also report the Parking Reform Network's method.</li><li><strong>Candidates, not sites.</strong> Zoning, ownership and market value are not checked.</li></ul>
+
+<h2 id="role"><span class="k">07</span>My part</h2>
 <p>Solo project for MUSA 6950: question, data pipeline, model, benchmark, web app and writing. Python, GeoPandas, TensorFlow.js, MapLibre GL, GitHub Pages.</p>
-<div class="callout">Limits: OSM figures are lower bounds; AI-found lots count only after a person confirms them; zoning and ownership are not verified.</div>
 <div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 '''
 case("parking", "Downtown Parking Footprint",
@@ -693,7 +744,7 @@ case("parking", "Downtown Parking Footprint",
                  "Area, distance to the core, the nearest stop and every check. City Hall Municipal Parking Lot: 3.17 acres, 0.47 miles from the core, passes 4 of 4.",
                  "The ranking and the map return to all 50 downtowns."]),
      dict(url="terryboxuanxu.github.io/downtown-parking-footprint", note="The full app runs inside this page: all 50 cities, the screening sliders and the lot cards. Each city's lots load when you open it.", size="Loads each city on demand · best on a laptop"),
-     [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "Findings"), ("planning", "For planning"), ("role", "Role &amp; tools")],
+     [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "Result"), ("planning", "Why it matters"), ("limits", "Limits"), ("role", "My part")],
      parking_body, ("heatscape.html", "HeatScape"))
 
 heat_body = f'''
@@ -707,19 +758,21 @@ heat_body = f'''
 <div class="flow"><div><small>Step 1</small><b>Network</b><span>OSM walks, split into two sidewalks</span></div><div><small>Step 2</small><b>Heights</b><span>LiDAR CHM; tree crowns labelled; missing heights by random forest</span></div><div><small>Step 3</small><b>Shade</b><span>Sun position sweeps buildings and trees, every 15 min</span></div><div><small>Step 4</small><b>Route</b><span>Time-dependent Dijkstra in a Web Worker</span></div></div>
 <p>Missing building heights are predicted from footprint shape, OSM tags and neighbouring heights with a scikit-learn random forest, with five-fold cross-validated error reported per city. City data builds run on GitHub Actions; routing runs entirely in the browser.</p>
 
-<h2 id="findings"><span class="k">04</span>What it shows</h2>
+<h2 id="findings"><span class="k">04</span>Result</h2>
 <p>Pick one of thirty downtowns, a start and an end, and how many extra minutes you'll accept. HeatScape returns the shortest route, a balanced one and the shadiest within your budget (the sunniest in winter), with minutes in sun, a street-by-street list and the best time to leave. A summer and a winter switch changes the goal, the date and the colours of the whole interface.</p>
 <div class="show-grid two" style="margin:26px 0">
   <figure class="fig" style="margin:0" data-lb="hs" data-full="../assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: shortest (orange) and shadiest (green) from Union Station to Cloud Gate"><img src="../assets/img2/heat-routes.webp" alt="HeatScape comparing the shortest and the shadiest walk in Chicago" loading="lazy"><figcaption>July, 3 PM: 4.3 minutes less direct sun for 6 seconds of extra walking.</figcaption></figure>
   <figure class="fig" style="margin:0" data-lb="hs" data-full="../assets/img2/heat-winter.webp" data-cap="The same trip in January: the sunniest route"><img src="../assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy"><figcaption>January: the goal flips to sun, 3.7 more minutes of it.</figcaption></figure>
 </div>
 
-<h2 id="planning"><span class="k">05</span>What it means for planning</h2>
+<h2 id="planning"><span class="k">05</span>Why it matters</h2>
 <p>Street trees and building shade are usually discussed as citywide percentages. Measured along actual walking routes and hours, they become a question of specific blocks and crossings, which is where cities can plant, add awnings or prioritise sidewalk improvements for people walking in heat.</p>
 
-<h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
+<h2 id="limits"><span class="k">06</span>Limits</h2>
+<ul><li><strong>Shade, not heat.</strong> It models shadows from mapped buildings and trees under a clear sky; it does not measure temperature, clouds or awnings.</li><li><strong>Dated trees.</strong> Tree crowns reflect the LiDAR survey years (2014–2022).</li><li><strong>Not field-checked.</strong> Route results are model output and have not been compared with measurements on the street.</li></ul>
+
+<h2 id="role"><span class="k">07</span>My part</h2>
 <p>Solo project for MUSA 5500 (Geospatial Python). OSMnx, rasterio, scipy, scikit-learn, MapLibre, Web Workers, GitHub Actions.</p>
-<div class="callout">HeatScape is a model, not a forecast: shadows from mapped buildings and trees under a clear sky. It does not measure temperature, clouds or awnings; tree data reflect LiDAR survey years (2014–2022).</div>
 <div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 '''
 case("heatscape", "HeatScape",
@@ -735,7 +788,7 @@ case("heatscape", "HeatScape",
                  "At 5:45 PM the shadows are longer: the shadiest route saves 3.7 minutes of sun for 1.1 minutes more walking, and a balanced route appears in between.",
                  "In January the goal is sun: the sunniest route adds 3.7 minutes of it for 28 seconds of walking. Leafless trees are not counted in winter."]),
      dict(url="terryboxuanxu.github.io/Geospatial-Heatscape", note="Load the planner here and try your own trip in any of the thirty cities. Each city downloads its own buildings, trees and street network.", size="About 3–20 MB per city · best on a laptop"),
-     [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "What it shows"), ("planning", "For planning"), ("role", "Role &amp; tools")],
+     [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "Result"), ("planning", "Why it matters"), ("limits", "Limits"), ("role", "My part")],
      heat_body, ("dusk.html", "Dusk Till Dawn"))
 
 dusk_body = f'''
@@ -752,16 +805,18 @@ dusk_body = f'''
 <div class="flow"><div><small>Step 1</small><b>Route</b><span>Great-circle path, timed for each simulated departure</span></div><div><small>Step 2</small><b>Sun</b><span>Solar position at every point of the flight</span></div><div><small>Step 3</small><b>Seat</b><span>Which side the sun is on, and whether the wing is in the way</span></div><div><small>Step 4</small><b>See it</b><span>Aircraft, 3D cabin and the view from that window</span></div></div>
 <p>Each departure time is scored by what matters to the traveller (sunrise, a view of the city, or darkness to sleep), and the planner recommends a side and a seat. Aircraft are drawn from published dimensions with illustrative liveries; the cabin, the seat map and the window position all read the same typical layout, so a seat number means the same thing in every view.</p>
 
-<h2 id="findings"><span class="k">05</span>What it shows</h2>
+<h2 id="findings"><span class="k">05</span>Result</h2>
 <p>For New York to Tokyo in January, the planner rates the 07:00 departure best for a sunrise on the left side; leaving at noon trades it for a sunset, and the 21:00 departure sees almost no daylight. That choice is usually made on price and arrival time alone; the planner adds the view as a third column.</p>
 <div class="show-grid two" style="margin:26px 0">
   <figure class="fig" style="margin:0" data-lb="dk" data-full="../assets/img2/dusk-plane.webp" data-cap="The 07:00 departure: an American Airlines Boeing 787-9, the light along the route and seat 43A on the seat map"><img src="../assets/img2/dusk-plane.webp" alt="The aircraft, light chart and seat map for the 07:00 departure" loading="lazy"><figcaption>The aircraft on the route, the light along it, and the recommended seat.</figcaption></figure>
   <figure class="fig" style="margin:0" data-lb="dk" data-full="../assets/img2/dusk-window.webp" data-cap="The view from seat 43A as the sun comes up"><img src="../assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy"><figcaption>Seat 43A: the sun just above the horizon.</figcaption></figure>
 </div>
 
-<h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
+<h2 id="limits"><span class="k">06</span>Limits</h2>
+<ul><li><strong>A planning aid, not a schedule.</strong> Departure times are simulated, so real routings and timings vary.</li><li><strong>Typical cabins.</strong> Layouts follow each type's common configuration; a given airline's seats may differ.</li><li><strong>No prices or availability.</strong> It links out to the airline to check.</li></ul>
+
+<h2 id="role"><span class="k">07</span>My part</h2>
 <p>Solo project: concept, data, interface and 3D. JavaScript, three.js, SunCalc, Python for the data builds.</p>
-<div class="callout">A planning aid, not a schedule: departure times are simulated and cabin layouts are typical, so real routings, seats and aircraft vary. No prices or availability; it links out to the airline to check.</div>
 <div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 '''
 case("dusk", "Dusk Till Dawn",
@@ -777,7 +832,7 @@ case("dusk", "Dusk Till Dawn",
                  "A walkable 3D cabin built from a typical layout for the type. Drag to look around, walk forward or back, and choose a window.",
                  "The window plays the flight from takeoff to landing for that seat, with the sun where it would be at each point of the route."]),
      None,
-     [("question", "Question"), ("origin", "Where it started"), ("data", "Data"), ("method", "Method"), ("findings", "What it shows"), ("role", "Role &amp; tools")],
+     [("question", "Question"), ("origin", "Where it started"), ("data", "Data"), ("method", "Method"), ("findings", "Result"), ("limits", "Limits"), ("role", "My part")],
      dusk_body, ("marketglass.html", "MarketGlass"))
 
 
@@ -826,7 +881,7 @@ case("marketglass", "MarketGlass",
                  "A simulated trading day of 390 one-minute bars, one every five seconds, with a paper order ticket. The minute prices are synthetic and labelled as such."]),
      dict(url="terryboxuanxu.github.io/personal_stock_trader", note="The published version runs inside this page: historical replay, the question bank and paper orders, with progress kept in your browser.", size="Static version · no account needed"),
      [("why", "Why"), ("who", "Who it's for"), ("decisions", "Decisions"), ("inside", "What's inside"), ("cut", "What I left out"), ("role", "Role &amp; tools")],
-     mg_body, ("nocturne.html", "Nocturne"), back=("../products.html", "← Products"), active="products")
+     mg_body, ("nocturne.html", "Nocturne"), back=("../work.html#side", "← Side projects"), active="work")
 
 noc_body = f'''
 <h2 id="why"><span class="k">01</span>Why</h2>
@@ -870,7 +925,7 @@ if os.path.exists(SITE + "tools/demo-steps/nocturne.json"):
                      "The transaction sheet slides up over any tab with its own keypad, and the new entry lands at the top of the list."]),
          None,
          [("why", "Why"), ("privacy", "How it is shown"), ("system", "The system"), ("desktop", "Desktop console"), ("ios", "iOS companion"), ("role", "Role")],
-         noc_body, ("parking.html", "Downtown Parking Footprint"), back=("../products.html", "← Products"), active="products")
+         noc_body, ("parking.html", "Downtown Parking Footprint"), back=("../work.html#side", "← Side projects"), active="work")
 
 # MediLink now lives in the flipbook; keep the old URL working
 open(SITE + "projects/medilink.html", "w").write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../architecture.html#medilink"><link rel="canonical" href="../architecture.html#medilink"><title>MediLink</title><a href="../architecture.html#medilink">MediLink</a>')
