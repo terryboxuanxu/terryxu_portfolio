@@ -1,126 +1,116 @@
-// Background: pure topographic contours, drawn once as smooth curves.
-// The soft "breathing" glow is a CSS opacity animation on a second layer (nothing is redrawn per frame, so
-// nothing flickers). Its phase follows the clock, so it carries on unbroken from page to page.
-// A very slow parallax (5% of scroll) moves the drawn layer with transform only.
+// Background: a slow sheet of liquid metal, drawn by a small WebGL shader.
+// - Kept dark and low in contrast so it never competes with the content; it calms further as you scroll.
+// - Its clock is the wall clock, so the surface carries on unbroken from page to page.
+// - The pointer presses a soft dent into it; arriving on a page sends one gentle wave down the sheet.
+// - Rendered at reduced resolution (the surface is soft anyway), paused when the tab is hidden,
+//   a single still frame with reduced motion, and a CSS gradient if WebGL is missing.
 (function () {
   const host = document.querySelector('.bg');
   if (!host) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  const PAR = 0.05, EXTRA = reduce ? 0 : 260; // px of extra height the parallax can travel
-  const layer = document.createElement('div'); layer.className = 'bg-layer'; host.appendChild(layer);
-  const mk = (cls) => { const c = document.createElement('canvas'); if (cls) c.className = cls; layer.appendChild(c); return c; };
-  const base = mk(''), glow = mk('glow');
-  glow.style.animationDelay = -(Date.now() % 14000) + 'ms';
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const canvas = document.createElement('canvas');
+  host.appendChild(canvas);
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'low-power', preserveDrawingBuffer: false });
+  if (!gl) { host.classList.add('no-gl', 'drawn'); return; }
 
-  // smooth value noise (fixed seed so every page shares the same terrain)
-  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7 + 7.31) * 43758.5453; return s - Math.floor(s); };
-  const sm = (t) => t * t * t * (t * (t * 6 - 15) + 10);
-  const noise = (x, y) => {
-    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
-    const u = sm(xf), v = sm(yf);
-    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-  };
-  const field = (x, y) => noise(x, y) * .66 + noise(x * 1.9 + 5.2, y * 1.9 + 3.1) * .26 + noise(x * 3.7 + 11, y * 3.7 + 7) * .08;
+  const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+  const P = hp && hp.precision > 0 ? 'highp' : 'mediump';
+  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision ${P} float;
+uniform vec2 R;uniform float T;uniform vec3 M;uniform float S;uniform float W;uniform float K;
+float h21(vec2 p){p=fract(p*vec2(233.34,851.73));p+=dot(p,p+23.45);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.-15.)+10.);
+ return mix(mix(h21(i),h21(i+vec2(1.,0.)),u.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*n2(p);p=m*p;a*=.36;}return v;}
+float hgt(vec2 p){
+ vec2 q=vec2(fbm(p+vec2(0.,T*.020)),fbm(p+vec2(5.2,1.3)-T*.016));
+ float h=fbm(p+1.35*q+vec2(1.7,9.2)+T*.012);
+ vec2 d=(gl_FragCoord.xy/R.y-M.xy);float r=length(d);
+ h-=M.z*.11*exp(-r*r*18.);
+ float y=1.-gl_FragCoord.y/R.y;
+ h+=W*.07*exp(-pow((y-(1.25-W*1.5))*5.,2.));
+ return h;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R.y;vec2 p=uv*.92+vec2(0.,S*.12);
+ float e=1.5/R.y,h=hgt(p);
+ vec3 n=normalize(vec3((h-hgt(p+vec2(e,0.)))/e*.85,(h-hgt(p+vec2(0.,e)))/e*.85,1.));
+ vec3 r=reflect(vec3(0.,0.,-1.),n);
+ vec3 L1=normalize(vec3(.35,.55,.76)),L2=normalize(vec3(-.6,.1,.8));
+ float sh=clamp((dot(n,L1)-.62)*2.6,0.,1.);
+ float s1=pow(max(dot(r,L1),0.),48.),s2=pow(max(dot(r,L2),0.),14.);
+ float fr=pow(1.-n.z,1.5);
+ float env=.011+.11*sh*sh+.38*s1+.08*s2+.13*fr;
+ vec2 s=gl_FragCoord.xy/R;
+ float vig=smoothstep(1.25,.2,length((s-vec2(.62,.78))*vec2(1.,1.25)));
+ float c=env*(.45+.55*vig)*K;
+ vec3 col=mix(vec3(.031,.035,.039),vec3(.80,.86,.94),c);
+ col+=(h21(gl_FragCoord.xy+fract(T))-.5)/255.;
+ gl_FragColor=vec4(col,1.);}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  let prog;
+  try {
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  } catch (e) { console.warn('bg', e); host.classList.add('no-gl', 'drawn'); canvas.remove(); return; }
+  gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['R', 'T', 'M', 'S', 'W', 'K'].forEach((k) => (U[k] = gl.getUniformLocation(prog, k)));
 
-  // Marching squares -> segments keyed by grid edge -> chained polylines
-  function contourPaths(w, h) {
-    const step = 9, cols = Math.ceil(w / step) + 2, rows = Math.ceil(h / step) + 2, sc = 0.0032;
-    const v = new Float32Array(cols * rows);
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) v[j * cols + i] = field(i * step * sc, j * step * sc);
-    const paths = [];
-    const levels = 14;
-    for (let L = 1; L < levels; L++) {
-      const t = 0.18 + 0.64 * L / levels;
-      const pts = new Map(), adj = new Map();
-      const key = (i, j, o) => (o ? 'v' : 'h') + i + ',' + j;
-      const pt = (k, x, y) => { if (!pts.has(k)) pts.set(k, [x, y]); };
-      const link = (a, b) => { (adj.get(a) || adj.set(a, []).get(a)).push(b); (adj.get(b) || adj.set(b, []).get(b)).push(a); };
-      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
-        const a = v[j * cols + i], b = v[j * cols + i + 1], c = v[(j + 1) * cols + i + 1], d = v[(j + 1) * cols + i];
-        const idx = (a > t) | ((b > t) << 1) | ((c > t) << 2) | ((d > t) << 3);
-        if (idx === 0 || idx === 15) continue;
-        const x = i * step, y = j * step, f = (p, q) => (t - p) / (q - p);
-        const T = key(i, j, 0), B = key(i, j + 1, 0), Lk = key(i, j, 1), R = key(i + 1, j, 1);
-        pt(T, x + step * f(a, b), y); pt(B, x + step * f(d, c), y + step);
-        pt(Lk, x, y + step * f(a, d)); pt(R, x + step, y + step * f(b, c));
-        switch (idx) {
-          case 1: case 14: link(Lk, T); break; case 2: case 13: link(T, R); break;
-          case 3: case 12: link(Lk, R); break; case 4: case 11: link(R, B); break;
-          case 5: link(Lk, T); link(R, B); break; case 6: case 9: link(T, B); break;
-          case 7: case 8: link(Lk, B); break; case 10: link(T, R); link(Lk, B); break;
-        }
-      }
-      const seen = new Set();
-      const walk = (s) => {
-        const line = []; let cur = s;
-        while (cur !== undefined && !seen.has(cur)) {
-          seen.add(cur); line.push(pts.get(cur));
-          cur = adj.get(cur).find((n) => !seen.has(n));
-        }
-        if (line.length > 2 && adj.get(s).length === 2) line.push(pts.get(s)); // close loops
-        if (line.length > 6) paths.push(line);
-      };
-      for (const k of adj.keys()) if (adj.get(k).length === 1 && !seen.has(k)) walk(k); // open chains first
-      for (const k of adj.keys()) if (!seen.has(k)) walk(k);                              // then closed loops
-    }
-    return paths;
+  // resolution: the surface is soft, so a fraction of the screen's pixels is plenty
+  const SCALE = coarse ? 0.38 : 0.5;
+  let w = 0, h = 0;
+  function size() {
+    const nw = Math.max(1, Math.round(innerWidth * SCALE)), nh = Math.max(1, Math.round(innerHeight * SCALE));
+    if (nw === w && nh === h) return;
+    w = nw; h = nh; canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h);
   }
+  size();
 
-  function stroke(ctx, paths, style, width) {
-    ctx.strokeStyle = style; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.beginPath();
-    for (const p of paths) {
-      // light smoothing (Chaikin) then quadratic curves through midpoints
-      let q = p;
-      for (let r = 0; r < 2; r++) {
-        const o = [q[0]];
-        for (let k = 0; k < q.length - 1; k++) {
-          const [x0, y0] = q[k], [x1, y1] = q[k + 1];
-          o.push([x0 * .75 + x1 * .25, y0 * .75 + y1 * .25], [x0 * .25 + x1 * .75, y0 * .25 + y1 * .75]);
-        }
-        o.push(q[q.length - 1]); q = o;
-      }
-      ctx.moveTo(q[0][0], q[0][1]);
-      for (let k = 1; k < q.length - 1; k++) {
-        const mx = (q[k][0] + q[k + 1][0]) / 2, my = (q[k][1] + q[k + 1][1]) / 2;
-        ctx.quadraticCurveTo(q[k][0], q[k][1], mx, my);
-      }
-      ctx.lineTo(q[q.length - 1][0], q[q.length - 1][1]);
-    }
-    ctx.stroke();
-  }
+  // state
+  const t0 = Date.now() % 3600000;                       // wall clock: continuous across pages
+  let mx = .9, my = .7, tx = mx, ty = my, amp = 0, tamp = 0;  // pointer dent (in surface units)
+  let scroll = 0, sTarget = 0;
+  const arrived = document.documentElement.classList.contains('vt-nav');
+  let wave = arrived && !reduce ? 1 : 0;
+  const start = performance.now();
 
-  let W = 0, H = 0;
-  function size(c) {
-    c.width = W * DPR; c.height = H * DPR; c.style.width = W + 'px'; c.style.height = H + 'px';
-    const x = c.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0); return x;
+  if (!coarse && !reduce) {
+    addEventListener('pointermove', (e) => { tx = e.clientX / innerHeight; ty = 1 - e.clientY / innerHeight; tamp = 1; }, { passive: true });
+    document.addEventListener('pointerleave', () => { tamp = 0; });
   }
-  function draw() {
-    // Drawn once at a generous fixed size and cropped (never stretched), so resizing or a phone's
-    // URL bar never re-shuffles or squashes the lines.
-    W = Math.max(innerWidth, 1280); H = Math.max(innerHeight, 800) + EXTRA;
-    const paths = contourPaths(W, H);
-    stroke(size(base), paths, 'rgba(214,222,234,.085)', 1);
-    const g = size(glow); g.shadowColor = 'rgba(200,222,255,.8)'; g.shadowBlur = 8;
-    stroke(g, paths, 'rgba(225,236,255,.22)', 1);
-    host.classList.add('drawn');
-  }
-  draw();
-  let rw = innerWidth, rh = innerHeight, rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { if (Math.abs(innerWidth - rw) > 200 || innerHeight - rh > 200) { rw = innerWidth; rh = innerHeight; draw(); } }, 300);
-  });
+  window.__bgParallax = (y) => { sTarget = y / Math.max(innerHeight, 1); };
+  window.__bgWave = () => { if (!reduce) wave = 1; };
+  addEventListener('pagereveal', (e) => { if (e.viewTransition && !reduce) wave = 1; });
 
-  // parallax: called from main.js on each scroll frame
-  if (!reduce) {
-    let last = -1;
-    window.__bgParallax = (y) => {
-      const t = Math.round(Math.min(y * PAR, EXTRA) * 2) / 2;
-      if (t !== last) { last = t; layer.style.transform = `translate3d(0, ${-t}px, 0)`; }
-    };
-    window.__bgParallax(scrollY);
+  let raf = 0, lastF = 0;
+  const minDt = coarse ? 1000 / 30 : 0;
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (minDt && now - lastF < minDt) return;
+    const dt = Math.min(64, now - (lastF || now)); lastF = now;
+    const k = 1 - Math.pow(0.001, dt / 1000);               // frame-rate independent easing
+    mx += (tx - mx) * k * 2.2; my += (ty - my) * k * 2.2; amp += (tamp - amp) * k * 1.4;
+    scroll += (sTarget - scroll) * Math.min(1, k * 3);
+    if (wave > 0) wave = Math.max(0, wave - dt / 1500);
+    draw(now);
   }
+  function draw(now) {
+    const t = (t0 + (reduce ? 0 : now)) / 1000;
+    const calm = 1 - 0.45 * Math.min(1, scroll / 1.2);        // quieter once you are reading
+    gl.uniform2f(U.R, w, h); gl.uniform1f(U.T, t % 3600);
+    gl.uniform3f(U.M, mx, my, amp);
+    gl.uniform1f(U.S, scroll); gl.uniform1f(U.W, wave); gl.uniform1f(U.K, calm);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function run() { if (!raf && !reduce && !document.hidden) { lastF = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); if (reduce || !raf) draw(performance.now()); }, 120); });
+  draw(start);
+  host.classList.add('drawn');
+  run();
 })();
