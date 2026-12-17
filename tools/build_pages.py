@@ -166,7 +166,7 @@ home = f'''
     <p class="big rv d1">I learned to design one building at a time; now I measure how whole cities move. <em>Data can show where people park, walk and get hurt. Reading why takes someone who has drawn the street.</em> That spatial judgment is what I bring from architecture.</p>
     <div class="cols rv d2">
       <div><span class="n">01</span><h4>Spatial judgment</h4><p>Site analysis, circulation and transfer design from five years of architecture. I check a number against the street before I trust it.</p></div>
-      <div><span class="n">02</span><h4>Checked analysis</h4><p>R and Python on census, travel-survey, crash, LiDAR and open map data, with the method and its limits written next to every result.</p></div>
+      <div><span class="n">02</span><h4>Checked analysis</h4><p>SQL, Python and R on census, travel-survey, crash, LiDAR and open map data, with the method and its limits written next to every result.</p></div>
       <div><span class="n">03</span><h4>Clear answers</h4><p>Maps, interactive tools, drawings and reports made so a planner, a client or the public can act on the result.</p></div>
     </div>
   </div>
@@ -188,7 +188,7 @@ home = f'''
   <div class="wrap xp">
     <div><span class="label rv">Now</span><h2 class="h2 rv d1" style="margin-top:22px">What I'm<br>working on.</h2></div>
     <div class="xp-list">
-      <div class="xp-row rv"><span class="when">Winter 2026–27</span><div><h4>SQL, Excel and Python on transportation data</h4><p>A daily plan through January on Philadelphia transit and bike-share data, and re-working my transportation planning coursework from the ground up.</p></div><span class="where">Self-directed</span></div>
+      <div class="xp-row rv"><span class="when">Winter 2026–27</span><div><h4>Philadelphia transportation data in SQL, Python and Excel</h4><p>A winter project on bike-share and transit data, and a deeper pass through transportation planning methods.</p></div><span class="where">Self-directed</span></div>
       <div class="xp-row rv d1"><span class="when">Spring 2027</span><div><h4>Smart Cities Practicum</h4><p>A semester-long analysis for a public-sector client, from the brief to the delivered tool.</p></div><span class="where">MUSA 8010, Penn</span></div>
       <div class="xp-row rv d2"><span class="when">From June 2027</span><div><h4>Transportation and mobility analyst roles</h4><p>Planning consultancies, transit agencies and mobility data teams.</p></div><span class="where">Open to talk</span></div>
     </div>
@@ -521,51 +521,68 @@ page("architecture.html", "Architecture · Terry Boxuan Xu",
 # =====================================================================
 # TOOLS (skills x projects matrix)
 # =====================================================================
-tiers = [
-    ("Confident", "Five years of daily use in architecture school and practice.", [
-        ("Visual communication", "Photoshop, Illustrator, InDesign · boards, diagrams, publications", ["Architecture", "ISSS marketing"]),
-        ("3D modelling &amp; drawing", "Rhino, Grasshopper, Revit", ["MediLink", "Studios"]),
-        ("Rendering", "Enscape, Twinmotion, Unreal", ["MediLink", "Studios"]),
-        ("Site &amp; circulation analysis", "transfers, pedestrian routes, programme", ["Convergent Axis", "MediLink"]),
-        ("Physical models", "laser cutting, 3D printing", ["MediLink", "Studios"]),
+groups = [
+    ("Data analysis", [("Parking", "projects/parking.html"), ("HeatScape", "projects/heatscape.html"), ("Policy analytics", "work.html#musa5080"), ("Travel survey", "work.html#travel")], [
+        ("SQL", "joins, aggregation, window functions · SQLite, PostgreSQL"),
+        ("Python", "pandas, GeoPandas, OSMnx, scikit-learn"),
+        ("R", "tidyverse, sf, tidycensus, ggplot2"),
+        ("Excel", "PivotTables, lookups, Power Query, scenario analysis"),
     ]),
-    ("Used in projects", "Used for real deliverables at Penn this year. Still deepening, and I can show the work.", [
-        ("R", "tidyverse, sf, tidycensus, ggplot2", ["Policy analytics", "Travel survey", "Map Challenge"]),
-        ("Python", "pandas, GeoPandas, OSMnx", ["Parking", "HeatScape"]),
-        ("Statistics", "regression, margins of error, confidence tests, cross-validation", ["Policy analytics", "HeatScape"]),
-        ("Machine learning", "random forest, U-Net image segmentation", ["HeatScape", "Parking"]),
-        ("Network routing", "OSMnx street graphs, shortest paths with custom costs", ["HeatScape"]),
-        ("Transportation data", "ACS, LODES jobs, household travel survey, PennDOT crashes, BTS flights", ["Travel survey", "Crash screening", "Parking", "Dusk Till Dawn"]),
-        ("Spatial data", "OpenStreetMap, USGS LiDAR, NAIP aerial imagery", ["Parking", "HeatScape"]),
-        ("Web maps &amp; reports", "MapLibre, three.js, Quarto, GitHub Pages", ["Parking", "HeatScape", "Dusk Till Dawn"]),
-        ("Figma", "frames, components, prototypes", ["Nocturne"]),
+    ("GIS &amp; spatial analysis", [("Parking", "projects/parking.html"), ("HeatScape", "projects/heatscape.html"), ("Dusk Till Dawn", "projects/dusk.html"), ("Map Challenge", "work.html#maps")], [
+        ("ArcGIS Pro", "geoprocessing, spatial joins, map layouts"),
+        ("Network analysis", "street graphs and shortest paths with custom costs"),
+        ("LiDAR &amp; imagery", "USGS 3DEP elevation, NAIP aerial imagery"),
+        ("Web mapping", "MapLibre, interactive maps for the public"),
     ]),
-    ("Learning now", "A daily plan through January 2027 on Philadelphia transit and bike-share data.", [
-        ("SQL", "joins, aggregation, window functions · SQLite, then PostgreSQL", []),
-        ("Excel", "PivotTables, lookups, Power Query, scenario analysis", []),
-        ("ArcGIS Pro", "geoprocessing, joins, map layouts", []),
-        ("Python for analysis", "pandas and statsmodels: cleaning, merging, checking, regression", []),
-        ("Transportation planning methods", "trip generation, level of service, cost–benefit and NPV, travel demand", ["CPLN 5500"]),
+    ("Transportation planning", [("Travel survey", "work.html#travel"), ("Crash screening", "work.html#crash"), ("Parking", "projects/parking.html"), ("HeatScape", "projects/heatscape.html")], [
+        ("Travel surveys", "household, person and trip tables, expansion weights"),
+        ("Travel demand", "trip generation, mode choice, demand regression"),
+        ("Safety analysis", "crash screening and who the screen misses"),
+        ("Evaluation", "level of service, cost–benefit, NPV"),
+        ("Walking &amp; parking", "pedestrian routes, shade, downtown parking inventories"),
+    ]),
+    ("Statistics &amp; modelling", [("Policy analytics", "work.html#musa5080"), ("HeatScape", "projects/heatscape.html"), ("Parking", "projects/parking.html"), ("Crash screening", "work.html#crash")], [
+        ("Regression", "linear, logistic and count models, cross-validation"),
+        ("Uncertainty", "margins of error, confidence tests"),
+        ("Machine learning", "random forest, U-Net image segmentation"),
+    ]),
+    ("Data sources", [("Work", "work.html")], [
+        ("Census &amp; jobs", "ACS, tidycensus, LEHD LODES"),
+        ("Travel &amp; safety", "DVRPC household travel survey, PennDOT crash records, BTS flight data"),
+        ("Open map data", "OpenStreetMap, OurAirports"),
+    ]),
+    ("Communication", [("Work", "work.html"), ("Architecture", "architecture.html")], [
+        ("Maps &amp; charts", "ggplot2, cartography, figures for reports"),
+        ("Reports &amp; sites", "Quarto, GitHub Pages"),
+        ("Graphic design", "Photoshop, Illustrator, InDesign"),
+        ("Figma", "interfaces and prototypes"),
+    ]),
+    ("Architecture &amp; design", [("Architecture", "architecture.html")], [
+        ("3D modelling &amp; drawing", "Rhino, Grasshopper, Revit"),
+        ("Rendering", "Enscape, Twinmotion, Unreal"),
+        ("Site &amp; circulation", "transfers, pedestrian flow, programme"),
+        ("Physical models", "laser cutting, 3D printing"),
     ]),
 ]
 tier_html = ""
-for i, (name, note, items) in enumerate(tiers):
-    rows_ = "".join(f'<div class="sk-row"><div><h4>{n}</h4><p>{d}</p></div><div class="sk-tags">{"".join(f"<span>{t}</span>" for t in tags)}</div></div>' for n, d, tags in items)
-    tier_html += f'<section class="sk-tier rv" data-tier="{i}"><div class="sk-head"><span class="sk-lv"><i></i><i></i><i></i></span><div><h2 class="metal">{name}</h2><p>{note}</p></div></div><div class="sk-list">{rows_}</div></section>'
-skills = f'''
+for i, (name, used, items) in enumerate(groups):
+    rows_ = "".join(f'<div class="sk-row"><h4>{n}</h4><p>{d}</p></div>' for n, d in items)
+    links = "".join(f'<a href="{h}">{t}</a>' for t, h in used)
+    tier_html += f'<section class="sk-tier rv"><div class="sk-head"><span class="sk-n">{i+1:02d}</span><div><h2 class="metal">{name}</h2><div class="sk-used"><small>Used in</small>{links}</div></div></div><div class="sk-list">{rows_}</div></section>'
+skills = f"""
 <header class="page-hero">
   <div class="wrap">
     <span class="label rv">Skills</span>
-    <h1 class="display"><span class="rv-line"><span class="metal">What I can do,</span></span><span class="rv-line"><span class="metal">by <b>level.</b></span></span></h1>
-    <p class="lead rv d2">Honest levels, each tied to the projects that used it. The last group is what I am building now, on purpose.</p>
+    <h1 class="display"><span class="rv-line"><span class="metal">What I work</span></span><span class="rv-line"><span class="metal"><b>with.</b></span></span></h1>
+    <p class="lead rv d2">Listed the way transportation and planning teams ask for them, each linked to the projects that use it.</p>
   </div>
 </header>
 <div class="wrap" style="padding-bottom:120px">
   {tier_html}
   <p class="muted rv" style="font-size:13px;margin-top:34px">Languages: Mandarin (native), English (fluent), Italian (elementary).</p>
 </div>
-'''
-page("skills.html", "Skills · Terry Boxuan Xu", "Skills of Terry Boxuan Xu by level, each tied to the projects that used it.", skills, "skills", plans=False)
+"""
+page("skills.html", "Skills · Terry Boxuan Xu", "Skills of Terry Boxuan Xu for transportation and spatial analysis: SQL, Python, R, Excel, ArcGIS Pro, travel surveys, travel demand, safety analysis.", skills, "skills", plans=False)
 
 # =====================================================================
 # RESUME
@@ -622,9 +639,10 @@ resume = f'''
     </div>
 
     <h3>Skills</h3><div class="cv-items">
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Used in projects</b> · R (tidyverse, sf, tidycensus, ggplot2), Python (pandas, GeoPandas, OSMnx), census, LODES, travel survey, crash and LiDAR data, MapLibre, Quarto, Figma</div></div>
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Learning now</b> · SQL (SQLite, PostgreSQL), Excel and Power Query, ArcGIS Pro, transportation planning methods</div></div>
-      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Design</b> · Adobe CC, Rhino, Grasshopper, Revit, Enscape, Twinmotion, Unreal, model making</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Data analysis</b> · SQL, Python (pandas, GeoPandas, OSMnx), R (tidyverse, sf, tidycensus), Excel (Power Query)</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">GIS &amp; spatial</b> · ArcGIS Pro, network analysis, LiDAR and aerial imagery, MapLibre</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Transportation</b> · travel surveys, travel demand, safety analysis, level of service, cost–benefit</div></div>
+      <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Design &amp; communication</b> · Adobe CC, Figma, Quarto, Rhino, Grasshopper, Revit, Enscape, Twinmotion, Unreal</div></div>
       <div class="cv-item"><div class="org"><b style="color:var(--text);font-weight:500">Languages</b> · Mandarin (native), English (fluent), Italian (elementary)</div></div>
     </div>
   </div>
