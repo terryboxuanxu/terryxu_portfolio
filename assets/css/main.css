@@ -935,3 +935,132 @@ a[data-pv-host] { display: block; }
 }
 .crash-chart.narrow { display: none; }
 @media (max-width: 640px) { .crash-chart.wide { display: none; } .crash-chart.narrow { display: block; } }
+
+/* ==========================================================================
+   v6 · motion pass (assets/js/motion.js, GSAP 3.15 + ScrollTrigger + SplitText)
+   Headings rise line by line out of a mask, leads fade up line by line, media opens like a curtain,
+   charts draw themselves, the case hero grows out of its card. The full intro plays once per visit
+   (html.seen afterwards). Only transform, opacity and clip-path move; reduced motion shows everything still.
+   ========================================================================== */
+html.js [data-split]:not(.split-ready) { visibility: hidden; animation: split-failsafe 0s linear 2.6s forwards; }
+@keyframes split-failsafe { to { visibility: visible; } }
+html.rm [data-split] { visibility: visible !important; animation: none !important; }
+html.seen [data-hero] [data-split], html.vt-nav [data-hero] [data-split] { visibility: visible; animation: none; }
+[data-split] .sl { display: block; padding-bottom: .14em; margin-bottom: -.14em; }
+[data-split] .sl-mask { display: block; padding: 0 .1em .16em; margin: 0 -.1em -.16em; }
+[data-split].big .sl, [data-split].lead .sl { padding-bottom: 0; margin-bottom: 0; }
+
+/* second and later pages of a visit: the hero is simply there (the liquid hand-off is the motion) */
+html.seen [data-hero] .rv, html.seen [data-hero] .rv-line > span { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.seen [data-hero] .sig.anim .draw { animation: none !important; stroke-dashoffset: 0 !important; }
+
+/* ---------- Home hero: headline left, selected results right ---------- */
+.hero-v6 .hero-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 56px; align-items: end; }
+.proof { display: flex; flex-direction: column; padding-bottom: 4px; }
+.proof .label { margin-bottom: 16px; }
+.proof-row { display: grid; grid-template-columns: 1fr; padding: 18px 0 16px; border-top: 1px solid var(--line-2); }
+.proof-row:last-child { border-bottom: 1px solid var(--line-2); }
+.proof-row b { justify-self: start; font-size: clamp(36px, 3.3vw, 50px); font-weight: 300; letter-spacing: -.035em; line-height: 1.02;
+  background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.proof-row span { color: var(--text-2); font-size: 14px; line-height: 1.45; margin-top: 8px; }
+.proof-row small { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); transition: color var(--t-fast); }
+.proof-row small svg { width: 12px; height: 12px; transition: transform var(--t-mid) var(--ease); }
+.proof-row:hover small { color: var(--text); }
+.proof-row:hover small svg { transform: translateX(4px); }
+@media (max-width: 1100px) {
+  .hero-v6 .hero-cols { grid-template-columns: 1fr; gap: 48px; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 28px; }
+  .proof .label { grid-column: 1 / -1; }
+  .proof-row:last-child { border-bottom: 0; }
+}
+@media (max-width: 640px) {
+  .proof { grid-template-columns: 1fr; }
+  .proof-row { grid-template-columns: 104px 1fr; column-gap: 14px; padding: 16px 0 14px; }
+  .proof-row:last-child { border-bottom: 1px solid var(--line-2); }
+  .proof-row b { grid-row: span 2; font-size: 34px; }
+  .proof-row span { margin-top: 2px; font-size: 13.5px; }
+  .proof-row small { margin-top: 6px; }
+}
+
+.hero-v6 { padding: 100px 0 44px; }
+.hero-v6 h1 { font-size: clamp(54px, 8.2vw, 132px); margin: 18px 0 26px; }
+.hero-v6 .lead { max-width: 35em; margin-bottom: 30px; }
+.hero-v6 .hero-meta { margin-top: 40px; }
+.hero-v6 .hero-cols { align-items: center; }
+@media (max-height: 940px) and (min-width: 1101px) { .hero-v6 .scroll-cue { display: none; } }
+/* ---------- Work: the first project shows in the first screen ---------- */
+.work-hero { padding: 128px 0 16px; }
+.work-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 56px; align-items: end; }
+.work-hero .label { grid-column: 1 / -1; justify-self: start; }
+.work-hero .display { grid-column: 1; font-size: clamp(40px, 4.8vw, 72px); margin: 18px 0 0; }
+.work-hero .lead { grid-column: 2; font-size: clamp(15px, 1.2vw, 17px); margin: 0 0 4px; max-width: 32em; }
+.work-hero .jump { grid-column: 1 / -1; margin-top: 30px; }
+.group .group-head .h2 { font-size: clamp(30px, 3.5vw, 50px); }
+#transport { padding-top: 40px; }
+#transport .group-head { margin-bottom: 36px; }
+@media (max-width: 960px) { .work-hero .wrap { display: block; } .work-hero .display { margin: 18px 0 20px; } .work-hero .lead { margin: 0; } }
+
+/* ---------- Case hero: a still, text-free picture of the project ---------- */
+.cx-bg img { animation: none; inset: 0; width: 100%; height: 100%; object-position: 72% 50%; opacity: .5; }
+
+/* ---------- Card -> case hero hand-off ---------- */
+/* The card picture grows into the case page's background picture; the hero text rides in its own layer
+   above it (so the picture never covers it) and simply rises in once the picture has landed. */
+[data-vt-name^="vt-img-"], .cx-bg { view-transition-class: card-morph; }
+::view-transition-group(*.card-morph) { animation-duration: 900ms; animation-timing-function: cubic-bezier(.76, 0, .2, 1); }
+::view-transition-old(*.card-morph), ::view-transition-new(*.card-morph) { width: 100%; height: 100%; object-fit: cover; overflow: clip; }
+::view-transition-old(*.card-morph) { animation: vt-card-out 620ms cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(*.card-morph) { animation: vt-card-in 680ms cubic-bezier(.4, 0, .2, 1) 40ms both; }
+@keyframes vt-card-out { to { opacity: 0; } }
+@keyframes vt-card-in { from { opacity: 0; } }
+/* Titles: the two headlines differ in size and line breaks, so a scaled crossfade shows both at once and
+   reads as a ghost. Each keeps its own size, the box glides, and the old one is gone before the new arrives. */
+.cx-hero h1, [data-vt-name^="vt-"]:not([data-vt-name^="vt-img-"]) { view-transition-class: title-morph; }
+::view-transition-old(*.title-morph), ::view-transition-new(*.title-morph) { width: auto; height: auto; }
+::view-transition-old(*.title-morph) { animation: vt-title-out 280ms cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(*.title-morph) { animation: vt-title-in 440ms cubic-bezier(.2, 0, .2, 1) 320ms both; }
+@keyframes vt-title-out { to { opacity: 0; } }
+@keyframes vt-title-in { from { opacity: 0; } }
+::view-transition-old(vt-hero-body) { animation: vt-title-out 260ms cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(vt-hero-body) { animation: vt-body-in 640ms cubic-bezier(.2, 0, .2, 1) 300ms both; }
+@keyframes vt-body-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---------- Cursor ring (fine pointers only, built by motion.js) ---------- */
+.cursor { position: fixed; left: 0; top: 0; z-index: 120; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.cursor.on { opacity: 1; }
+.cursor .ring { position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; transform: translate(-50%, -50%);
+  border: 1px solid rgba(226, 231, 238, .45); display: grid; place-items: center; overflow: hidden;
+  transition: width .5s var(--ease), height .5s var(--ease), background-color .3s, border-color .3s; }
+.cursor .ring span { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #0a0b0c; white-space: nowrap; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .5s var(--ease); }
+.cursor.is-link .ring { width: 48px; height: 48px; border-color: rgba(236, 240, 245, .75); background-color: rgba(255, 255, 255, .04); }
+.cursor.has-label .ring { width: 88px; height: 88px; border-color: transparent; background-color: #dfe3e8; background-image: linear-gradient(180deg, #f7f8fa, #b5bbc4); }
+.cursor.has-label .ring span { opacity: 1; transform: none; transition-delay: .08s; }
+.cursor.is-down .ring { width: 26px; height: 26px; }
+.btn.mag { transition: border-color .3s, background .3s, color .3s; }
+
+/* ---------- Work wayfinder: which group and which project you are in ---------- */
+.wayfinder { position: fixed; left: 30px; top: 50%; z-index: 30; display: none; flex-direction: column; align-items: center; gap: 14px;
+  opacity: 0; transform: translate3d(-10px, -50%, 0); transition: opacity .5s var(--ease), transform .7s var(--ease); pointer-events: none; }
+@media (min-width: 1360px) and (hover: hover) { html.motion .wayfinder { display: flex; } }
+.wayfinder.on { opacity: 1; transform: translate3d(0, -50%, 0); pointer-events: auto; }
+.wf-n { font-size: 11px; letter-spacing: .2em; color: var(--text); }
+.wf-name { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.wf-ticks { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wf-ticks button { width: 18px; height: 22px; display: grid; place-items: center; cursor: pointer; }
+.wf-ticks button i { width: 2px; height: 16px; border-radius: 2px; background: var(--dim); transition: background .3s, height .5s var(--ease); }
+.wf-ticks button:hover i { background: var(--text-2); }
+.wf-ticks button.on i { background: var(--text); height: 22px; }
+.wf-c { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.wf-c b { color: var(--text); font-weight: 400; }
+.wf-c i { font-style: normal; }
+
+/* ---------- Contact: click to copy ---------- */
+.mail-wrap { position: relative; display: inline-block; }
+.contact .big-mail { margin-bottom: 0; }
+.mail-hint { color: var(--muted); font-size: 14px; margin: 16px 0 30px; }
+.mail-hint a { color: var(--text-2); border-bottom: 1px solid var(--dim); transition: color var(--t-fast), border-color var(--t-fast); }
+.mail-hint a:hover { color: var(--text); border-color: var(--text-2); }
+.copied { position: absolute; left: 0; top: 100%; margin-top: 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #0a0b0c;
+  padding: 7px 13px; border-radius: 999px; background: linear-gradient(180deg, #f6f7f9, #b8bdc5); opacity: 0; transform: translateY(6px);
+  transition: opacity .3s, transform .5s var(--ease); pointer-events: none; z-index: 2; }
+.copied.on { opacity: 1; transform: none; }

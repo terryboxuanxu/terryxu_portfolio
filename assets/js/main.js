@@ -1,4 +1,4 @@
-// Site interactions · motion v3.
+// Site interactions · motion v3 (v6 additions live in motion.js).
 // Vendor: Lenis 1.3.8 (assets/vendor, loaded just before this file) for smooth wheel scrolling.
 // Rules: only transform and opacity move; everything respects prefers-reduced-motion.
 (function () {
@@ -27,6 +27,8 @@
       });
     } catch (e) { lenis = null; }
   }
+  window.__lenis = lenis;
+  if (lenis && window.ScrollTrigger) lenis.on('scroll', window.ScrollTrigger.update); // keep GSAP's scroll triggers in step with Lenis
   const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }));
   let locks = 0;
   const lock = (on) => {
@@ -131,7 +133,7 @@
       const pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now(), dur = 1400;
       const fmt = (v) => pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
       const f = (t) => {
-        const p = Math.min(1, (t - t0) / dur), k = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        const p = Math.max(0, Math.min(1, (t - t0) / dur)), k = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
         el.textContent = fmt(end * k); if (p < 1) requestAnimationFrame(f);
       };
       requestAnimationFrame(f);
