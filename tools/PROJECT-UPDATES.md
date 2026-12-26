@@ -27,22 +27,29 @@ model's AUC) never goes in a solo-looking spot such as `PROOF`; say what was Ter
 
 ## Media for each project
 
-| Project | Live site | Card and preview | Case page |
+| Project | Live site | Home and Work pages | Case page |
 | --- | --- | --- | --- |
-| Downtown Parking Footprint (`parking`) | terryboxuanxu.github.io/downtown-parking-footprint | `img2/parking-app.webp`, `media/parking-preview.mp4`, `img2/parking-door.webp` (home page door) | `img2/cxbg-parking.webp`, `img2/parking-demo.webp`, `media/parking-demo.mp4`, `img2/parking-review-rounds.webp` |
-| HeatScape (`heatscape`) | terryboxuanxu.github.io/Geospatial-Heatscape | `img2/heatscape-demo.webp`, `media/heatscape-preview.mp4` | `img2/cxbg-heatscape.webp`, `img2/heat-hero.webp`, `img2/heat-routes.webp`, `img2/heat-winter.webp`, `media/heatscape-demo.mp4` |
-| Dusk Till Dawn (`dusk`) | terryboxuanxu.github.io/dusk-till-dawn | `img2/dusk-demo.webp`, `media/dusk-preview.mp4` | `img2/cxbg-dusk.webp`, `img2/dusk-hero.webp`, `img2/dusk-cabin.webp`, `img2/dusk-window.webp`, `img2/dusk-plane.webp`, `media/dusk-demo.mp4` |
-| MarketGlass (`marketglass`) | terryboxuanxu.github.io/personal_stock_trader | `img2/marketglass-demo.webp` | `img2/cxbg-marketglass.webp`, `img2/marketglass-hero.webp`, `-minute`, `-quiz`, `media/marketglass-demo.mp4` |
-| Nocturne (`nocturne`) | none (private) | `img2/noc-*.webp` | `img2/cxbg-nocturne.webp`, `img2/nocturne-demo.webp`, `media/nocturne-demo.mp4` |
+| Downtown Parking Footprint (`parking`) | terryboxuanxu.github.io/downtown-parking-footprint | `img2/door-parking.webp` (home door), `img2/parking-story.webp` + `media/parking-story.mp4` (Work preview) | `img2/cxbg-parking.webp`, `img2/parking-tour.webp` + `media/parking-tour.mp4` (demo), `img2/parking-live.webp`, `img2/parking-rail.webp`, `img2/parking-review-rounds.webp` |
+| HeatScape (`heatscape`) | terryboxuanxu.github.io/Geospatial-Heatscape | `img2/heat-story.webp` + `media/heat-story.mp4`, `img2/heat-walk.webp`, `img2/heat-dc.webp` | `img2/cxbg-heatscape.webp`, `img2/heat-tour.webp` + `media/heat-tour.mp4`, `img2/heat-live.webp`, `img2/heat-checks.webp`, `img2/heat-trees.webp`, `img2/heat-tradeoff.webp` |
+| Dusk Till Dawn (`dusk`) | terryboxuanxu.github.io/dusk-till-dawn | `img2/door-dusk.webp` (home door), `img2/dusk-story.webp` + `media/dusk-story.mp4`, `img2/dusk-rule.webp`, `img2/dusk-analysis.webp` | `img2/cxbg-dusk.webp`, `img2/dusk-tour.webp` + `media/dusk-tour.mp4`, `img2/dusk-fares.webp`, `img2/dusk-backtest.webp` |
+| MarketGlass (`marketglass`) | terryboxuanxu.github.io/personal_stock_trader | `img2/mg-multi.webp` (side card) | `img2/cxbg-marketglass.webp`, `img2/mg-tour.webp` + `media/mg-tour.mp4`, `img2/mg-live.webp`, `img2/mg-quiz.webp`, `img2/mg-overview.webp` |
+| Nocturne (`nocturne`) | none (private) | `img2/noc-study.webp` (side card) | `img2/cxbg-nocturne.webp`, `img2/nocturne-demo.webp` + `media/nocturne-demo.mp4`, `img2/noc-foundations`, `-components`, `-desktop`, `-ios`, `-redline` (`.webp`) |
 
 All paths are under `assets/`. Keep the file names when replacing media so no code has to change.
 
-- **Previews** (`*-preview.mp4`) play on hover on the Work page: short, silent, small (the current ones are 120 to 250 KB).
-- **Demos** (`*-demo.mp4`) play on the case page with captions from `demo-steps/<slug>.json`. Re-time
-  the captions whenever the video changes.
+- **One file, one place.** No screenshot or video appears twice on the site, and no two pictures show
+  the same view. After every build run `python3 tools/check_media.py`: it lists files shown more than
+  once and files that are missing, and both counts must be 0.
+- **Work previews** (`*-story.mp4`) play on hover on the Work page: short (about 14 s), silent,
+  1280 x 800, under 2 MB. The poster is the first frame.
+- **Demos** (`*-tour.mp4`, `nocturne-demo.mp4`) play on the case page with captions from
+  `demo-steps/<slug>.json`. The recorder writes that file as `steps.json` next to the video: copy it
+  over whenever the video changes, and keep one note per step in the case's `demo` entry in
+  `build_pages.py`.
 - **Case-hero backgrounds** (`cxbg-*.webp`) must show no readable interface text (labels, numbers,
-  buttons): crop to the map or picture area and blur it slightly. Text behind the title reads as a
-  ghost.
+  buttons): capture the map with the interface hidden (`sc/bg.mjs` in the recorder), or crop to the
+  picture area, then blur slightly. Text behind the title reads as a ghost. Pick a view no other
+  picture shows (the Parking one is Birmingham, a city that appears nowhere else on the site).
 - **Nocturne** uses fictional demo data only. Never use or commit `private-data.js`, and never link the
   private repositories.
 
@@ -53,6 +60,15 @@ recorded on Terry's PC: the recorder is in `C:\Users\xubox\Videos\portfolio-rec`
 project files under `portfolio-rec/`, with its README). It steps the page clock frame by frame, so the
 video is smooth whatever the machine. The other apps can be recorded in the container with the
 scripts in `portfolio-rec/container/`.
+
+Notes from the December 2026 refresh:
+
+- Take stills with Playwright's `page.screenshot` at deviceScaleFactor 2. The recorder's `a.still`
+  uses the CDP capture, which returns 1x pixels in current Chrome whatever the scale factor.
+- MarketGlass shows live quotes and the daily data only in its hosted mode, which it picks when the
+  host name is not `localhost` or `127.0.0.1`: serve it as static files and map a test host name
+  (for example Chrome's `--host-resolver-rules="MAP mg.test 127.0.0.1"`).
+- The scenarios used for this round are in `portfolio-rec/sc/` (`pk-*`, `hs-*`, `dk-*`, `bg.mjs`).
 
 ## The share image
 

@@ -73,7 +73,7 @@ def page(path, title, desc, body, active="", plans=True, extra_head="", case_slu
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg?v=6">
+<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -125,7 +125,7 @@ def cnt(v):
 
 # Headline numbers used on the home page and in the share image. Change a number here when a project updates.
 PROOF = [("projects/parking.html", "13,346", "surface parking lots measured across 50 U.S. downtowns", "Downtown Parking Footprint"),
-         ("projects/heatscape.html", "30", "downtowns where walking routes are compared by minutes in direct sun", "HeatScape"),
+         ("projects/heatscape.html", "51%", "of downtown sidewalk in direct sun at 3 PM in July once LiDAR trees are counted, down from 87%", "HeatScape"),
          ("work.html#travel", "5.6M", "residents represented in a weighted household travel survey analysis", "Who Drives, Who Walks")]
 
 # Weighted share of trips by household income, DVRPC household travel survey (CPLN 5500 Assignment 5).
@@ -176,20 +176,6 @@ def hts_chart():
 # =====================================================================
 # HOME
 # =====================================================================
-wheel_items = [
-    ("projects/parking.html", '<img src="assets/img2/parking-app.webp" alt="Downtown Parking Footprint app showing St. Louis">', "Spatial · AI · 50 cities", "Downtown Parking Footprint", "Web app"),
-    ("projects/heatscape.html", '<video muted loop playsinline preload="metadata" poster="assets/img2/heatscape-demo.webp" src="assets/media/heatscape-preview.mp4"></video>', "Spatial · Pedestrian routing", "HeatScape", "Web app"),
-    ("projects/marketglass.html", '<img src="assets/img2/marketglass-demo.webp" alt="MarketGlass historical replay with a paper buy of NVIDIA">', "Product · Paper trading", "MarketGlass", "Web app"),
-    ("architecture.html#medilink", '<img src="assets/img2/cover-medilink.webp" alt="MediLink exterior render">', "Architecture · Directed research", "MediLink", "Nominated"),
-    ("projects/dusk.html", '<img src="assets/img2/dusk-cabin.webp" alt="Dusk Till Dawn: the 3D cabin of a Boeing 787-9 at sunrise">', "Cartography · 3D · Flights", "Dusk Till Dawn", "Web app"),
-    ("projects/nocturne.html", '<img src="assets/img2/noc-ios3.webp" alt="Nocturne iOS companion app design frames">', "Product · UI design", "Nocturne", "Design"),
-    ("architecture.html#convergent", '<img src="assets/img2/cover-convergent.webp" alt="Convergent Axis render">', "Architecture · Transit hub", "Convergent Axis", "Beijing"),
-]
-def _vt(h):
-    slug = h.split("/")[-1].split(".")[0] if h.startswith("projects/") else ""
-    return (' data-vt', f' data-vt-name="vt-{slug}"') if slug else ("", "")
-wheel = "".join(f'<a class="w-item" href="{h}"{_vt(h)[0]}>{m}<div class="w-cap"><div><small>{k}</small><b{_vt(h)[1]}>{t}</b></div><span>{s} {ARROW}</span></div></a>' for h, m, k, t, s in wheel_items)
-
 cities = json.load(open(SITE + "assets/data/cities-lived.json"))
 pins = "".join(f'<div class="pin{" now below" if c["name"] == "Philadelphia" else ""}" style="left:{c["x"]*100:.2f}%;top:{c["y"]*100:.2f}%"><i></i><span>{c["name"]}</span></div>' for c in cities)
 
@@ -229,8 +215,8 @@ home = f'''
   <div class="wrap">
     <div class="sec-head"><div><span class="label rv">Work</span><h2 class="h2 rv d1">Three directions,<br>one way of seeing.</h2></div><p class="rv d2">Start with transportation, where I am heading. Each project page says what the question was, which data it used, what I found, where the method stops, and which part was mine.</p></div>
     <div class="doors three">
-      <a class="door panel rv" href="work.html#transport"><img class="as-is" src="assets/img2/parking-door.webp" alt="" loading="lazy" style="object-position:60% 50%"><div class="in-d"><span class="label">01</span><div><h3 class="metal">Transportation &amp; mobility</h3><p>Downtown parking, shade on the walk, crash risk near schools and how a region travels.</p></div><span class="arrow">{ARROW}</span></div></a>
-      <a class="door panel rv d1" href="work.html#air"><img src="assets/img2/dusk-cabin.webp" alt="" loading="lazy" style="object-position:50% 50%"><div class="in-d"><span class="label">02</span><div><h3 class="metal">Air travel &amp; transit hubs</h3><p>A window-seat planner for long flights, and a transit hub in Beijing reorganised around transfers.</p></div><span class="arrow">{ARROW}</span></div></a>
+      <a class="door panel rv" href="work.html#transport"><img class="as-is" src="assets/img2/door-parking.webp" alt="" loading="lazy" style="object-position:62% 50%"><div class="in-d"><span class="label">01</span><div><h3 class="metal">Transportation &amp; mobility</h3><p>Downtown parking, shade on the walk, crash risk near schools and how a region travels.</p></div><span class="arrow">{ARROW}</span></div></a>
+      <a class="door panel rv d1" href="work.html#air"><img src="assets/img2/door-dusk.webp" alt="" loading="lazy" style="object-position:60% 50%"><div class="in-d"><span class="label">02</span><div><h3 class="metal">Air travel &amp; transit hubs</h3><p>A route study for 283 U.S. airports from public airline data, and a Beijing transit hub reorganised around transfers.</p></div><span class="arrow">{ARROW}</span></div></a>
       <a class="door panel rv d2" href="architecture.html"><img src="assets/img2/medilink-model-2.webp" alt="" loading="lazy" style="object-position:50% 30%"><div class="in-d"><span class="label">03</span><div><h3 class="metal">Architecture</h3><p>Five years of studio work, led by MediLink, an adaptive hospital for London.</p></div><span class="arrow">{ARROW}</span></div></a>
     </div>
     <p class="doors-more rv"><a href="work.html#courses">Maps and coursework</a><span>·</span><a href="work.html#side">Side projects</a><span>·</span><a href="skills.html">Skills</a></p>
@@ -353,29 +339,29 @@ work = f'''
     <div class="group-head"><span class="label rv">01 · Transportation &amp; mobility</span><h2 class="h2 rv d1">Where people park,<br>walk and cross.</h2><p class="rv d2">Street-level questions about land, comfort and safety, measured with one consistent method and drawn so the answer can be checked.</p></div>
     <div class="cover-feature panel rv" data-pv-host data-way-item>
       <div class="cf-in">
-        <span class="label">Featured · Web app · MUSA 6950 · Solo</span>
+        <span class="label">Featured · Web app and data story · MUSA 6950 · Solo</span>
         <h2 class="metal" id="cover-title" data-vt-name="vt-parking">Downtown Parking Footprint</h2>
-        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else. Measured in 50 cities with one rule, screened lot by lot, checked against the Parking Reform Network's map, with an AI model that finds lots missing from OpenStreetMap.</p>
-        <div class="cf-stats"><span>{cnt("50")}downtowns</span><span>{cnt("13,346")}lots measured</span><span>{cnt("0.86")}rank agreement with PRN</span></div>
+        <p>How much of America's downtowns is surface parking, and how much of it sits a short walk from rail. Measured lot by lot in 50 cities with one rule, read against rail walk zones and parking policy, screened for redevelopment and checked against the Parking Reform Network's map. A guided story opens in front of the map.</p>
+        <div class="cf-stats"><span>{cnt("50")}downtowns</span><span>{cnt("13,346")}lots measured</span><span>{cnt("30%")}within a 5-minute walk of rail</span></div>
         <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title,#cover-shot">Case study {ARROW}</a><a class="btn" href="projects/parking.html#demo">Watch the demo</a><a class="btn ghost" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
       </div>
-      <a class="cf-shot" id="cover-shot" data-vt-name="vt-img-parking" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo">{browser("terryboxuanxu.github.io/downtown-parking-footprint", pv("parking-app.webp", "parking-preview.mp4", "The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking, 27.2% by the Parking Reform Network method"))}</a>
+      <a class="cf-shot" id="cover-shot" data-vt-name="vt-img-parking" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo">{browser("terryboxuanxu.github.io/downtown-parking-footprint", pv("parking-story.webp", "parking-story.mp4", "The Downtown Parking Footprint story: 5,407 acres of surface parking in 50 downtowns, then St. Louis lot by lot"))}</a>
     </div>
 
     <article class="show" id="heatscape" data-way-item>
       <div class="show-head">
         <span class="idx rv">02</span>
-        <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Pick one of thirty downtowns, a start and an end: building heights and tree crowns come from USGS LiDAR, and a time-aware router finds the shadier way in summer and the sunnier one in winter.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Pedestrian routing</span><span class="chip">LiDAR · 3DEP</span><span class="chip">OSMnx</span><span class="chip">Random forest</span><span class="chip">MUSA 5500 · Solo</span></div></div>
+        <div><h2 class="metal rv d1" id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">How much of a downtown walk is in direct sun, and how much a few extra minutes can save. Building heights and tree crowns come from USGS LiDAR for thirty downtowns; a time-aware router compares the shortest walk with the shadiest in summer and the sunniest in winter, and a ten-slide story reads the results across all thirty.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Pedestrian routing</span><span class="chip">LiDAR · 3DEP</span><span class="chip">OSMnx</span><span class="chip">Random forest</span><span class="chip">MUSA 5500 · Solo</span></div></div>
         <div class="act rv d2"><a class="btn solid" href="projects/heatscape.html" data-vt="#t-heatscape,#m-heatscape">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
       </div>
       <div class="show-grid">
-        <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo">{browser("terryboxuanxu.github.io/Geospatial-Heatscape", pv("heatscape-demo.webp", "heatscape-preview.mp4", "HeatScape comparing the shortest and the shadiest walk from Union Station to Cloud Gate in Chicago"), "heatscape")}</a>
+        <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo">{browser("terryboxuanxu.github.io/Geospatial-Heatscape", pv("heat-story.webp", "heat-story.mp4", "The HeatScape story: Philadelphia rebuilt in 3D from LiDAR, then shadows swept across it every 15 minutes"), "heatscape")}</a>
         <div class="show-side">
-          <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: the shadiest (green) and the shortest (orange) walk from Union Station to Cloud Gate, 4.3 minutes less direct sun for 6 seconds more walking"><img src="assets/img2/heat-routes.webp" alt="Shadiest and shortest routes in Chicago" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-          <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-winter.webp" data-cap="The same trip in January: winter flips the goal to the sunniest route"><img src="assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-walk.webp" data-cap="Philadelphia, 3 PM on July 15: the fastest walk from the Museum of Art to the Liberty Bell spends 15.7 of its 45 minutes in direct sun"><img src="assets/img2/heat-walk.webp" alt="The fastest walk from the Philadelphia Museum of Art to the Liberty Bell on a 3D map of shade" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-dc.webp" data-cap="Washington, 3 PM in July: Union Station to the National Air and Space Museum, 3.6 minutes less direct sun for 42 seconds more walking"><img src="assets/img2/heat-dc.webp" alt="HeatScape comparing the shadiest and the shortest walk in Washington" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
         </div>
       </div>
-      <div class="stats rv"><div><b data-count="30">30</b><span>U.S. city centres</span></div><div>{cnt("2 m")}<span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div>{cnt("4.3 min")}<span>less sun for 6 s more walking, Chicago example</span></div></div>
+      <div class="stats rv"><div><b data-count="30">30</b><span>U.S. downtowns</span></div><div>{cnt("51%")}<span>of sidewalk in direct sun at 3 PM in July with trees counted, 87% without</span></div><div>{cnt("18.6B")}<span>LiDAR points read</span></div><div>{cnt("8.4 min")}<span>less sun for 1.8 min more walking, Philadelphia example</span></div></div>
     </article>
 
     <article class="show" id="crash" data-way-item>
@@ -407,25 +393,25 @@ work = f'''
 
 <section class="group" id="air" data-way="02|Air travel &amp; hubs">
   <div class="wrap">
-    <div class="group-head"><span class="label rv">02 · Air travel &amp; transit hubs</span><h2 class="h2 rv d1">The trip between,<br>seen by the traveller.</h2><p class="rv d2">Long-distance travel from the passenger's side: the light along a flight route, and how a hub moves people between lines.</p></div>
+    <div class="group-head"><span class="label rv">02 · Air travel &amp; transit hubs</span><h2 class="h2 rv d1">Where people fly,<br>and where they change.</h2><p class="rv d2">Air travel and transfers from the planner's side: which markets already have the travelers for a nonstop, and how a hub moves people between lines.</p></div>
     <article class="show" id="dusk" data-way-item>
       <div class="show-head">
         <span class="idx rv">05</span>
-        <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">A window-seat planner for long flights. Pick a trip and compare departure times by the light you will see outside: sunrise, sunset, the city at takeoff. Then check the aircraft that flies the route, walk its 3D cabin to your seat and look out of the window. It began as two maps for the 30 Day Map Challenge.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Solar geometry</span><span class="chip">BTS flight data</span><span class="chip">3D cabin</span><span class="chip">NASA imagery</span><span class="chip">Solo</span></div></div>
-        <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk,#m-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/" target="_blank" rel="noopener">Open the app {EXT}</a></div>
+        <div><h2 class="metal rv d1" id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">Where should an airport fly next? A route opportunity study for any of 283 U.S. airports from public U.S. DOT ticket and flight data, told as a 12-slide presentation on a globe. For Philadelphia, seven markets already have the travelers for a nonstop several times a week and none today; a backtest checks the rule against the routes airlines went on to fly.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Route demand</span><span class="chip">BTS DB1B · T-100</span><span class="chip">DuckDB SQL</span><span class="chip">Backtest</span><span class="chip">Solo</span></div></div>
+        <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk,#m-dusk">Case study {ARROW}</a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/" target="_blank" rel="noopener">Open the study {EXT}</a></div>
       </div>
       <div class="show-grid">
-        <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Dusk Till Dawn demo">{browser("terryboxuanxu.github.io/dusk-till-dawn", pv("dusk-demo.webp", "dusk-preview.mp4", "Dusk Till Dawn comparing three departure times from New York to Tokyo by the light outside the window"), "dusk")}</a>
+        <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Dusk Till Dawn demo">{browser("terryboxuanxu.github.io/dusk-till-dawn", pv("dusk-story.webp", "dusk-story.mp4", "Dusk Till Dawn: where should Philadelphia fly next, answered with three routes drawn on a globe"), "dusk")}</a>
         <div class="show-side">
-          <div class="shot rv d1" data-lb="dusk" data-full="assets/img2/dusk-cabin.webp" data-cap="Walk the 3D cabin of the Boeing 787-9 to seat 43A, with the light outside for the chosen departure"><img src="assets/img2/dusk-cabin.webp" alt="The 3D cabin of a Boeing 787-9 at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-          <div class="shot rv d2" data-lb="dusk" data-full="assets/img2/dusk-window.webp" data-cap="Seat 43A, left window: sunrise on the 07:00 departure from New York to Tokyo"><img src="assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d1" data-lb="dusk" data-full="assets/img2/dusk-rule.webp" data-cap="Is 98 travelers a day enough for a plane? 98 × 7 ÷ (160 seats × 80% full) = 5.4 flights a week: enough for a nonstop several times a week"><img src="assets/img2/dusk-rule.webp" alt="The rule of thumb for Philadelphia–Sacramento: travelers a week against the seats on a plane" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d2" data-lb="dusk" data-full="assets/img2/dusk-analysis.webp" data-cap="The analysis page for Philadelphia: 19.3 million local trips a year, 87 nonstop markets and seven markets with the demand and no nonstop"><img src="assets/img2/dusk-analysis.webp" alt="The Dusk Till Dawn analysis page for Philadelphia" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
         </div>
       </div>
-      <div class="stats rv"><div>{cnt("3,882")}<span>airports with scheduled service</span></div><div><b data-count="13">13</b><span>aircraft types, drawn to published dimensions</span></div><div><b data-count="95">95</b><span>airline liveries</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
+      <div class="stats rv"><div>{cnt("283")}<span>U.S. airports, one method</span></div><div>{cnt("7")}<span>Philadelphia markets with the travelers and no nonstop</span></div><div>{cnt("98")}<span>travelers a day each way, Philadelphia–Sacramento</span></div><div><b>59×</b><span>as likely to get a nonstop when rated daily-sized (17.5% vs 0.3%)</span></div></div>
     </article>
 
     <a class="hub-card panel rv" href="architecture.html#convergent" data-way-item>
-      <div class="im"><img src="assets/img2/cover-convergent.webp" alt="Convergent Axis: the reorganised Xizhimen transit hub, Beijing" loading="lazy"></div>
+      <div class="im"><img src="assets/img2/convergent-bridge.webp" alt="Convergent Axis: the bridge between the train station and the mall, with subway Line 13 passing underneath" loading="lazy"></div>
       <div class="bd"><span class="idx">06</span><small>Urban design · Syracuse Architecture · 2025 · team of three</small><h3 class="metal">Convergent Axis</h3><p>Xizhimen in Beijing links three subway lines and Beijing North Railway Station through a tangle of elevated bridges. The project reorganises transfers and pedestrian routes between the station, the mall and the subway: architecture as a transportation problem.</p><span class="more">Open the drawings {ARROW}</span></div>
     </a>
   </div>
@@ -453,7 +439,7 @@ work = f'''
 
 <section class="group" id="architecture-link">
   <div class="wrap">
-    <a class="door panel wide rv" href="architecture.html"><img src="assets/img2/cover-medilink.webp" alt="" loading="lazy" style="object-position:50% 40%"><div class="in-d"><span class="label">04 · Architecture</span><div><h3 class="metal">Five years of studio work.</h3><p>MediLink, Convergent Axis and eight more projects, each in its original portfolio layout.</p></div><span class="arrow">{ARROW}</span></div></a>
+    <a class="door panel wide rv" href="architecture.html"><img src="assets/img2/medilink-facade.webp" alt="" loading="lazy" style="object-position:50% 45%"><div class="in-d"><span class="label">04 · Architecture</span><div><h3 class="metal">Five years of studio work.</h3><p>MediLink, Convergent Axis and eight more projects, each in its original portfolio layout.</p></div><span class="arrow">{ARROW}</span></div></a>
   </div>
 </section>
 
@@ -461,8 +447,8 @@ work = f'''
   <div class="wrap">
     <div class="group-head small"><span class="label rv">Side projects</span><p class="rv d1">Two small things I made for myself, outside coursework.</p></div>
     <div class="side-grid">
-      {side_card("projects/marketglass.html", "marketglass-demo.webp", "Paper trading · web app", "MarketGlass", "Replays real daily prices one session at a time, so every trade is made without hindsight.")}
-      {side_card("projects/nocturne.html", "noc-ios3.webp", "Personal console · Figma", "Nocturne", "A private daily console and its iOS companion, shown as design frames with fictional data.", "d1")}
+      {side_card("projects/marketglass.html", "mg-multi.webp", "Paper trading · web app", "MarketGlass", "Ten years of real prices, replayed one session at a time, so every trade is made without hindsight.")}
+      {side_card("projects/nocturne.html", "noc-study.webp", "Personal console · Figma", "Nocturne", "A private daily console and its iOS companion, shown as design frames with fictional data.", "d1")}
     </div>
   </div>
 </section>
@@ -726,7 +712,7 @@ def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt, back=(".
 <section class="cx-live" id="live"><div class="wrap">
   <div class="sec-head"><div><span class="label rv">Try it live</span><h2 class="h2 rv d1">The real thing,<br>right here.</h2></div><p class="rv d2">{live["note"]}</p></div>
   <div class="browser rv">
-    <button class="cx-load" data-embed="{app}" style="background-image:url(../assets/img2/{demo["poster"]})"><div><span class="btn solid">Load the live app here {ARROW}</span><small>{live["size"]}</small></div></button></div>
+    <button class="cx-load" data-embed="{app}" style="background-image:url(../assets/img2/{live["poster"]})"><div><span class="btn solid">Load the live app here {ARROW}</span><small>{live["size"]}</small></div></button></div>
 </div></section>'''
     b = f'''
 <header class="cx-hero" id="hero" data-hero>
@@ -758,48 +744,53 @@ def case(slug, name, lead, nums, meta, app, demo, live, toc, body, nxt, back=(".
 
 parking_body = f'''
 <h2 id="question"><span class="k">01</span>Question</h2>
-<p>How much downtown land do U.S. cities give to surface parking, measured the same way everywhere, and which individual lots look like candidates for something else?</p>
+<p>How much downtown land do U.S. cities give to surface parking, measured the same way everywhere? How much of it sits a short walk from rail, and which individual lots look like candidates for something else?</p>
 
 <h2 id="data"><span class="k">02</span>Data</h2>
-<ul><li><strong>OpenStreetMap</strong> surface parking lots and parking structures, fetched November 2026.</li><li><strong>LEHD LODES 8</strong> workplace jobs (2023) to define downtown.</li><li><strong>USDA NAIP</strong> aerial imagery for the AI model.</li></ul>
+<ul><li><strong>OpenStreetMap</strong> surface parking lots and parking structures, fetched November 2026, and rail stations: metro, light rail, commuter rail and people movers.</li><li><strong>LEHD LODES 8</strong> workplace jobs (2023) to define downtown.</li><li><strong>Parking Reform Network</strong>: its reform map of parking minimums (as of December 2026) and its published downtown parking shares.</li><li><strong>USDA NAIP</strong> aerial imagery for the AI model.</li></ul>
 
 <h2 id="method"><span class="k">03</span>Method</h2>
-<div class="flow"><div><small>Step 1</small><b>Downtown boundary</b><span>Jobs on a 250 m grid; densest cluster ≥ 25 jobs/acre near city hall</span></div><div><small>Step 2</small><b>Measure</b><span>Clip OSM lots; area and share of downtown land</span></div><div><small>Step 3</small><b>Screen</b><span>Size, core distance, transit, surrounding coverage</span></div><div><small>Step 4</small><b>Find missing lots</b><span>U-Net on NAIP, then human review</span></div></div>
-<p>"Downtown" means different things in different cities, so I used one rule everywhere instead of official boundaries. Each lot is then checked against four criteria, each with its own slider in the app: size, distance to the downtown core, a transit stop nearby, and surrounding building coverage above the downtown median.</p>
+<div class="flow"><div><small>Step 1</small><b>Downtown boundary</b><span>Jobs on a 250 m grid; the connected area of at least 25 jobs per acre</span></div><div><small>Step 2</small><b>Measure</b><span>Clip OSM lots; share of downtown land; 400 m and 800 m walk zones around rail</span></div><div><small>Step 3</small><b>Screen</b><span>Size, core distance, transit, surrounding coverage</span></div><div><small>Step 4</small><b>Find missing lots</b><span>U-Net on NAIP, then human review</span></div></div>
+<p>"Downtown" means different things in different cities, so I used one rule everywhere instead of official boundaries. Each lot is then measured against the rail network, with straight-line walk zones of 400 m and 800 m (about five and ten minutes), and checked against four screening criteria, each with its own slider in the app: size, distance to the downtown core, a transit stop nearby, and surrounding building coverage above the downtown median.</p>
 
 <h2 id="findings"><span class="k">04</span>Result</h2>
-<div class="stats" style="margin-top:0"><div><b data-count="13346">13,346</b><span>lots mapped</span></div><div><b data-count="5407">5,407</b><span>acres of surface parking</span></div><div><b>20%</b><span>of downtown Albuquerque</span></div><div><b>3.3</b><span>acres per 1,000 jobs, St. Louis</span></div></div>
-<p>The highest shares are in mid-sized downtowns: Albuquerque (20%), Birmingham (19%), St. Louis (18%), Buffalo (16%) and Indianapolis (15%). With the default checks on, 98 lots across the 50 downtowns pass all four.</p>
+<div class="stats" style="margin-top:0"><div><b data-count="13346">13,346</b><span>lots mapped</span></div><div><b data-count="5407">5,407</b><span>acres of surface parking</span></div><div><b>8.9%</b><span>of land in the median downtown</span></div><div><b>30%</b><span>of it within a 5-minute walk of rail</span></div></div>
+<p>The median downtown gives 8.9% of its land to surface lots, about one acre in eleven. The highest shares are in mid-sized downtowns: Albuquerque (20%), Birmingham (19%), St. Louis (18%), Buffalo (16%) and Indianapolis (15%). With the default checks on, 98 lots across the 50 downtowns pass all four screens.</p>
+<h3>Next to rail</h3>
+<p>1,605 acres, 30% of all the surface parking, lie within 400 m of a rail station, and 53% within 800 m; 18 of the 50 downtowns have no such station. Some stations are ringed by parking: around Ball Arena / Elitch Gardens in Denver, 38.5 acres of the 400 m circle are surface lots, 31% of its area, and St. Louis has three of the six station areas with the most parking.</p>
+<figure class="fig" data-lb="pk" data-full="../assets/img2/parking-rail.webp" data-cap="From the guided story: the station areas with the most surface parking within 400 m"><img src="../assets/img2/parking-rail.webp" alt="The story slide ranking rail station areas by acres of surface parking within 400 m" loading="lazy"><figcaption>From the guided story: the station areas with the most surface parking within 400 m.</figcaption></figure>
+<h3>Policy and patterns</h3>
+<p>45 of the 50 downtowns no longer require parking, but ending a requirement does not remove a lot that is already there. Across cities, parking share falls as job density rises (Spearman ρ = −0.50, n = 49). Cities that ended minimums citywide have a median share of 7.8% against 9.4% for the rest, a gap that could be chance (p = 0.20). This is correlation, not cause.</p>
 <h3>Checked against the Parking Reform Network</h3>
-<p>The Parking Reform Network publishes downtown parking shares for 108 U.S. cities, 49 of them also in this study. Re-running my data with their boundaries and method (surface lots plus above-ground garages) reproduces their published figures closely: a rank correlation of <strong>0.86</strong> and a mean difference of 3 percentage points. St. Louis comes out at 27.2% against their 27%. My own shares are lower, 17.9% for St. Louis, because my downtown is drawn from job density rather than zoning and counts surface lots only. The app shows both numbers side by side.</p>
-<p>OpenStreetMap undercounts parking in some cities, so these are lower bounds. A U-Net with a MobileNet encoder, run on NAIP imagery in the browser, proposes lots that are missing from the map. Over eight rounds of review a person accepted, corrected or rejected each proposal: <strong>534 lots (647 acres)</strong> were confirmed. They are drawn dashed and reported as a separate figure, never mixed into the measured share.</p>
+<p>The Parking Reform Network publishes downtown parking shares for 108 U.S. cities, 49 of them also in this study. Re-running my data with their boundaries and method (surface lots plus above-ground garages) reproduces their published figures closely: a rank correlation of <strong>0.86</strong> and a mean difference of 3 percentage points. St. Louis comes out at 27.2% against their 27%. My own shares are lower, 17.9% for St. Louis, because my downtown is drawn from job density rather than zoning and counts surface lots only. Moving every downtown edge out or in by one grid cell barely changes the ranking (rank correlations of 0.98 and 0.87).</p>
+<p>OpenStreetMap undercounts parking in some cities, so these are lower bounds. A U-Net with a MobileNet encoder, run on NAIP imagery in the browser, proposes lots that are missing from the map. Over eight rounds a person accepted, corrected or rejected each of 2,082 proposals, and the share of real lots rose from 43% to 92%: <strong>534 lots (647 acres)</strong> were confirmed. They are drawn dashed and reported as a separate figure, never mixed into the measured share.</p>
 <figure class="fig" data-lb="pk" data-full="../assets/img2/parking-review-rounds.webp" data-cap="Model outlines in round 7 (orange) and the accepted outlines in round 8 (blue), from the app's review set"><img src="../assets/img2/parking-review-rounds.webp" alt="Aerial images of four lots with the model's outline in round 7 and the accepted outline in round 8" loading="lazy"><figcaption>From the app's review set: the model's outline in round 7 (orange) and the accepted one in round 8 (blue).</figcaption></figure>
 
 <h2 id="planning"><span class="k">05</span>Why it matters</h2>
-<p>Surface parking is the cheapest land to change downtown: it has no buildings to demolish and often sits next to transit. A consistent, lot-level inventory lets a city compare itself to peers, target parking reform where it matters, and shortlist sites for housing or open space, while the screen keeps the claims modest: these are candidates, not recommendations, until zoning and ownership are checked.</p>
+<p>Surface parking is the cheapest land to change downtown: it has no buildings to demolish, and almost a third of it is a five-minute walk from rail, where cities aim transit-oriented development. A consistent, lot-level inventory lets a city compare itself to peers, target parking reform where it matters, and shortlist sites for housing or open space, while the screen keeps the claims modest: these are candidates, not recommendations, until zoning and ownership are checked.</p>
 
 <h2 id="limits"><span class="k">06</span>Limits</h2>
-<ul><li><strong>Lower bounds.</strong> OpenStreetMap misses some lots, so the measured shares understate parking.</li><li><strong>AI is a proposal, not a measurement.</strong> Lots found by the model count only after a person confirms them, and stay a separate figure.</li><li><strong>One boundary rule.</strong> My job-density downtown differs from official districts, which is why I also report the Parking Reform Network's method.</li><li><strong>Candidates, not sites.</strong> Zoning, ownership and market value are not checked.</li></ul>
+<ul><li><strong>Lower bounds.</strong> OpenStreetMap misses some lots, so the measured shares understate parking.</li><li><strong>Straight lines.</strong> Walk zones are circles around stations, not street routes, and train frequency is not considered.</li><li><strong>AI is a proposal, not a measurement.</strong> Lots found by the model count only after a person confirms them, and stay a separate figure.</li><li><strong>One boundary rule.</strong> My job-density downtown differs from official districts, which is why I also report the Parking Reform Network's method.</li><li><strong>Candidates, not sites.</strong> Zoning, ownership, occupancy and market value are not checked.</li></ul>
 
 <h2 id="role"><span class="k">07</span>My part</h2>
-<p>Solo project for MUSA 6950: question, data pipeline, model, benchmark, web app and writing. Python, GeoPandas, TensorFlow.js, MapLibre GL, GitHub Pages.</p>
-<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
+<p>Solo project for MUSA 6950: question, data pipeline, model, benchmark, web app, guided story and writing. Python, GeoPandas, TensorFlow.js, MapLibre GL, GitHub Pages.</p>
+{LB}
 '''
 case("parking", "Downtown Parking Footprint",
-     "Surface parking in 50 U.S. downtowns, measured lot by lot, screened for redevelopment, and checked with an AI model for lots missing from the map.",
-     [("50", "downtowns, one boundary rule"), ("13,346", "surface lots measured"), ("534", "missing lots found by AI, confirmed by a person"), ("0.86", "rank agreement with the Parking Reform Network")],
-     [("Year", "Fall 2026"), ("Type", "Web app · course final"), ("Role", "Solo"), ("Stack", "Python · TensorFlow.js · MapLibre")],
+     "Surface parking in 50 U.S. downtowns, measured lot by lot, read against rail walk zones and parking policy, screened for redevelopment, and checked with an AI model for lots missing from the map.",
+     [("13,346", "surface lots measured"), ("30%", "of the parking within a 5-minute walk of rail"), ("534", "missing lots found by AI, confirmed by a person"), ("0.86", "rank agreement with the Parking Reform Network")],
+     [("Year", "Fall 2026"), ("Type", "Web app and data story · course final"), ("Role", "Solo"), ("Stack", "Python · TensorFlow.js · MapLibre")],
      "https://terryboxuanxu.github.io/downtown-parking-footprint/",
-     dict(video="parking-demo.mp4", poster="parking-demo.webp", url="terryboxuanxu.github.io/downtown-parking-footprint",
-          notes=["The intro states the question with one number: 5,407 acres of mapped surface parking across the 50 downtown cores, about 4,096 football fields.",
-                 "Every city uses the same job-density rule for downtown, so the shares compare fairly. The ranking can be sorted and filtered by region; search jumps to any city.",
-                 "373 lots and 204.5 acres. Re-measured with the Parking Reform Network's boundary and method, the same data gives 27.2%, against their published 27%.",
-                 "Only 23 of the 373 lots are larger than 2 acres, yet together they cover 62 acres.",
-                 "A U-Net on aerial imagery proposed lots missing from OpenStreetMap; a person checked each one. St. Louis gains 7 lots and 5.7 acres, drawn dashed and kept as a separate figure.",
-                 "Four checks, each with a slider. Relax the size rule to one acre and 8 lots pass all four; the map and the list update together.",
-                 "Area, distance to the core, the nearest stop and every check. City Hall Municipal Parking Lot: 3.17 acres, 0.47 miles from the core, passes 4 of 4.",
-                 "The ranking and the map return to all 50 downtowns."]),
-     dict(url="terryboxuanxu.github.io/downtown-parking-footprint", note="The full app runs inside this page: all 50 cities, the screening sliders and the lot cards. Each city's lots load when you open it.", size="Loads each city on demand · best on a laptop"),
+     dict(video="parking-tour.mp4", poster="parking-tour.webp", url="terryboxuanxu.github.io/downtown-parking-footprint",
+          notes=["All 50 downtowns on one map, ranked by the share of their land in surface parking. The ranking can be sorted and filtered by region.",
+                 "Search jumps to any city. Denver: 10.8% of downtown land is mapped surface parking, 445 lots and 178.8 acres. Re-measured the Parking Reform Network's way, the same data gives 13.4%.",
+                 "The switch draws 5- and 10-minute walk zones around every rail station: 65.4 acres, 37% of Denver's downtown surface parking, lie within 400 m of one, and 65% within 800 m.",
+                 "Pick a station to fly there. Around Ball Arena / Elitch Gardens, 22 lots cover 38.5 acres, 31% of the circle.",
+                 "Each city also shows its parking rules from the Parking Reform Network's map. Denver ended minimums downtown and citywide in 2025; the lots already built remain.",
+                 "Four checks, each with its own threshold. Lower the size rule to 0.75 acres and count only rail stops: 9 lots pass all four, and the map and the list update together.",
+                 "A lot card gives the area, the distance to the core, the nearest stop and every check: this one is 2.18 acres, 0.27 miles from the core, and passes 4 of 4.",
+                 "The brand button returns to all 50 downtowns."]),
+     dict(url="terryboxuanxu.github.io/downtown-parking-footprint", note="The full app runs inside this page: the guided story, all 50 cities, the walk zones, the screening sliders and the lot cards. Each city's lots load when you open it.", size="Loads each city on demand · best on a laptop", poster="parking-live.webp"),
      [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "Result"), ("planning", "Why it matters"), ("limits", "Limits"), ("role", "My part")],
      parking_body, ("heatscape.html", "HeatScape"))
 
@@ -808,87 +799,91 @@ heat_body = f'''
 <p>When you walk across a downtown in July, or in January, how much of the trip is in direct sun, and is there a better route that costs only a minute or two?</p>
 
 <h2 id="data"><span class="k">02</span>Data</h2>
-<ul><li><strong>OpenStreetMap</strong> walking network via OSMnx, offset to both sidewalks.</li><li><strong>USGS 3DEP LiDAR</strong> gridded at 2 m into building and tree-canopy heights.</li><li>Official neighbourhood boundaries clipped to land with Census places.</li></ul>
+<ul><li><strong>OpenStreetMap</strong> walking network via OSMnx, 57,274 km of streets and paths, offset to both sidewalks.</li><li><strong>USGS 3DEP and NOAA LiDAR</strong>, 18.6 billion points, gridded at 2 m into building and tree-canopy heights: 738,639 buildings and 1.73 million tree crowns.</li><li>Official neighbourhood boundaries clipped to land with Census places.</li></ul>
 
 <h2 id="method"><span class="k">03</span>Method</h2>
 <div class="flow"><div><small>Step 1</small><b>Network</b><span>OSM walks, split into two sidewalks</span></div><div><small>Step 2</small><b>Heights</b><span>LiDAR CHM; tree crowns labelled; missing heights by random forest</span></div><div><small>Step 3</small><b>Shade</b><span>Sun position sweeps buildings and trees, every 15 min</span></div><div><small>Step 4</small><b>Route</b><span>Time-dependent Dijkstra in a Web Worker</span></div></div>
-<p>Missing building heights are predicted from footprint shape, OSM tags and neighbouring heights with a scikit-learn random forest, with five-fold cross-validated error reported per city. City data builds run on GitHub Actions; routing runs entirely in the browser.</p>
+<p>Missing building heights are predicted from footprint shape, OSM tags and neighbouring heights with a scikit-learn random forest. City data builds run on GitHub Actions; routing runs entirely in the browser.</p>
+<p>Three checks come before any result. A separate Python version of the shade model gives the same sun share as the browser on every street segment tested, in three cities at four sun positions. The random forest's cross-validated error runs from 1.8 to 11.8 m depending on the city. And moving the inputs shows what matters: building heights 10% off move the 3 PM sun share by under a point, tree crowns 1 m off by about six.</p>
+<figure class="fig" data-lb="hs" data-full="../assets/img2/heat-checks.webp" data-cap="From the story: how much the 3 PM sun share moves when one input changes, median of the 30 downtowns"><img src="../assets/img2/heat-checks.webp" alt="The story slide with the model checks and a chart of how much the answer moves when each input changes" loading="lazy"><figcaption>How much the answer moves when one input changes.</figcaption></figure>
 
 <h2 id="findings"><span class="k">04</span>Result</h2>
-<p>Pick one of thirty downtowns, a start and an end, and how many extra minutes you'll accept. HeatScape returns the shortest route, a balanced one and the shadiest within your budget (the sunniest in winter), with minutes in sun, a street-by-street list and the best time to leave. A summer and a winter switch changes the goal, the date and the colours of the whole interface.</p>
-<div class="show-grid two" style="margin:26px 0">
-  <figure class="fig" style="margin:0" data-lb="hs" data-full="../assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: shortest (orange) and shadiest (green) from Union Station to Cloud Gate"><img src="../assets/img2/heat-routes.webp" alt="HeatScape comparing the shortest and the shadiest walk in Chicago" loading="lazy"><figcaption>July, 3 PM: 4.3 minutes less direct sun for 6 seconds of extra walking.</figcaption></figure>
-  <figure class="fig" style="margin:0" data-lb="hs" data-full="../assets/img2/heat-winter.webp" data-cap="The same trip in January: the sunniest route"><img src="../assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy"><figcaption>January: the goal flips to sun, 3.7 more minutes of it.</figcaption></figure>
-</div>
+<p>At 3 PM on July 15, buildings alone leave a median of <strong>87%</strong> of sidewalk length in direct sun across the thirty downtowns; with LiDAR trees the median falls to <strong>51%</strong>. In 26 of the 30, trees give more afternoon shade than buildings; only New York, Boston, Philadelphia and Baltimore are the other way round.</p>
+<figure class="fig" data-lb="hs" data-full="../assets/img2/heat-trees.webp" data-cap="Share of sidewalk in direct sun at 3 PM in mid-July, buildings only and with trees, for each of the 30 downtowns"><img src="../assets/img2/heat-trees.webp" alt="Dot plot of the share of sidewalk in direct sun in 30 downtowns, with and without trees" loading="lazy"><figcaption>Every downtown, with and without its trees.</figcaption></figure>
+<p>On one walk the gain is concrete. From the Philadelphia Museum of Art to the Liberty Bell at 3 PM, the fastest route takes 45.4 minutes and spends 15.7 of them in direct sun. Walking 1.8 minutes more cuts that to 7.3; after that each extra minute buys less, and 9.2 extra minutes still leave 5.7.</p>
+<figure class="fig" data-lb="hs" data-full="../assets/img2/heat-tradeoff.webp" data-cap="Philadelphia Museum of Art to the Liberty Bell, 3 PM on July 15: minutes in direct sun against extra walking time"><img src="../assets/img2/heat-tradeoff.webp" alt="Chart of minutes in direct sun against extra walking minutes, beside the two routes on a 3D map" loading="lazy"><figcaption>Two more minutes cut the sun in half.</figcaption></figure>
+<p>The planner does the same for any trip in the thirty downtowns: the shortest route, a balanced one and the shadiest within your budget (the sunniest in winter), with minutes in sun, a street-by-street list and the best time to leave.</p>
 
 <h2 id="planning"><span class="k">05</span>Why it matters</h2>
-<p>Street trees and building shade are usually discussed as citywide percentages. Measured along actual walking routes and hours, they become a question of specific blocks and crossings, which is where cities can plant, add awnings or prioritise sidewalk improvements for people walking in heat.</p>
+<p>Heat deaths in the U.S. more than doubled between 1999 and 2023. Street trees and building shade are usually discussed as citywide percentages; measured along actual walking routes and hours, they become a question of specific blocks and crossings, which is where cities can plant, add awnings or prioritise sidewalk improvements for people walking in heat.</p>
 
 <h2 id="limits"><span class="k">06</span>Limits</h2>
-<ul><li><strong>Shade, not heat.</strong> It models shadows from mapped buildings and trees under a clear sky; it does not measure temperature, clouds or awnings.</li><li><strong>Dated trees.</strong> Tree crowns reflect the LiDAR survey years (2014–2022).</li><li><strong>Not field-checked.</strong> Route results are model output and have not been compared with measurements on the street.</li></ul>
+<ul><li><strong>Shade, not heat.</strong> It models shadows from mapped buildings and trees under a clear sky; it does not measure temperature, clouds or awnings.</li><li><strong>Dated trees.</strong> Most LiDAR is flown before leaf-out, between 2014 and 2022, so summer crowns may be fuller than mapped.</li><li><strong>Estimated sidewalks.</strong> Sidewalk positions are offset from the street centreline, not surveyed.</li><li><strong>Not field-checked.</strong> Route results are model output and have not been compared with shade observed on the street.</li></ul>
 
 <h2 id="role"><span class="k">07</span>My part</h2>
-<p>Solo project for MUSA 5500 (Geospatial Python). OSMnx, rasterio, scipy, scikit-learn, MapLibre, Web Workers, GitHub Actions.</p>
-<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
+<p>Solo project for MUSA 5500 (Geospatial Python): question, data pipeline, model checks, planner and story. OSMnx, rasterio, scipy, scikit-learn, MapLibre, Web Workers, GitHub Actions.</p>
+{LB}
 '''
 case("heatscape", "HeatScape",
-     "Walking routes compared by minutes in direct sun, using LiDAR building heights and tree crowns in thirty U.S. city centres.",
-     [("30", "U.S. city centres"), ("2 m", "shade grid from LiDAR"), ("15 min", "sun steps, summer and winter")],
+     "Walking routes compared by minutes in direct sun, using LiDAR building heights and tree crowns in thirty U.S. downtowns, with a ten-slide story of what the thirty show.",
+     [("30", "U.S. downtowns"), ("51%", "of sidewalk in direct sun at 3 PM in July, 87% without trees"), ("18.6B", "LiDAR points read")],
      [("Year", "Fall 2026"), ("Course", "MUSA 5500"), ("Role", "Solo"), ("Stack", "OSMnx · LiDAR · scikit-learn · MapLibre")],
      "https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/",
-     dict(video="heatscape-demo.mp4", poster="heatscape-demo.webp", hero="heat-hero.webp", url="terryboxuanxu.github.io/Geospatial-Heatscape",
-          notes=["The home page is a rail of thirty city centres, each drawn from its own aerial imagery. Pick one, or see all thirty as a grid.",
-                 "The Chicago map covers the Loop, River North, the Magnificent Mile, the Museum Campus and Navy Pier, with every tree crown measured from LiDAR.",
-                 "Landmarks and addresses come from the city's own index. Here: Union Station to Cloud Gate.",
-                 "The shortest route spends 4.4 minutes in direct sun; the shadiest spends 10 seconds and keeps 99% of the walk in shade.",
-                 "At 5:45 PM the shadows are longer: the shadiest route saves 3.7 minutes of sun for 1.1 minutes more walking, and a balanced route appears in between.",
-                 "In January the goal is sun: the sunniest route adds 3.7 minutes of it for 28 seconds of walking. Leafless trees are not counted in winter."]),
-     dict(url="terryboxuanxu.github.io/Geospatial-Heatscape", note="Load the planner here and try your own trip in any of the thirty cities. Each city downloads its own buildings, trees and street network.", size="About 3–20 MB per city · best on a laptop"),
+     dict(video="heat-tour.mp4", poster="heat-tour.webp", url="terryboxuanxu.github.io/Geospatial-Heatscape",
+          notes=["The story ends on the walk it has been following; Open this walk loads it in the planner with the same place, date and time.",
+                 "Philadelphia Museum of Art to the Liberty Bell at 3 PM on July 15. The shortest route takes 45 minutes with 16 in direct sun; the shadiest takes 1.8 minutes more, spends 7.3 in the sun and keeps 85% of the way in shade.",
+                 "Drag the clock and the shadows move with the sun. At 5:45 PM the shadiest route still saves 8.1 minutes of sun for 1.7 minutes more walking.",
+                 "In winter the goal flips to sun. In January at noon, the sunniest route adds 22 minutes of it for 4.6 minutes of walking; leafless trees are not counted."]),
+     dict(url="terryboxuanxu.github.io/Geospatial-Heatscape", note="Load the planner here and try your own trip in any of the thirty cities. Each city downloads its own buildings, trees and street network.", size="About 3–20 MB per city · best on a laptop", poster="heat-live.webp"),
      [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "Result"), ("planning", "Why it matters"), ("limits", "Limits"), ("role", "My part")],
      heat_body, ("dusk.html", "Dusk Till Dawn"))
 
 dusk_body = f'''
 <h2 id="question"><span class="k">01</span>Question</h2>
-<p>On a long flight, which side of the plane gets the sunrise, and which departure time gives you a sunset instead of a dark window? Airlines sell seats by legroom and price; nothing tells you what you will see.</p>
+<p>Before an airport pitches a new route to an airline, its air service team has to show that the travelers are already there: how many local people fly to that city today, at what price, with no nonstop or too few seats. Consultants are paid for that first pass. This study does it from public data for any of 283 U.S. airports, with Philadelphia as the case.</p>
 
-<h2 id="origin"><span class="k">02</span>Where it started</h2>
-<p>Dusk Till Dawn began as two pages for the 2026 #30DayMapChallenge: city lights crossing the terminator, and a New York to Tokyo flight that followed the daylight on a globe. Following the light along a route turned out to be the interesting part, so I rebuilt it as a planner around one decision: where to sit and when to fly.</p>
+<h2 id="data"><span class="k">02</span>Data</h2>
+<ul><li><strong>BTS DB1B Market</strong>, a 10% sample of U.S. airline tickets (July 2024 to June 2025): local trips between every pair of airports, however many connections they took.</li><li><strong>BTS T-100 Domestic Segment</strong>: every nonstop flown, by month, in the same year and in the latest 12 months (October 2025 to September 2026).</li></ul>
 
-<h2 id="data"><span class="k">03</span>Data</h2>
-<ul><li><strong>OurAirports</strong> and airportsdata: 3,882 airports with scheduled service, with time zones.</li><li><strong>U.S. DOT Bureau of Transportation Statistics</strong> T-100 segments and on-time data: which carriers and aircraft have flown a route, and when.</li><li><strong>Manufacturer airport planning documents</strong> for the dimensions of 13 aircraft types; published seat maps for typical cabin layouts.</li><li><strong>NASA Blue Marble and Black Marble</strong> for the globe by day and by night.</li></ul>
+<h2 id="method"><span class="k">03</span>Method</h2>
+<div class="flow"><div><small>Step 1</small><b>Demand</b><span>Passengers a day each way (PDEW) from DB1B</span></div><div><small>Step 2</small><b>Supply</b><span>Nonstops flown, from T-100</span></div><div><small>Step 3</small><b>The gap</b><span>Markets over 200 miles with under one nonstop a week</span></div><div><small>Step 4</small><b>Rule of thumb</b><span>PDEW × 7 ÷ (seats × 80%) = flights a week</span></div></div>
+<p>Each verdict follows from one line of arithmetic: daily, several a week, weekly or seasonal, or not yet. A plane has 160 seats, 190 on routes over 2,500 miles, or 76 for a regional jet up to 1,200 miles. Ticket spend is PDEW × 2 × 365 × the average fare: the size of a market in what travelers paid, not airline revenue. The SQL runs in DuckDB as seven files in order, and every definition and assumption is on the project's methods page.</p>
 
-<h2 id="method"><span class="k">04</span>Method</h2>
-<div class="flow"><div><small>Step 1</small><b>Route</b><span>Great-circle path, timed for each simulated departure</span></div><div><small>Step 2</small><b>Sun</b><span>Solar position at every point of the flight</span></div><div><small>Step 3</small><b>Seat</b><span>Which side the sun is on, and whether the wing is in the way</span></div><div><small>Step 4</small><b>See it</b><span>Aircraft, 3D cabin and the view from that window</span></div></div>
-<p>Each departure time is scored by what matters to the traveller (sunrise, a view of the city, or darkness to sleep), and the planner recommends a side and a seat. Aircraft are drawn from published dimensions with illustrative liveries; the cabin, the seat map and the window position all read the same typical layout, so a seat number means the same thing in every view.</p>
+<h2 id="findings"><span class="k">04</span>Result</h2>
+<p>From Philadelphia, 19.3 million local trips a year go to 237 U.S. airports, and 87 of them have a nonstop. Seven markets have the travelers for a nonstop several times a week or more and have none today. The three largest are Sacramento (98 travelers a day each way, $23M a year in tickets), Honolulu (98, $39M) and Santa Ana (82, $22M). Almost everyone in these markets connects today, and American, which runs a hub at PHL, already sells the most tickets in all three.</p>
+<p>Price is the other half of the pitch. Where one airline sells most of the seats, fares sit above the national curve: Philadelphia–Indianapolis costs 38% more than U.S. routes of similar length, and American sells 90% of its tickets.</p>
+<figure class="fig" data-lb="dk" data-full="../assets/img2/dusk-fares.webp" data-cap="Each dot is one market from Philadelphia; the line is the average fare by distance across 6,670 U.S. markets"><img src="../assets/img2/dusk-fares.webp" alt="Scatter of average fares by distance for markets from Philadelphia against the U.S. fare curve" loading="lazy"><figcaption>Fares from Philadelphia against the U.S. curve.</figcaption></figure>
 
-<h2 id="findings"><span class="k">05</span>Result</h2>
-<p>For New York to Tokyo in January, the planner rates the 07:00 departure best for a sunrise on the left side; leaving at noon trades it for a sunset, and the 21:00 departure sees almost no daylight. That choice is usually made on price and arrival time alone; the planner adds the view as a third column.</p>
-<div class="show-grid two" style="margin:26px 0">
-  <figure class="fig" style="margin:0" data-lb="dk" data-full="../assets/img2/dusk-plane.webp" data-cap="The 07:00 departure: an American Airlines Boeing 787-9, the light along the route and seat 43A on the seat map"><img src="../assets/img2/dusk-plane.webp" alt="The aircraft, light chart and seat map for the 07:00 departure" loading="lazy"><figcaption>The aircraft on the route, the light along it, and the recommended seat.</figcaption></figure>
-  <figure class="fig" style="margin:0" data-lb="dk" data-full="../assets/img2/dusk-window.webp" data-cap="The view from seat 43A as the sun comes up"><img src="../assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy"><figcaption>Seat 43A: the sun just above the horizon.</figcaption></figure>
-</div>
+<h2 id="checks"><span class="k">05</span>Does the rule work?</h2>
+<p>A backtest across every U.S. market with no nonstop in the ticket year: of the markets the rule rated daily-sized, 17.5% had a nonstop in the latest 12 months, against 0.3% of those rated not yet. They were 59 times as likely to get one. Most still have none, so demand is necessary, not sufficient. A second check compares DB1B with T-100 at PHL to estimate how much of its traffic is connecting.</p>
+<figure class="fig" data-lb="dk" data-full="../assets/img2/dusk-backtest.webp" data-cap="Share of markets with no nonstop in the ticket year that had one in the latest 12 months, by the rule's verdict"><img src="../assets/img2/dusk-backtest.webp" alt="Bar chart of the backtest: 17.5% of daily-sized markets got a nonstop, 0.3% of those rated not yet" loading="lazy"><figcaption>Markets rated daily-sized were 59 times as likely to get a nonstop.</figcaption></figure>
 
 <h2 id="limits"><span class="k">06</span>Limits</h2>
-<ul><li><strong>A planning aid, not a schedule.</strong> Departure times are simulated, so real routings and timings vary.</li><li><strong>Typical cabins.</strong> Layouts follow each type's common configuration; a given airline's seats may differ.</li><li><strong>No prices or availability.</strong> It links out to the airline to check.</li></ul>
+<ul><li><strong>Airport, not catchment.</strong> People near Philadelphia who drive to EWR, BWI or ABE count at those airports.</li><li><strong>A 10% sample.</strong> Small markets are noisy, so the study only flags routes with real volume.</li><li><strong>No stimulation or connecting flow.</strong> A new nonstop usually grows its market, and hub flights carry connecting passengers; both would raise the verdicts.</li><li><strong>No airline economics.</strong> Aircraft, crews, hub strategy and competitors decide whether a route opens.</li><li><strong>Domestic only.</strong></li></ul>
 
-<h2 id="role"><span class="k">07</span>My part</h2>
-<p>Solo project: concept, data, interface and 3D. JavaScript, three.js, SunCalc, Python for the data builds.</p>
-<div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
+<h2 id="origin"><span class="k">07</span>Where it started</h2>
+<p>Dusk Till Dawn began in the 2026 #30DayMapChallenge as a globe that followed the daylight along one flight, and grew into a window-seat planner. Following a single trip led to the question an airport asks about all of them: where the travelers already are, and where the nonstops are missing.</p>
+
+<h2 id="role"><span class="k">08</span>My part</h2>
+<p>Solo project: I set the question, the scope and the Philadelphia case study, and reviewed every result. Data from the U.S. DOT Bureau of Transportation Statistics; DuckDB SQL and Python, with GSAP and a WebGL globe for the presentation.</p>
+{LB}
 '''
 case("dusk", "Dusk Till Dawn",
-     "A window-seat planner for long flights: compare departure times by the light outside, see the aircraft that flies the route, then walk its 3D cabin to your seat and look out.",
-     [("3,882", "airports with scheduled service"), ("13", "aircraft types from published dimensions"), ("95", "airline liveries")],
-     [("Year", "Nov–Dec 2026"), ("Began as", "30 Day Map Challenge"), ("Role", "Solo"), ("Stack", "three.js · SunCalc · BTS data")],
+     "Where should your airport fly next? A route opportunity study for 283 U.S. airports from public ticket and flight data, with Philadelphia as the case and a backtest of the rule.",
+     [("283", "U.S. airports, one method"), ("7", "Philadelphia markets with the travelers and no nonstop"), ("98", "travelers a day each way, PHL–Sacramento"), ("59×", "as likely to get a nonstop when rated daily-sized")],
+     [("Year", "Dec 2026"), ("Began as", "30 Day Map Challenge"), ("Role", "Solo"), ("Data", "BTS DB1B · T-100"), ("Tools", "DuckDB SQL · Python")],
      "https://terryboxuanxu.github.io/dusk-till-dawn/",
-     dict(video="dusk-demo.mp4", poster="dusk-demo.webp", hero="dusk-hero.webp", url="terryboxuanxu.github.io/dusk-till-dawn",
-          notes=["Search any pair of airports with scheduled service, pick a date and what matters most: sunrise, the city view or sleep.",
-                 "Each simulated departure is scored by the light along the route: 07:00 gives a sunrise on the left, 12:00 a sunset, 21:00 almost no daylight.",
-                 "The light along the route shows when the sun rises and sets and which side it is on, with a recommended seat on a typical seat map.",
-                 "Carrier and aircraft come from the route's BTS history: here an American Airlines Boeing 787-9, drawn from published dimensions with an illustrative livery.",
-                 "A walkable 3D cabin built from a typical layout for the type. Drag to look around, walk forward or back, and choose a window.",
-                 "The window plays the flight from takeoff to landing for that seat, with the sun where it would be at each point of the route."]),
+     dict(video="dusk-tour.mp4", poster="dusk-tour.webp", url="terryboxuanxu.github.io/dusk-till-dawn", rec="Recorded in the live presentation.",
+          notes=["Philadelphia is the case study, and any of the other 282 airports can take its place: type a city or a code and the presentation rebuilds from the same data.",
+                 "Syracuse: three markets have the travelers for a nonstop several times a week and none today. Los Angeles leads with 79 travelers a day each way, then San Francisco and Phoenix with 61 each.",
+                 "Demand comes from a 10% sample of airline tickets: 2.6 million local trips a year start or end at Syracuse, going to 166 U.S. airports.",
+                 "Supply comes from the flights actually flown: Syracuse has a nonstop to 27 of those airports, at least twice a week.",
+                 "The gap: about 79 people a day fly between Syracuse and Los Angeles with no regular nonstop. Almost all of them change planes, and they pay $344 on average.",
+                 "The rule of thumb: 79 a day is 551 travelers a week each way; a 160-seat plane 80% full carries 128, so 4.3 flights a week, enough for a nonstop several times a week.",
+                 "The analysis page shows the same study as tables and charts, with each finding sourced to the SQL.",
+                 "The methods page lists every definition, check and limit."]),
      None,
-     [("question", "Question"), ("origin", "Where it started"), ("data", "Data"), ("method", "Method"), ("findings", "Result"), ("limits", "Limits"), ("role", "My part")],
+     [("question", "Question"), ("data", "Data"), ("method", "Method"), ("findings", "Result"), ("checks", "Does it work?"), ("limits", "Limits"), ("origin", "Where it started"), ("role", "My part")],
      dusk_body, ("marketglass.html", "MarketGlass"))
 
 
@@ -898,44 +893,46 @@ mg_body = f'''
 <p>I wanted practice at a decision made under uncertainty: buy, sell or wait, without real money and without hindsight. Most simulators show the whole chart at once, and the moment you can see what happened next, the exercise stops being a decision. MarketGlass hides the future until you commit.</p>
 
 <h2 id="who"><span class="k">02</span>Who it's for</h2>
-<p>Students and new investors (me first) who want repetitions, not a brokerage. It runs in the browser with no account; progress stays in the browser on the published version, or in a local database when run on your own machine.</p>
+<p>Students and new investors (me first) who want repetitions, not a brokerage. It runs in the browser with no account; progress stays in that browser on the published version, or in a local database when run on your own machine.</p>
 
 <h2 id="decisions"><span class="k">03</span>Design decisions</h2>
 <ul>
 <li><strong>The next open stays hidden until you commit.</strong> A buy or sell fills at the next session's open, which is revealed only afterwards. Skipping a day is also a decision.</li>
 <li><strong>Glass only on the controls.</strong> Charts and numbers sit on a quiet dark ground; the frosted glass is kept for buttons, tabs and the navigation, so the eye knows where to act.</li>
 <li><strong>Red and green are never alone.</strong> Every gain and loss also carries ▲ or ▼, so the direction reads without colour.</li>
-<li><strong>Honest about what is simulated.</strong> Daily prices are real history; the minute-by-minute day is synthetic and says so on screen. Orders are labelled as paper orders everywhere.</li>
-<li><strong>Keyboard first.</strong> B to buy, S to sell, → for the next day; 1–3 to answer a question.</li>
+<li><strong>Judged against the market, not against zero.</strong> When you sell, a scorecard sets your return beside the S&amp;P 500 ETF over the same sessions, with the excess return and the maximum drawdown. Making money in a rising market is not the same as deciding well.</li>
+<li><strong>Honest about what is simulated.</strong> Replay and quiz prices are real, split-adjusted history. Live pages show the source and time of every quote, and the minute-by-minute day used offline is synthetic and says so on screen. Orders are labelled as paper orders everywhere.</li>
+<li><strong>Keyboard first.</strong> B to buy, S to sell, → for the next session; A–D to answer a question, ← and → to move between questions.</li>
 </ul>
 
 <h2 id="inside"><span class="k">04</span>What's inside</h2>
-<div class="flow"><div><small>Practice</small><b>Historical replay</b><span>Five stocks, 501 sessions each, $1,000 of paper money</span></div><div><small>Practice</small><b>Question bank</b><span>600 chart questions in three levels, with feedback</span></div><div><small>Markets</small><b>Multi-chart</b><span>A watch grid of several stocks side by side</span></div><div><small>Markets</small><b>Stock details</b><span>A simulated day in 390 minute bars with an order ticket</span></div></div>
+<div class="flow"><div><small>Practice</small><b>Historical replay</b><span>22 stocks and ETFs, ten years of daily bars; a random start or seven moments from 2018 to 2025</span></div><div><small>Practice</small><b>Question bank</b><span>600 questions in three levels: 120 on concepts, 480 read from real charts, every answer explained</span></div><div><small>Markets</small><b>Live pages</b><span>Overview, markets and a multi-chart grid, with quotes every minute in market hours</span></div><div><small>Data</small><b>Scheduled updates</b><span>A GitHub Actions job saves minute and daily bars every five minutes while the market is open</span></div></div>
 <div class="show-grid two" style="margin:26px 0">
-  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/marketglass-quiz.webp" data-cap="Question bank: Beginner, Advanced and Expert, 200 questions each"><img src="../assets/img2/marketglass-quiz.webp" alt="MarketGlass question bank" loading="lazy"><figcaption>Question bank: three levels of 200 questions.</figcaption></figure>
-  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/marketglass-minute.webp" data-cap="A synthetic trading day in one-minute bars, with a paper order ticket"><img src="../assets/img2/marketglass-minute.webp" alt="MarketGlass minute simulation" loading="lazy"><figcaption>Minute simulation with a paper order ticket.</figcaption></figure>
+  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/mg-quiz.webp" data-cap="An expert chart question: Costco against the S&amp;P 500 ETF, both indexed to 100, explained after the answer"><img src="../assets/img2/mg-quiz.webp" alt="MarketGlass expert question comparing Costco with the S&amp;P 500 ETF, answered and explained" loading="lazy"><figcaption>An expert question: Costco against the S&amp;P 500 ETF, both indexed to 100.</figcaption></figure>
+  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/mg-overview.webp" data-cap="Overview: three index ETFs, the paper account and the day&#39;s screened picks"><img src="../assets/img2/mg-overview.webp" alt="MarketGlass overview with index ETFs, the paper account and daily picks" loading="lazy"><figcaption>Overview: three index ETFs, the paper account and the day's picks.</figcaption></figure>
 </div>
 
 <h2 id="cut"><span class="k">05</span>What I left out</h2>
 <p>No real orders, no broker connection, no price predictions and no news feed in the practice modes. Each would make the tool feel more like an app for trading and less like a place to practise, which is the point.</p>
 
 <h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
-<p>Solo side project: the problem, the interaction and visual design, and the build. It runs as a static web page, with a small local server for storage and the simulated minute data. The interface switches between English and Chinese.</p>
-<div class="callout">A learning tool, not investment advice. Daily prices are historical; minute data in the simulation are generated, not real quotes.</div>
+<p>Solo side project: the problem, the interaction and visual design, and the build. It runs as a static web page that reads quotes from Finnhub and price history from a data branch that a scheduled GitHub Actions job keeps up to date; a small local server adds storage when it runs on your own machine. The interface switches between English and Chinese.</p>
+<div class="callout">A learning tool, not investment advice. Replay and quiz prices are historical; the offline minute simulation is generated, not real quotes.</div>
 {LB}
 '''
 case("marketglass", "MarketGlass",
-     "A paper-trading simulator that replays real daily prices one session at a time, so every buy or sell is a decision made without hindsight.",
-     [("501", "real sessions per stock"), ("600", "chart questions in three levels"), ("$0", "real money: paper trading only")],
+     "A paper-trading simulator that replays ten years of real daily prices one session at a time, so every buy or sell is a decision made without hindsight.",
+     [("22", "stocks and ETFs, ten years of daily prices"), ("600", "questions in three levels, each explained"), ("$0", "real money: paper trading only")],
      [("Year", "Dec 2026"), ("Type", "Side project · web app"), ("Role", "Solo: product and design"), ("Runs", "In the browser · no account")],
      "https://terryboxuanxu.github.io/personal_stock_trader/",
-     dict(video="marketglass-demo.mp4", poster="marketglass-demo.webp", hero="marketglass-hero.webp", url="terryboxuanxu.github.io/personal_stock_trader",
-          notes=["Five large U.S. stocks, each with 501 real trading sessions. You start with $1,000 of paper money and see only the past.",
-                 "Pick an amount and press Buy: the order fills at the next session's open, revealed only after you commit. Skip ahead one session at a time, then sell.",
-                 "Apple, Meta, Microsoft, NVIDIA and Tesla. Every move is shown in green or red and with ▲ or ▼, so direction never depends on colour alone.",
-                 "Three levels of 200 questions: read the chart, pick the next close from three answers, and see right away whether you were right.",
-                 "A simulated trading day of 390 one-minute bars, one every five seconds, with a paper order ticket. The minute prices are synthetic and labelled as such."]),
-     dict(url="terryboxuanxu.github.io/personal_stock_trader", note="The published version runs inside this page: historical replay, the question bank and paper orders, with progress kept in your browser.", size="Static version · no account needed"),
+     dict(video="mg-tour.mp4", poster="mg-tour.webp", url="terryboxuanxu.github.io/personal_stock_trader",
+          notes=["Eight drills from the last ten years: a random start, or a moment such as January 2023, just after ChatGPT launched. You start with $1,000 of paper money and see only the past.",
+                 "Pick an amount and press Buy (or B): the order fills at the next session's open, which stays hidden until you commit.",
+                 "Skip ahead one session at a time (→). Equity, cash and the position update with every new daily bar.",
+                 "Sell everything at the next open. The scorecard compares your return with the S&P 500 ETF over the same sessions: here +5.32% against +2.80%.",
+                 "Three levels of 200 questions. In each level, 40 are concepts and 160 are read from real charts: trends, volume, support and resistance, RSI, Bollinger Bands, position sizing.",
+                 "Every answer comes with the reason it is right, what is wrong with each other option, and the steps to solve it."]),
+     dict(url="terryboxuanxu.github.io/personal_stock_trader", note="The published version runs inside this page: historical replay, the question bank, the live market pages and paper orders, with progress kept in your browser.", size="Static version · no account needed", poster="mg-live.webp"),
      [("why", "Why"), ("who", "Who it's for"), ("decisions", "Decisions"), ("inside", "What's inside"), ("cut", "What I left out"), ("role", "Role &amp; tools")],
      mg_body, ("nocturne.html", "Nocturne"), back=("../work.html#side", "← Side projects"), active="work")
 
@@ -971,7 +968,7 @@ if os.path.exists(SITE + "tools/demo-steps/nocturne.json"):
          [("7", "modules in one console"), ("2", "platforms, one design system"), ("0", "real records shown")],
          [("Year", "2026"), ("Type", "Side project · desktop and iOS design"), ("Role", "Solo: product, UI, design system"), ("Tools", "Figma"), ("Data", "Fictional demo data")],
          None,
-         dict(video="nocturne-demo.mp4", poster="nocturne-demo.webp", hero="noc-canvas.webp", rec="Desktop console and iOS prototype, with fictional demo data.",
+         dict(video="nocturne-demo.mp4", poster="nocturne-demo.webp", rec="Desktop console and iOS prototype, with fictional demo data.",
               notes=["The console opens on a word, a classical statue and a quote, chosen fresh each day, before any numbers.",
                      "Tasks with due dates and priorities. Checking one off moves the ring; overdue and upcoming counts sit beside it.",
                      "The month's income, spending and net, spending by category and every transaction, with transfers between your own accounts left out.",
