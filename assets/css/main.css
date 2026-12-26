@@ -1064,3 +1064,7 @@ html.seen [data-hero] .sig.anim .draw { animation: none !important; stroke-dasho
   padding: 7px 13px; border-radius: 999px; background: linear-gradient(180deg, #f6f7f9, #b8bdc5); opacity: 0; transform: translateY(6px);
   transition: opacity .3s, transform .5s var(--ease); pointer-events: none; z-index: 2; }
 .copied.on { opacity: 1; transform: none; }
+
+/* ?test=light: lifted blacks, to see whether the scroll ghosting is the screen's slow dark pixels */
+html.t-light { --bg: #141518; --bg-2: #18191c; }
+html.t-light .bg::after { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(156,194,232,.06), transparent 70%); }

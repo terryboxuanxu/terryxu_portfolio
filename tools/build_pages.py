@@ -22,6 +22,8 @@ AV = "1796253155"             # cache-buster for architecture spreads (change on
 
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 EXT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg>'
+LINKEDIN = "https://www.linkedin.com/in/terry-boxuan-xu-aias-7616881b5/"
+CV_PDF = "assets/docs/Terry_Boxuan_Xu_Resume.pdf"   # Terry's own résumé (Transportation & Urban Analytics, EN), published with their OK
 
 # Runs before first paint: flags (reduced motion, cross-document View Transitions) and the shared-element
 # hand-off. A link with data-vt names its [data-vt-name] children only for the navigation it starts, so the
@@ -30,7 +32,8 @@ EXT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="
 # restores it only after the new page has been measured), and whatever is already on screen skips its scroll
 # reveal, so the morph lands exactly on it.
 VT_HEAD = r"""<script>(function(){var d=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-d.classList.add('js');if(rm)d.classList.add('rm');if('PageSwapEvent' in window&&!rm)d.classList.add('xvt');
+d.classList.add('js');try{(new URLSearchParams(location.search).get('test')||'').split(',').forEach(function(k){if(/^(native|calm|light)$/.test(k))d.classList.add('t-'+k)})}catch(e){}
+if(rm)d.classList.add('rm');if('PageSwapEvent' in window&&!rm)d.classList.add('xvt');
 try{if(sessionStorage.getItem('tx-seen'))d.classList.add('seen');else sessionStorage.setItem('tx-seen','1')}catch(e){}
 function isWork(u){try{return /\/work\.html$/.test(new URL(u,location.href).pathname)}catch(e){return false}}
 function hero(){var b=document.body,h=document.getElementById('hero');return b&&b.dataset.case&&h&&h.classList.contains('cx-hero')?h:null}
@@ -270,7 +273,7 @@ home = f'''
     <span class="label rv">Contact</span>
     <div class="rv d1 mail-wrap"><a class="big-mail metal" href="mailto:terryxu0515@gmail.com" data-copy="terryxu0515@gmail.com">terryxu0515@gmail.com</a></div>
     <p class="mail-hint rv d1">Click the address to copy it, or <a href="mailto:terryxu0515@gmail.com">open your mail app</a>.</p>
-    <div class="btns rv d2" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="resume.html">Résumé {ARROW}</a><a class="btn" href="https://github.com/terryboxuanxu" target="_blank" rel="noopener">GitHub {EXT}</a></div>
+    <div class="btns rv d2" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="resume.html">Résumé {ARROW}</a><a class="btn" href="{CV_PDF}" download>Résumé PDF ↓</a><a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {EXT}</a><a class="btn" href="https://github.com/terryboxuanxu" target="_blank" rel="noopener">GitHub {EXT}</a></div>
   </div>
 </section>
 '''
@@ -647,8 +650,8 @@ resume = f'''
 <header class="page-hero" id="hero" data-hero>
   <div class="wrap cv-head">
     <div><span class="label rv">Résumé</span><h1 class="display" style="font-size:clamp(44px,6vw,84px)"><span class="rv-line"><span class="metal">Terry Boxuan Xu</span></span></h1>
-    <p class="lead rv d2" style="margin:0">terryxu0515@gmail.com · Philadelphia, PA · <a href="https://github.com/terryboxuanxu" style="border-bottom:1px solid var(--dim)">github.com/terryboxuanxu</a></p></div>
-    <button class="btn no-print rv d2" onclick="print()">Save as PDF {ARROW}</button>
+    <p class="lead rv d2" style="margin:0">terryxu0515@gmail.com · Philadelphia, PA · <a href="{LINKEDIN}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--dim)">LinkedIn</a> · <a href="https://github.com/terryboxuanxu" style="border-bottom:1px solid var(--dim)">github.com/terryboxuanxu</a></p></div>
+    <a class="btn solid no-print rv d2" href="{CV_PDF}" download>Download PDF ↓</a>
   </div>
 </header>
 <div class="wrap" style="padding-bottom:120px">
