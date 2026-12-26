@@ -5,7 +5,11 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const H = document.documentElement;
+  const osReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ?test=calm: no scroll animations; ?test=native: the browser's own scrolling (see the head script)
+  const reduce = osReduce || H.classList.contains('t-calm');
+  const smooth = !osReduce && !H.classList.contains('t-native');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const ROOT = document.body.dataset.root || '';
   const cssv = getComputedStyle(html);
@@ -18,7 +22,7 @@
 
   // ---------- Smooth scroll ----------
   let lenis = null;
-  if (!reduce && typeof window.Lenis === 'function') {
+  if (smooth && typeof window.Lenis === 'function') {
     try {
       lenis = new window.Lenis({
         lerp: 0.095, wheelMultiplier: 0.95, smoothWheel: true, autoRaf: true,

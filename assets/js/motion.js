@@ -10,7 +10,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
-  const reduce = html.classList.contains('rm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = html.classList.contains('rm') || html.classList.contains('t-calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const seen = html.classList.contains('seen');
   const viaVT = html.classList.contains('vt-nav');
