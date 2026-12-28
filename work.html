@@ -7,7 +7,7 @@
 <meta name="description" content="Transportation and mobility projects by Terry Boxuan Xu: downtown parking, pedestrian shade routing, school-street crash screening, household travel, flights and transit hubs.">
 <meta property="og:title" content="Work · Terry Boxuan Xu">
 <meta property="og:description" content="Transportation and mobility projects by Terry Boxuan Xu: downtown parking, pedestrian shade routing, school-street crash screening, household travel, flights and transit hubs.">
-<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg?v=6">
+<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="assets/img2/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/main.css?v=1798323430">
+<link rel="stylesheet" href="assets/css/main.css?v=1798329187">
 <link rel="expect" href="#end" blocking="render">
 <script>(function(){var d=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 d.classList.add('js');try{(new URLSearchParams(location.search).get('test')||'').split(',').forEach(function(k){if(/^(native|calm|light)$/.test(k))d.classList.add('t-'+k)})}catch(e){}
@@ -62,29 +62,29 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
     <div class="group-head"><span class="label rv">01 · Transportation &amp; mobility</span><h2 class="h2" data-split>Where people park,<br>walk and cross.</h2><p class="rv d2">Street-level questions about land, comfort and safety, measured with one consistent method and drawn so the answer can be checked.</p></div>
     <div class="cover-feature panel rv" data-pv-host data-way-item>
       <div class="cf-in">
-        <span class="label">Featured · Web app · MUSA 6950 · Solo</span>
+        <span class="label">Featured · Web app and data story · MUSA 6950 · Solo</span>
         <h2 class="metal" id="cover-title" data-vt-name="vt-parking">Downtown Parking Footprint</h2>
-        <p>How much of America's downtowns is surface parking, lot by lot, and which lots could become something else. Measured in 50 cities with one rule, screened lot by lot, checked against the Parking Reform Network's map, with an AI model that finds lots missing from OpenStreetMap.</p>
-        <div class="cf-stats"><span><b data-count="50">50</b>downtowns</span><span><b data-count="13346">13,346</b>lots measured</span><span><b data-count="0.86">0.86</b>rank agreement with PRN</span></div>
+        <p>How much of America's downtowns is surface parking, and how much of it sits a short walk from rail. Measured lot by lot in 50 cities with one rule, read against rail walk zones and parking policy, screened for redevelopment and checked against the Parking Reform Network's map. A guided story opens in front of the map.</p>
+        <div class="cf-stats"><span><b data-count="50">50</b>downtowns</span><span><b data-count="13346">13,346</b>lots measured</span><span><b data-count="30" data-suf="%">30%</b>within a 5-minute walk of rail</span></div>
         <div class="btns"><a class="btn solid" href="projects/parking.html" data-vt="#cover-title,#cover-shot">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="projects/parking.html#demo">Watch the demo</a><a class="btn ghost" href="https://terryboxuanxu.github.io/downtown-parking-footprint/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
       </div>
-      <a class="cf-shot" id="cover-shot" data-vt-name="vt-img-parking" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo"><div class="browser"><span class="pv"><img src="assets/img2/parking-app.webp" alt="The Downtown Parking Footprint app showing St. Louis: 17.9% of downtown land is mapped surface parking, 27.2% by the Parking Reform Network method" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/parking-preview.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
+      <a class="cf-shot" id="cover-shot" data-vt-name="vt-img-parking" href="projects/parking.html#demo" aria-label="Watch the Downtown Parking Footprint demo"><div class="browser"><span class="pv"><img src="assets/img2/parking-story.webp" alt="The Downtown Parking Footprint story: 5,407 acres of surface parking in 50 downtowns, then St. Louis lot by lot" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/parking-story.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
     </div>
 
     <article class="show" id="heatscape" data-way-item>
       <div class="show-head">
         <span class="idx rv">02</span>
-        <div><h2 class="metal" data-split id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">A walking-route planner that compares routes by minutes in direct sun. Pick one of thirty downtowns, a start and an end: building heights and tree crowns come from USGS LiDAR, and a time-aware router finds the shadier way in summer and the sunnier one in winter.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Pedestrian routing</span><span class="chip">LiDAR · 3DEP</span><span class="chip">OSMnx</span><span class="chip">Random forest</span><span class="chip">MUSA 5500 · Solo</span></div></div>
+        <div><h2 class="metal" data-split id="t-heatscape" data-vt-name="vt-heatscape">HeatScape</h2><p class="rv d2">How much of a downtown walk is in direct sun, and how much a few extra minutes can save. Building heights and tree crowns come from USGS LiDAR for thirty downtowns; a time-aware router compares the shortest walk with the shadiest in summer and the sunniest in winter, and a ten-slide story reads the results across all thirty.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Pedestrian routing</span><span class="chip">LiDAR · 3DEP</span><span class="chip">OSMnx</span><span class="chip">Random forest</span><span class="chip">MUSA 5500 · Solo</span></div></div>
         <div class="act rv d2"><a class="btn solid" href="projects/heatscape.html" data-vt="#t-heatscape,#m-heatscape">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/Geospatial-Heatscape/dist/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
       </div>
       <div class="show-grid">
-        <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo"><div class="browser" id="m-heatscape" data-vt-name="vt-img-heatscape"><span class="pv"><img src="assets/img2/heatscape-demo.webp" alt="HeatScape comparing the shortest and the shadiest walk from Union Station to Cloud Gate in Chicago" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/heatscape-preview.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
+        <a class="rv" href="projects/heatscape.html#demo" data-pv-host aria-label="Watch the HeatScape demo"><div class="browser" id="m-heatscape" data-vt-name="vt-img-heatscape"><span class="pv"><img src="assets/img2/heat-story.webp" alt="The HeatScape story: Philadelphia rebuilt in 3D from LiDAR, then shadows swept across it every 15 minutes" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/heat-story.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
         <div class="show-side">
-          <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-routes.webp" data-cap="Chicago, 3 PM in July: the shadiest (green) and the shortest (orange) walk from Union Station to Cloud Gate, 4.3 minutes less direct sun for 6 seconds more walking"><img src="assets/img2/heat-routes.webp" alt="Shadiest and shortest routes in Chicago" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-          <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-winter.webp" data-cap="The same trip in January: winter flips the goal to the sunniest route"><img src="assets/img2/heat-winter.webp" alt="HeatScape in winter mode showing the sunniest route" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d1" data-lb="heat" data-full="assets/img2/heat-walk.webp" data-cap="Philadelphia, 3 PM on July 15: the fastest walk from the Museum of Art to the Liberty Bell spends 15.7 of its 45 minutes in direct sun"><img src="assets/img2/heat-walk.webp" alt="The fastest walk from the Philadelphia Museum of Art to the Liberty Bell on a 3D map of shade" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d2" data-lb="heat" data-full="assets/img2/heat-dc.webp" data-cap="Washington, 3 PM in July: Union Station to the National Air and Space Museum, 3.6 minutes less direct sun for 42 seconds more walking"><img src="assets/img2/heat-dc.webp" alt="HeatScape comparing the shadiest and the shortest walk in Washington" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
         </div>
       </div>
-      <div class="stats rv"><div><b data-count="30">30</b><span>U.S. city centres</span></div><div><b data-count="2" data-suf=" m">2 m</b><span>shade grid</span></div><div><b data-count="15">15</b><span>minute sun steps</span></div><div><b data-count="4.3" data-suf=" min">4.3 min</b><span>less sun for 6 s more walking, Chicago example</span></div></div>
+      <div class="stats rv"><div><b data-count="30">30</b><span>U.S. downtowns</span></div><div><b data-count="51" data-suf="%">51%</b><span>of sidewalk in direct sun at 3 PM in July with trees counted, 87% without</span></div><div><b data-count="18.6" data-suf="B">18.6B</b><span>LiDAR points read</span></div><div><b data-count="8.4" data-suf=" min">8.4 min</b><span>less sun for 1.8 min more walking, Philadelphia example</span></div></div>
     </article>
 
     <article class="show" id="crash" data-way-item>
@@ -116,25 +116,25 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
 
 <section class="group" id="air" data-way="02|Air travel &amp; hubs">
   <div class="wrap">
-    <div class="group-head"><span class="label rv">02 · Air travel &amp; transit hubs</span><h2 class="h2" data-split>The trip between,<br>seen by the traveller.</h2><p class="rv d2">Long-distance travel from the passenger's side: the light along a flight route, and how a hub moves people between lines.</p></div>
+    <div class="group-head"><span class="label rv">02 · Air travel &amp; transit hubs</span><h2 class="h2" data-split>Where people fly,<br>and where they change.</h2><p class="rv d2">Air travel and transfers from the planner's side: which markets already have the travelers for a nonstop, and how a hub moves people between lines.</p></div>
     <article class="show" id="dusk" data-way-item>
       <div class="show-head">
         <span class="idx rv">05</span>
-        <div><h2 class="metal" data-split id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">A window-seat planner for long flights. Pick a trip and compare departure times by the light you will see outside: sunrise, sunset, the city at takeoff. Then check the aircraft that flies the route, walk its 3D cabin to your seat and look out of the window. It began as two maps for the 30 Day Map Challenge.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Solar geometry</span><span class="chip">BTS flight data</span><span class="chip">3D cabin</span><span class="chip">NASA imagery</span><span class="chip">Solo</span></div></div>
-        <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk,#m-dusk">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
+        <div><h2 class="metal" data-split id="t-dusk" data-vt-name="vt-dusk">Dusk Till Dawn</h2><p class="rv d2">Where should an airport fly next? A route opportunity study for any of 283 U.S. airports from public U.S. DOT ticket and flight data, told as a 12-slide presentation on a globe. For Philadelphia, seven markets already have the travelers for a nonstop several times a week and none today; a backtest checks the rule against the routes airlines went on to fly.</p><div class="chips rv d3" style="margin-top:16px"><span class="chip">Route demand</span><span class="chip">BTS DB1B · T-100</span><span class="chip">DuckDB SQL</span><span class="chip">Backtest</span><span class="chip">Solo</span></div></div>
+        <div class="act rv d2"><a class="btn solid" href="projects/dusk.html" data-vt="#t-dusk,#m-dusk">Case study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn" href="https://terryboxuanxu.github.io/dusk-till-dawn/" target="_blank" rel="noopener">Open the study <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a></div>
       </div>
       <div class="show-grid">
-        <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Dusk Till Dawn demo"><div class="browser" id="m-dusk" data-vt-name="vt-img-dusk"><span class="pv"><img src="assets/img2/dusk-demo.webp" alt="Dusk Till Dawn comparing three departure times from New York to Tokyo by the light outside the window" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/dusk-preview.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
+        <a class="rv" href="projects/dusk.html#demo" data-pv-host aria-label="Watch the Dusk Till Dawn demo"><div class="browser" id="m-dusk" data-vt-name="vt-img-dusk"><span class="pv"><img src="assets/img2/dusk-story.webp" alt="Dusk Till Dawn: where should Philadelphia fly next, answered with three routes drawn on a globe" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/media/dusk-story.mp4"></video><span class="pv-hint">Preview</span></span></div></a>
         <div class="show-side">
-          <div class="shot rv d1" data-lb="dusk" data-full="assets/img2/dusk-cabin.webp" data-cap="Walk the 3D cabin of the Boeing 787-9 to seat 43A, with the light outside for the chosen departure"><img src="assets/img2/dusk-cabin.webp" alt="The 3D cabin of a Boeing 787-9 at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
-          <div class="shot rv d2" data-lb="dusk" data-full="assets/img2/dusk-window.webp" data-cap="Seat 43A, left window: sunrise on the 07:00 departure from New York to Tokyo"><img src="assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d1" data-lb="dusk" data-full="assets/img2/dusk-rule.webp" data-cap="Is 98 travelers a day enough for a plane? 98 × 7 ÷ (160 seats × 80% full) = 5.4 flights a week: enough for a nonstop several times a week"><img src="assets/img2/dusk-rule.webp" alt="The rule of thumb for Philadelphia–Sacramento: travelers a week against the seats on a plane" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
+          <div class="shot rv d2" data-lb="dusk" data-full="assets/img2/dusk-analysis.webp" data-cap="The analysis page for Philadelphia: 19.3 million local trips a year, 87 nonstop markets and seven markets with the demand and no nonstop"><img src="assets/img2/dusk-analysis.webp" alt="The Dusk Till Dawn analysis page for Philadelphia" loading="lazy" style="aspect-ratio:16/10;object-fit:cover"></div>
         </div>
       </div>
-      <div class="stats rv"><div><b data-count="3882">3,882</b><span>airports with scheduled service</span></div><div><b data-count="13">13</b><span>aircraft types, drawn to published dimensions</span></div><div><b data-count="95">95</b><span>airline liveries</span></div><div><b>0</b><span>servers: runs in the browser</span></div></div>
+      <div class="stats rv"><div><b data-count="283">283</b><span>U.S. airports, one method</span></div><div><b data-count="7">7</b><span>Philadelphia markets with the travelers and no nonstop</span></div><div><b data-count="98">98</b><span>travelers a day each way, Philadelphia–Sacramento</span></div><div><b>59×</b><span>as likely to get a nonstop when rated daily-sized (17.5% vs 0.3%)</span></div></div>
     </article>
 
     <a class="hub-card panel rv" href="architecture.html#convergent" data-way-item>
-      <div class="im"><img src="assets/img2/cover-convergent.webp" alt="Convergent Axis: the reorganised Xizhimen transit hub, Beijing" loading="lazy"></div>
+      <div class="im"><img src="assets/img2/convergent-bridge.webp" alt="Convergent Axis: the bridge between the train station and the mall, with subway Line 13 passing underneath" loading="lazy"></div>
       <div class="bd"><span class="idx">06</span><small>Urban design · Syracuse Architecture · 2025 · team of three</small><h3 class="metal">Convergent Axis</h3><p>Xizhimen in Beijing links three subway lines and Beijing North Railway Station through a tangle of elevated bridges. The project reorganises transfers and pedestrian routes between the station, the mall and the subway: architecture as a transportation problem.</p><span class="more">Open the drawings <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
     </a>
   </div>
@@ -162,7 +162,7 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
 
 <section class="group" id="architecture-link">
   <div class="wrap">
-    <a class="door panel wide rv" href="architecture.html"><img src="assets/img2/cover-medilink.webp" alt="" loading="lazy" style="object-position:50% 40%"><div class="in-d"><span class="label">04 · Architecture</span><div><h3 class="metal">Five years of studio work.</h3><p>MediLink, Convergent Axis and eight more projects, each in its original portfolio layout.</p></div><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
+    <a class="door panel wide rv" href="architecture.html"><img src="assets/img2/medilink-facade.webp" alt="" loading="lazy" style="object-position:50% 45%"><div class="in-d"><span class="label">04 · Architecture</span><div><h3 class="metal">Five years of studio work.</h3><p>MediLink, Convergent Axis and eight more projects, each in its original portfolio layout.</p></div><span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a>
   </div>
 </section>
 
@@ -170,8 +170,8 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
   <div class="wrap">
     <div class="group-head small"><span class="label rv">Side projects</span><p class="rv d1">Two small things I made for myself, outside coursework.</p></div>
     <div class="side-grid">
-      <a class="side-card panel rv " href="projects/marketglass.html" data-vt><div class="im" data-vt-name="vt-img-marketglass"><img src="assets/img2/marketglass-demo.webp" alt="" loading="lazy"></div><div class="bd"><small>Paper trading · web app</small><h4 data-vt-name="vt-marketglass">MarketGlass</h4><p>Replays real daily prices one session at a time, so every trade is made without hindsight.</p></div><span class="ib"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-      <a class="side-card panel rv d1" href="projects/nocturne.html" data-vt><div class="im" data-vt-name="vt-img-nocturne"><img src="assets/img2/noc-ios3.webp" alt="" loading="lazy"></div><div class="bd"><small>Personal console · Figma</small><h4 data-vt-name="vt-nocturne">Nocturne</h4><p>A private daily console and its iOS companion, shown as design frames with fictional data.</p></div><span class="ib"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="side-card panel rv " href="projects/marketglass.html" data-vt><div class="im" data-vt-name="vt-img-marketglass"><img src="assets/img2/mg-multi.webp" alt="" loading="lazy"></div><div class="bd"><small>Paper trading · web app</small><h4 data-vt-name="vt-marketglass">MarketGlass</h4><p>Ten years of real prices, replayed one session at a time, so every trade is made without hindsight.</p></div><span class="ib"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="side-card panel rv d1" href="projects/nocturne.html" data-vt><div class="im" data-vt-name="vt-img-nocturne"><img src="assets/img2/noc-study.webp" alt="" loading="lazy"></div><div class="bd"><small>Personal console · Figma</small><h4 data-vt-name="vt-nocturne">Nocturne</h4><p>A private daily console and its iOS companion, shown as design frames with fictional data.</p></div><span class="ib"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -181,13 +181,13 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
 </main>
 <footer><div class="wrap"><div class="obs"><b>Observation</b><span id="obs"></span></div><div>© 2026 Terry Boxuan Xu · Philadelphia</div></div></footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
-<script src="assets/js/bg.js?v=1798323430" defer></script>
+<script src="assets/js/bg.js?v=1798329187" defer></script>
 <script src="assets/vendor/lenis-1.3.8.min.js" defer></script>
 <script src="assets/vendor/gsap-3.15.1/gsap.min.js" defer></script>
 <script src="assets/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/gsap-3.15.1/SplitText.min.js" defer></script>
-<script src="assets/js/main.js?v=1798323430" defer></script>
+<script src="assets/js/main.js?v=1798329187" defer></script>
 <i id="end" aria-hidden="true"></i>
-<script src="assets/js/motion.js?v=1798323430" defer></script>
+<script src="assets/js/motion.js?v=1798329187" defer></script>
 </body>
 </html>

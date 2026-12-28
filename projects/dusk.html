@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dusk Till Dawn · Terry Boxuan Xu</title>
-<meta name="description" content="A window-seat planner for long flights: compare departure times by the light outside, see the aircraft that flies the route, then walk its 3D cabin to your seat and look out.">
+<meta name="description" content="Where should your airport fly next? A route opportunity study for 283 U.S. airports from public ticket and flight data, with Philadelphia as the case and a backtest of the rule.">
 <meta property="og:title" content="Dusk Till Dawn · Terry Boxuan Xu">
-<meta property="og:description" content="A window-seat planner for long flights: compare departure times by the light outside, see the aircraft that flies the route, then walk its 3D cabin to your seat and look out.">
-<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg?v=6">
+<meta property="og:description" content="Where should your airport fly next? A route opportunity study for 283 U.S. airports from public ticket and flight data, with Philadelphia as the case and a backtest of the rule.">
+<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="../assets/img2/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/main.css?v=1798323430">
+<link rel="stylesheet" href="../assets/css/main.css?v=1798329187">
 <link rel="expect" href="#end" blocking="render">
 <script>(function(){var d=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 d.classList.add('js');try{(new URLSearchParams(location.search).get('test')||'').split(',').forEach(function(k){if(/^(native|calm|light)$/.test(k))d.classList.add('t-'+k)})}catch(e){}
@@ -53,49 +53,51 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
   <div class="wrap">
     <a class="label rv" href="../work.html">← Work</a>
     <h1 class="metal" data-split style="view-transition-name:vt-dusk">Dusk Till Dawn</h1>
-    <p class="lead" data-split="fade">A window-seat planner for long flights: compare departure times by the light outside, see the aircraft that flies the route, then walk its 3D cabin to your seat and look out.</p>
-    <div class="cx-nums rv d2"><div><b data-count="3882">3,882</b><span>airports with scheduled service</span></div><div><b data-count="13">13</b><span>aircraft types from published dimensions</span></div><div><b data-count="95">95</b><span>airline liveries</span></div></div>
+    <p class="lead" data-split="fade">Where should your airport fly next? A route opportunity study for 283 U.S. airports from public ticket and flight data, with Philadelphia as the case and a backtest of the rule.</p>
+    <div class="cx-nums rv d2"><div><b data-count="283">283</b><span>U.S. airports, one method</span></div><div><b data-count="7">7</b><span>Philadelphia markets with the travelers and no nonstop</span></div><div><b data-count="98">98</b><span>travelers a day each way, PHL–Sacramento</span></div><div><b>59×</b><span>as likely to get a nonstop when rated daily-sized</span></div></div>
     <div class="btns rv d3"><a class="btn solid" href="https://terryboxuanxu.github.io/dusk-till-dawn/" target="_blank" rel="noopener">Open the live app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="#demo">Watch the demo ↓</a></div>
-    <div class="cx-meta rv d4"><span>Year<b>Nov–Dec 2026</b></span><span>Began as<b>30 Day Map Challenge</b></span><span>Role<b>Solo</b></span><span>Stack<b>three.js · SunCalc · BTS data</b></span></div>
+    <div class="cx-meta rv d4"><span>Year<b>Dec 2026</b></span><span>Began as<b>30 Day Map Challenge</b></span><span>Role<b>Solo</b></span><span>Data<b>BTS DB1B · T-100</b></span><span>Tools<b>DuckDB SQL · Python</b></span></div>
   </div>
 </header>
 
 <section class="cx-demo" id="demo"><div class="wrap">
-  <div class="sec-head"><div><span class="label rv">Guided demo</span><h2 class="h2" data-split>See it work.</h2></div><p class="rv d2">Scroll through the steps and the recording follows; click a step to replay it, or play the whole demo. Recorded in the live app.</p></div>
+  <div class="sec-head"><div><span class="label rv">Guided demo</span><h2 class="h2" data-split>See it work.</h2></div><p class="rv d2">Scroll through the steps and the recording follows; click a step to replay it, or play the whole demo. Recorded in the live presentation.</p></div>
   <div class="cx-scrolly">
-    <ol class="cx-steps"><li data-at="0"><span class="n">01</span><h3>Pick a trip: New York to Tokyo</h3><p>Search any pair of airports with scheduled service, pick a date and what matters most: sunrise, the city view or sleep.</p></li><li data-at="8.53"><span class="n">02</span><h3>Compare departure times by the light outside the window</h3><p>Each simulated departure is scored by the light along the route: 07:00 gives a sunrise on the left, 12:00 a sunset, 21:00 almost no daylight.</p></li><li data-at="14.83"><span class="n">03</span><h3>07:00: sunrise on the left, seat 43A</h3><p>The light along the route shows when the sun rises and sets and which side it is on, with a recommended seat on a typical seat map.</p></li><li data-at="18.83"><span class="n">04</span><h3>The aircraft flown on this route, in its airline’s livery</h3><p>Carrier and aircraft come from the route's BTS history: here an American Airlines Boeing 787-9, drawn from published dimensions with an illustrative livery.</p></li><li data-at="22.93"><span class="n">05</span><h3>Walk the 3D cabin to the seat</h3><p>A walkable 3D cabin built from a typical layout for the type. Drag to look around, walk forward or back, and choose a window.</p></li><li data-at="30.33"><span class="n">06</span><h3>Look out the window from seat 43A at sunrise</h3><p>The window plays the flight from takeoff to landing for that seat, with the sun where it would be at each point of the route.</p></li></ol>
+    <ol class="cx-steps"><li data-at="0"><span class="n">01</span><h3>Philadelphia is one airport of 283: pick any other</h3><p>Philadelphia is the case study, and any of the other 282 airports can take its place: type a city or a code and the presentation rebuilds from the same data.</p></li><li data-at="9.17"><span class="n">02</span><h3>Syracuse: three markets have the travelers for a nonstop and none today</h3><p>Syracuse: three markets have the travelers for a nonstop several times a week and none today. Los Angeles leads with 79 travelers a day each way, then San Francisco and Phoenix with 61 each.</p></li><li data-at="14.37"><span class="n">03</span><h3>Demand: local trips from a 10% sample of airline tickets</h3><p>Demand comes from a 10% sample of airline tickets: 2.6 million local trips a year start or end at Syracuse, going to 166 U.S. airports.</p></li><li data-at="18.77"><span class="n">04</span><h3>Supply: every nonstop flown in the latest 12 months</h3><p>Supply comes from the flights actually flown: Syracuse has a nonstop to 27 of those airports, at least twice a week.</p></li><li data-at="21.97"><span class="n">05</span><h3>The gap: travelers already making the trip with a connection</h3><p>The gap: about 79 people a day fly between Syracuse and Los Angeles with no regular nonstop. Almost all of them change planes, and they pay $344 on average.</p></li><li data-at="26.77"><span class="n">06</span><h3>Is it enough for a plane? Travelers × 7 ÷ (seats × 80% full)</h3><p>The rule of thumb: 79 a day is 551 travelers a week each way; a 160-seat plane 80% full carries 128, so 4.3 flights a week, enough for a nonstop several times a week.</p></li><li data-at="30.97"><span class="n">07</span><h3>The analysis page: the same numbers as tables and charts</h3><p>The analysis page shows the same study as tables and charts, with each finding sourced to the SQL.</p></li><li data-at="41.57"><span class="n">08</span><h3>Methods: every definition, check and limit</h3><p>The methods page lists every definition, check and limit.</p></li></ol>
     <div class="cx-stage"><div class="browser">
-      <video muted playsinline preload="metadata" poster="../assets/img2/dusk-demo.webp" src="../assets/media/dusk-demo.mp4"></video>
+      <video muted playsinline preload="metadata" poster="../assets/img2/dusk-tour.webp" src="../assets/media/dusk-tour.mp4"></video>
       <div class="cx-ctl"><button class="play" type="button" aria-label="Play the demo"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button><span class="cap"></span><div class="bar" role="presentation"><i></i></div><span class="t">0:00</span></div></div></div>
   </div>
 </div></section>
 
-<div class="wrap"><div class="case-body"><aside class="toc"><a href="#question">Question</a><a href="#origin">Where it started</a><a href="#data">Data</a><a href="#method">Method</a><a href="#findings">Result</a><a href="#limits">Limits</a><a href="#role">My part</a></aside><article class="prose">
+<div class="wrap"><div class="case-body"><aside class="toc"><a href="#question">Question</a><a href="#data">Data</a><a href="#method">Method</a><a href="#findings">Result</a><a href="#checks">Does it work?</a><a href="#limits">Limits</a><a href="#origin">Where it started</a><a href="#role">My part</a></aside><article class="prose">
 <h2 id="question"><span class="k">01</span>Question</h2>
-<p>On a long flight, which side of the plane gets the sunrise, and which departure time gives you a sunset instead of a dark window? Airlines sell seats by legroom and price; nothing tells you what you will see.</p>
+<p>Before an airport pitches a new route to an airline, its air service team has to show that the travelers are already there: how many local people fly to that city today, at what price, with no nonstop or too few seats. Consultants are paid for that first pass. This study does it from public data for any of 283 U.S. airports, with Philadelphia as the case.</p>
 
-<h2 id="origin"><span class="k">02</span>Where it started</h2>
-<p>Dusk Till Dawn began as two pages for the 2026 #30DayMapChallenge: city lights crossing the terminator, and a New York to Tokyo flight that followed the daylight on a globe. Following the light along a route turned out to be the interesting part, so I rebuilt it as a planner around one decision: where to sit and when to fly.</p>
+<h2 id="data"><span class="k">02</span>Data</h2>
+<ul><li><strong>BTS DB1B Market</strong>, a 10% sample of U.S. airline tickets (July 2024 to June 2025): local trips between every pair of airports, however many connections they took.</li><li><strong>BTS T-100 Domestic Segment</strong>: every nonstop flown, by month, in the same year and in the latest 12 months (October 2025 to September 2026).</li></ul>
 
-<h2 id="data"><span class="k">03</span>Data</h2>
-<ul><li><strong>OurAirports</strong> and airportsdata: 3,882 airports with scheduled service, with time zones.</li><li><strong>U.S. DOT Bureau of Transportation Statistics</strong> T-100 segments and on-time data: which carriers and aircraft have flown a route, and when.</li><li><strong>Manufacturer airport planning documents</strong> for the dimensions of 13 aircraft types; published seat maps for typical cabin layouts.</li><li><strong>NASA Blue Marble and Black Marble</strong> for the globe by day and by night.</li></ul>
+<h2 id="method"><span class="k">03</span>Method</h2>
+<div class="flow"><div><small>Step 1</small><b>Demand</b><span>Passengers a day each way (PDEW) from DB1B</span></div><div><small>Step 2</small><b>Supply</b><span>Nonstops flown, from T-100</span></div><div><small>Step 3</small><b>The gap</b><span>Markets over 200 miles with under one nonstop a week</span></div><div><small>Step 4</small><b>Rule of thumb</b><span>PDEW × 7 ÷ (seats × 80%) = flights a week</span></div></div>
+<p>Each verdict follows from one line of arithmetic: daily, several a week, weekly or seasonal, or not yet. A plane has 160 seats, 190 on routes over 2,500 miles, or 76 for a regional jet up to 1,200 miles. Ticket spend is PDEW × 2 × 365 × the average fare: the size of a market in what travelers paid, not airline revenue. The SQL runs in DuckDB as seven files in order, and every definition and assumption is on the project's methods page.</p>
 
-<h2 id="method"><span class="k">04</span>Method</h2>
-<div class="flow"><div><small>Step 1</small><b>Route</b><span>Great-circle path, timed for each simulated departure</span></div><div><small>Step 2</small><b>Sun</b><span>Solar position at every point of the flight</span></div><div><small>Step 3</small><b>Seat</b><span>Which side the sun is on, and whether the wing is in the way</span></div><div><small>Step 4</small><b>See it</b><span>Aircraft, 3D cabin and the view from that window</span></div></div>
-<p>Each departure time is scored by what matters to the traveller (sunrise, a view of the city, or darkness to sleep), and the planner recommends a side and a seat. Aircraft are drawn from published dimensions with illustrative liveries; the cabin, the seat map and the window position all read the same typical layout, so a seat number means the same thing in every view.</p>
+<h2 id="findings"><span class="k">04</span>Result</h2>
+<p>From Philadelphia, 19.3 million local trips a year go to 237 U.S. airports, and 87 of them have a nonstop. Seven markets have the travelers for a nonstop several times a week or more and have none today. The three largest are Sacramento (98 travelers a day each way, $23M a year in tickets), Honolulu (98, $39M) and Santa Ana (82, $22M). Almost everyone in these markets connects today, and American, which runs a hub at PHL, already sells the most tickets in all three.</p>
+<p>Price is the other half of the pitch. Where one airline sells most of the seats, fares sit above the national curve: Philadelphia–Indianapolis costs 38% more than U.S. routes of similar length, and American sells 90% of its tickets.</p>
+<figure class="fig" data-lb="dk" data-full="../assets/img2/dusk-fares.webp" data-cap="Each dot is one market from Philadelphia; the line is the average fare by distance across 6,670 U.S. markets"><img src="../assets/img2/dusk-fares.webp" alt="Scatter of average fares by distance for markets from Philadelphia against the U.S. fare curve" loading="lazy"><figcaption>Fares from Philadelphia against the U.S. curve.</figcaption></figure>
 
-<h2 id="findings"><span class="k">05</span>Result</h2>
-<p>For New York to Tokyo in January, the planner rates the 07:00 departure best for a sunrise on the left side; leaving at noon trades it for a sunset, and the 21:00 departure sees almost no daylight. That choice is usually made on price and arrival time alone; the planner adds the view as a third column.</p>
-<div class="show-grid two" style="margin:26px 0">
-  <figure class="fig" style="margin:0" data-lb="dk" data-full="../assets/img2/dusk-plane.webp" data-cap="The 07:00 departure: an American Airlines Boeing 787-9, the light along the route and seat 43A on the seat map"><img src="../assets/img2/dusk-plane.webp" alt="The aircraft, light chart and seat map for the 07:00 departure" loading="lazy"><figcaption>The aircraft on the route, the light along it, and the recommended seat.</figcaption></figure>
-  <figure class="fig" style="margin:0" data-lb="dk" data-full="../assets/img2/dusk-window.webp" data-cap="The view from seat 43A as the sun comes up"><img src="../assets/img2/dusk-window.webp" alt="The window view from seat 43A at sunrise" loading="lazy"><figcaption>Seat 43A: the sun just above the horizon.</figcaption></figure>
-</div>
+<h2 id="checks"><span class="k">05</span>Does the rule work?</h2>
+<p>A backtest across every U.S. market with no nonstop in the ticket year: of the markets the rule rated daily-sized, 17.5% had a nonstop in the latest 12 months, against 0.3% of those rated not yet. They were 59 times as likely to get one. Most still have none, so demand is necessary, not sufficient. A second check compares DB1B with T-100 at PHL to estimate how much of its traffic is connecting.</p>
+<figure class="fig" data-lb="dk" data-full="../assets/img2/dusk-backtest.webp" data-cap="Share of markets with no nonstop in the ticket year that had one in the latest 12 months, by the rule's verdict"><img src="../assets/img2/dusk-backtest.webp" alt="Bar chart of the backtest: 17.5% of daily-sized markets got a nonstop, 0.3% of those rated not yet" loading="lazy"><figcaption>Markets rated daily-sized were 59 times as likely to get a nonstop.</figcaption></figure>
 
 <h2 id="limits"><span class="k">06</span>Limits</h2>
-<ul><li><strong>A planning aid, not a schedule.</strong> Departure times are simulated, so real routings and timings vary.</li><li><strong>Typical cabins.</strong> Layouts follow each type's common configuration; a given airline's seats may differ.</li><li><strong>No prices or availability.</strong> It links out to the airline to check.</li></ul>
+<ul><li><strong>Airport, not catchment.</strong> People near Philadelphia who drive to EWR, BWI or ABE count at those airports.</li><li><strong>A 10% sample.</strong> Small markets are noisy, so the study only flags routes with real volume.</li><li><strong>No stimulation or connecting flow.</strong> A new nonstop usually grows its market, and hub flights carry connecting passengers; both would raise the verdicts.</li><li><strong>No airline economics.</strong> Aircraft, crews, hub strategy and competitors decide whether a route opens.</li><li><strong>Domestic only.</strong></li></ul>
 
-<h2 id="role"><span class="k">07</span>My part</h2>
-<p>Solo project: concept, data, interface and 3D. JavaScript, three.js, SunCalc, Python for the data builds.</p>
+<h2 id="origin"><span class="k">07</span>Where it started</h2>
+<p>Dusk Till Dawn began in the 2026 #30DayMapChallenge as a globe that followed the daylight along one flight, and grew into a window-seat planner. Following a single trip led to the question an airport asks about all of them: where the travelers already are, and where the nonstops are missing.</p>
+
+<h2 id="role"><span class="k">08</span>My part</h2>
+<p>Solo project: I set the question, the scope and the Philadelphia case study, and reviewed every result. Data from the U.S. DOT Bureau of Transportation Statistics; DuckDB SQL and Python, with GSAP and a WebGL globe for the presentation.</p>
 <div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 </article></div>
 <a class="next-case" href="marketglass.html" data-vt><div><small>Next</small><b class="metal" data-vt-name="vt-marketglass">MarketGlass</b></div><span class="ib"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
@@ -103,13 +105,13 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
 </main>
 <footer><div class="wrap"><div class="obs"><b>Observation</b><span id="obs"></span></div><div>© 2026 Terry Boxuan Xu · Philadelphia</div></div></footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
-<script src="../assets/js/bg.js?v=1798323430" defer></script>
+<script src="../assets/js/bg.js?v=1798329187" defer></script>
 <script src="../assets/vendor/lenis-1.3.8.min.js" defer></script>
 <script src="../assets/vendor/gsap-3.15.1/gsap.min.js" defer></script>
 <script src="../assets/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/gsap-3.15.1/SplitText.min.js" defer></script>
-<script src="../assets/js/main.js?v=1798323430" defer></script>
+<script src="../assets/js/main.js?v=1798329187" defer></script>
 <i id="end" aria-hidden="true"></i>
-<script src="../assets/js/motion.js?v=1798323430" defer></script>
+<script src="../assets/js/motion.js?v=1798329187" defer></script>
 </body>
 </html>

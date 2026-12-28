@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MarketGlass · Terry Boxuan Xu</title>
-<meta name="description" content="A paper-trading simulator that replays real daily prices one session at a time, so every buy or sell is a decision made without hindsight.">
+<meta name="description" content="A paper-trading simulator that replays ten years of real daily prices one session at a time, so every buy or sell is a decision made without hindsight.">
 <meta property="og:title" content="MarketGlass · Terry Boxuan Xu">
-<meta property="og:description" content="A paper-trading simulator that replays real daily prices one session at a time, so every buy or sell is a decision made without hindsight.">
-<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg?v=6">
+<meta property="og:description" content="A paper-trading simulator that replays ten years of real daily prices one session at a time, so every buy or sell is a decision made without hindsight.">
+<meta property="og:image" content="https://terryboxuanxu.github.io/terryxu_portfolio/assets/img2/og.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="../assets/img2/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/main.css?v=1798323430">
+<link rel="stylesheet" href="../assets/css/main.css?v=1798329187">
 <link rel="expect" href="#end" blocking="render">
 <script>(function(){var d=document.documentElement,rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 d.classList.add('js');try{(new URLSearchParams(location.search).get('test')||'').split(',').forEach(function(k){if(/^(native|calm|light)$/.test(k))d.classList.add('t-'+k)})}catch(e){}
@@ -53,8 +53,8 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
   <div class="wrap">
     <a class="label rv" href="../work.html#side">← Side projects</a>
     <h1 class="metal" data-split style="view-transition-name:vt-marketglass">MarketGlass</h1>
-    <p class="lead" data-split="fade">A paper-trading simulator that replays real daily prices one session at a time, so every buy or sell is a decision made without hindsight.</p>
-    <div class="cx-nums rv d2"><div><b data-count="501">501</b><span>real sessions per stock</span></div><div><b data-count="600">600</b><span>chart questions in three levels</span></div><div><b>$0</b><span>real money: paper trading only</span></div></div>
+    <p class="lead" data-split="fade">A paper-trading simulator that replays ten years of real daily prices one session at a time, so every buy or sell is a decision made without hindsight.</p>
+    <div class="cx-nums rv d2"><div><b data-count="22">22</b><span>stocks and ETFs, ten years of daily prices</span></div><div><b data-count="600">600</b><span>questions in three levels, each explained</span></div><div><b>$0</b><span>real money: paper trading only</span></div></div>
     <div class="btns rv d3"><a class="btn solid" href="https://terryboxuanxu.github.io/personal_stock_trader/" target="_blank" rel="noopener">Open the live app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a><a class="btn" href="#demo">Watch the demo ↓</a></div>
     <div class="cx-meta rv d4"><span>Year<b>Dec 2026</b></span><span>Type<b>Side project · web app</b></span><span>Role<b>Solo: product and design</b></span><span>Runs<b>In the browser · no account</b></span></div>
   </div>
@@ -63,47 +63,48 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
 <section class="cx-demo" id="demo"><div class="wrap">
   <div class="sec-head"><div><span class="label rv">Guided demo</span><h2 class="h2" data-split>See it work.</h2></div><p class="rv d2">Scroll through the steps and the recording follows; click a step to replay it, or play the whole demo. Recorded in the live app.</p></div>
   <div class="cx-scrolly">
-    <ol class="cx-steps"><li data-at="0"><span class="n">01</span><h3>Replay real daily prices, one session at a time</h3><p>Five large U.S. stocks, each with 501 real trading sessions. You start with $1,000 of paper money and see only the past.</p></li><li data-at="2.8"><span class="n">02</span><h3>Buy at the next open, which stays hidden until you commit</h3><p>Pick an amount and press Buy: the order fills at the next session's open, revealed only after you commit. Skip ahead one session at a time, then sell.</p></li><li data-at="11.67"><span class="n">03</span><h3>Switch stocks: five companies, 501 sessions each</h3><p>Apple, Meta, Microsoft, NVIDIA and Tesla. Every move is shown in green or red and with ▲ or ▼, so direction never depends on colour alone.</p></li><li data-at="13.97"><span class="n">04</span><h3>Question bank: read the chart, predict the next close</h3><p>Three levels of 200 questions: read the chart, pick the next close from three answers, and see right away whether you were right.</p></li><li data-at="23.57"><span class="n">05</span><h3>Minute-by-minute simulation with a paper order ticket</h3><p>A simulated trading day of 390 one-minute bars, one every five seconds, with a paper order ticket. The minute prices are synthetic and labelled as such.</p></li></ol>
+    <ol class="cx-steps"><li data-at="0"><span class="n">01</span><h3>A drill from January 2023: NVIDIA, one real session at a time</h3><p>Eight drills from the last ten years: a random start, or a moment such as January 2023, just after ChatGPT launched. You start with $1,000 of paper money and see only the past.</p></li><li data-at="3.7"><span class="n">02</span><h3>Buy at the next open, revealed only after you commit</h3><p>Pick an amount and press Buy (or B): the order fills at the next session's open, which stays hidden until you commit.</p></li><li data-at="5.8"><span class="n">03</span><h3>Skip ahead one session at a time</h3><p>Skip ahead one session at a time (→). Equity, cash and the position update with every new daily bar.</p></li><li data-at="10.97"><span class="n">04</span><h3>Sell, then compare with the S&P 500 ETF over the same sessions</h3><p>Sell everything at the next open. The scorecard compares your return with the S&P 500 ETF over the same sessions: here +5.32% against +2.80%.</p></li><li data-at="17.37"><span class="n">05</span><h3>Question bank: 600 questions, most of them read from real charts</h3><p>Three levels of 200 questions. In each level, 40 are concepts and 160 are read from real charts: trends, volume, support and resistance, RSI, Bollinger Bands, position sizing.</p></li><li data-at="23.57"><span class="n">06</span><h3>Each answer is explained, including why the other options are wrong</h3><p>Every answer comes with the reason it is right, what is wrong with each other option, and the steps to solve it.</p></li></ol>
     <div class="cx-stage"><div class="browser">
-      <video muted playsinline preload="metadata" poster="../assets/img2/marketglass-demo.webp" src="../assets/media/marketglass-demo.mp4"></video>
+      <video muted playsinline preload="metadata" poster="../assets/img2/mg-tour.webp" src="../assets/media/mg-tour.mp4"></video>
       <div class="cx-ctl"><button class="play" type="button" aria-label="Play the demo"><svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg></button><span class="cap"></span><div class="bar" role="presentation"><i></i></div><span class="t">0:00</span></div></div></div>
   </div>
 </div></section>
 
 <section class="cx-live" id="live"><div class="wrap">
-  <div class="sec-head"><div><span class="label rv">Try it live</span><h2 class="h2" data-split>The real thing,<br>right here.</h2></div><p class="rv d2">The published version runs inside this page: historical replay, the question bank and paper orders, with progress kept in your browser.</p></div>
+  <div class="sec-head"><div><span class="label rv">Try it live</span><h2 class="h2" data-split>The real thing,<br>right here.</h2></div><p class="rv d2">The published version runs inside this page: historical replay, the question bank, the live market pages and paper orders, with progress kept in your browser.</p></div>
   <div class="browser rv">
-    <button class="cx-load" data-embed="https://terryboxuanxu.github.io/personal_stock_trader/" style="background-image:url(../assets/img2/marketglass-demo.webp)"><div><span class="btn solid">Load the live app here <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><small>Static version · no account needed</small></div></button></div>
+    <button class="cx-load" data-embed="https://terryboxuanxu.github.io/personal_stock_trader/" style="background-image:url(../assets/img2/mg-live.webp)"><div><span class="btn solid">Load the live app here <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><small>Static version · no account needed</small></div></button></div>
 </div></section>
 <div class="wrap"><div class="case-body"><aside class="toc"><a href="#why">Why</a><a href="#who">Who it's for</a><a href="#decisions">Decisions</a><a href="#inside">What's inside</a><a href="#cut">What I left out</a><a href="#role">Role &amp; tools</a></aside><article class="prose">
 <h2 id="why"><span class="k">01</span>Why I built it</h2>
 <p>I wanted practice at a decision made under uncertainty: buy, sell or wait, without real money and without hindsight. Most simulators show the whole chart at once, and the moment you can see what happened next, the exercise stops being a decision. MarketGlass hides the future until you commit.</p>
 
 <h2 id="who"><span class="k">02</span>Who it's for</h2>
-<p>Students and new investors (me first) who want repetitions, not a brokerage. It runs in the browser with no account; progress stays in the browser on the published version, or in a local database when run on your own machine.</p>
+<p>Students and new investors (me first) who want repetitions, not a brokerage. It runs in the browser with no account; progress stays in that browser on the published version, or in a local database when run on your own machine.</p>
 
 <h2 id="decisions"><span class="k">03</span>Design decisions</h2>
 <ul>
 <li><strong>The next open stays hidden until you commit.</strong> A buy or sell fills at the next session's open, which is revealed only afterwards. Skipping a day is also a decision.</li>
 <li><strong>Glass only on the controls.</strong> Charts and numbers sit on a quiet dark ground; the frosted glass is kept for buttons, tabs and the navigation, so the eye knows where to act.</li>
 <li><strong>Red and green are never alone.</strong> Every gain and loss also carries ▲ or ▼, so the direction reads without colour.</li>
-<li><strong>Honest about what is simulated.</strong> Daily prices are real history; the minute-by-minute day is synthetic and says so on screen. Orders are labelled as paper orders everywhere.</li>
-<li><strong>Keyboard first.</strong> B to buy, S to sell, → for the next day; 1–3 to answer a question.</li>
+<li><strong>Judged against the market, not against zero.</strong> When you sell, a scorecard sets your return beside the S&amp;P 500 ETF over the same sessions, with the excess return and the maximum drawdown. Making money in a rising market is not the same as deciding well.</li>
+<li><strong>Honest about what is simulated.</strong> Replay and quiz prices are real, split-adjusted history. Live pages show the source and time of every quote, and the minute-by-minute day used offline is synthetic and says so on screen. Orders are labelled as paper orders everywhere.</li>
+<li><strong>Keyboard first.</strong> B to buy, S to sell, → for the next session; A–D to answer a question, ← and → to move between questions.</li>
 </ul>
 
 <h2 id="inside"><span class="k">04</span>What's inside</h2>
-<div class="flow"><div><small>Practice</small><b>Historical replay</b><span>Five stocks, 501 sessions each, $1,000 of paper money</span></div><div><small>Practice</small><b>Question bank</b><span>600 chart questions in three levels, with feedback</span></div><div><small>Markets</small><b>Multi-chart</b><span>A watch grid of several stocks side by side</span></div><div><small>Markets</small><b>Stock details</b><span>A simulated day in 390 minute bars with an order ticket</span></div></div>
+<div class="flow"><div><small>Practice</small><b>Historical replay</b><span>22 stocks and ETFs, ten years of daily bars; a random start or seven moments from 2018 to 2025</span></div><div><small>Practice</small><b>Question bank</b><span>600 questions in three levels: 120 on concepts, 480 read from real charts, every answer explained</span></div><div><small>Markets</small><b>Live pages</b><span>Overview, markets and a multi-chart grid, with quotes every minute in market hours</span></div><div><small>Data</small><b>Scheduled updates</b><span>A GitHub Actions job saves minute and daily bars every five minutes while the market is open</span></div></div>
 <div class="show-grid two" style="margin:26px 0">
-  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/marketglass-quiz.webp" data-cap="Question bank: Beginner, Advanced and Expert, 200 questions each"><img src="../assets/img2/marketglass-quiz.webp" alt="MarketGlass question bank" loading="lazy"><figcaption>Question bank: three levels of 200 questions.</figcaption></figure>
-  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/marketglass-minute.webp" data-cap="A synthetic trading day in one-minute bars, with a paper order ticket"><img src="../assets/img2/marketglass-minute.webp" alt="MarketGlass minute simulation" loading="lazy"><figcaption>Minute simulation with a paper order ticket.</figcaption></figure>
+  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/mg-quiz.webp" data-cap="An expert chart question: Costco against the S&amp;P 500 ETF, both indexed to 100, explained after the answer"><img src="../assets/img2/mg-quiz.webp" alt="MarketGlass expert question comparing Costco with the S&amp;P 500 ETF, answered and explained" loading="lazy"><figcaption>An expert question: Costco against the S&amp;P 500 ETF, both indexed to 100.</figcaption></figure>
+  <figure class="fig" style="margin:0" data-lb="mgc" data-full="../assets/img2/mg-overview.webp" data-cap="Overview: three index ETFs, the paper account and the day&#39;s screened picks"><img src="../assets/img2/mg-overview.webp" alt="MarketGlass overview with index ETFs, the paper account and daily picks" loading="lazy"><figcaption>Overview: three index ETFs, the paper account and the day's picks.</figcaption></figure>
 </div>
 
 <h2 id="cut"><span class="k">05</span>What I left out</h2>
 <p>No real orders, no broker connection, no price predictions and no news feed in the practice modes. Each would make the tool feel more like an app for trading and less like a place to practise, which is the point.</p>
 
 <h2 id="role"><span class="k">06</span>My role &amp; tools</h2>
-<p>Solo side project: the problem, the interaction and visual design, and the build. It runs as a static web page, with a small local server for storage and the simulated minute data. The interface switches between English and Chinese.</p>
-<div class="callout">A learning tool, not investment advice. Daily prices are historical; minute data in the simulation are generated, not real quotes.</div>
+<p>Solo side project: the problem, the interaction and visual design, and the build. It runs as a static web page that reads quotes from Finnhub and price history from a data branch that a scheduled GitHub Actions job keeps up to date; a small local server adds storage when it runs on your own machine. The interface switches between English and Chinese.</p>
+<div class="callout">A learning tool, not investment advice. Replay and quiz prices are historical; the offline minute simulation is generated, not real quotes.</div>
 <div class="lb" role="dialog" aria-modal="true"><div class="lb-top"><button class="ib lb-close" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><button class="ib lb-nav p" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg></button><img alt=""><button class="ib lb-nav n" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg></button><div class="lb-cap"></div></div>
 </article></div>
 <a class="next-case" href="nocturne.html" data-vt><div><small>Next</small><b class="metal" data-vt-name="vt-nocturne">Nocturne</b></div><span class="ib"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
@@ -111,13 +112,13 @@ var h=hero();if(h&&!location.hash&&isWork(f.url)){heroName(1);var z=function(){h
 </main>
 <footer><div class="wrap"><div class="obs"><b>Observation</b><span id="obs"></span></div><div>© 2026 Terry Boxuan Xu · Philadelphia</div></div></footer>
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
-<script src="../assets/js/bg.js?v=1798323430" defer></script>
+<script src="../assets/js/bg.js?v=1798329187" defer></script>
 <script src="../assets/vendor/lenis-1.3.8.min.js" defer></script>
 <script src="../assets/vendor/gsap-3.15.1/gsap.min.js" defer></script>
 <script src="../assets/vendor/gsap-3.15.1/ScrollTrigger.min.js" defer></script>
 <script src="../assets/vendor/gsap-3.15.1/SplitText.min.js" defer></script>
-<script src="../assets/js/main.js?v=1798323430" defer></script>
+<script src="../assets/js/main.js?v=1798329187" defer></script>
 <i id="end" aria-hidden="true"></i>
-<script src="../assets/js/motion.js?v=1798323430" defer></script>
+<script src="../assets/js/motion.js?v=1798329187" defer></script>
 </body>
 </html>

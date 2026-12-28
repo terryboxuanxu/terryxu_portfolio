@@ -1,45 +1,45 @@
 {
- "duration": 34.7,
+ "duration": 42.8,
  "steps": [
   {
    "n": "01",
-   "text": "How much of each U.S. downtown is surface parking?",
+   "text": "All 50 downtowns, ranked by the share of land in surface parking",
    "at": 0
   },
   {
    "n": "02",
-   "text": "50 downtowns, one job-density rule, measured lot by lot",
-   "at": 3.8
+   "text": "Denver: 10.8% of downtown land, 445 lots; 13.4% by the Parking Reform Network method",
+   "at": 4.3
   },
   {
    "n": "03",
-   "text": "St. Louis: 17.9% of downtown, 3rd of 50; 27.2% by the Parking Reform Network method",
-   "at": 8.3
+   "text": "Walk zones: 37% of the parking is within a 5-minute walk of a rail station",
+   "at": 7.9
   },
   {
    "n": "04",
-   "text": "Only the lots larger than 2 acres",
-   "at": 12.3
+   "text": "Ball Arena / Elitch Gardens: 38.5 acres of surface parking within 400 m of one stop",
+   "at": 13
   },
   {
    "n": "05",
-   "text": "7 lots missing from OpenStreetMap, found by AI and checked by a person",
-   "at": 15.7
+   "text": "Parking rules: Denver ended parking minimums citywide in 2025",
+   "at": 16.6
   },
   {
    "n": "06",
-   "text": "Screen every lot: size, core distance, transit, density",
-   "at": 20.2
+   "text": "Screening: four checks, each with its own threshold",
+   "at": 21.1
   },
   {
    "n": "07",
    "text": "Each lot opens a card with its measurements and checks",
-   "at": 25.9
+   "at": 32.4
   },
   {
    "n": "08",
    "text": "Back to all 50 downtowns",
-   "at": 30.9
+   "at": 39.8
   }
  ]
 }

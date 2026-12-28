@@ -1,35 +1,25 @@
 {
- "duration": 32.3,
+ "duration": 22.4,
  "steps": [
   {
    "n": "01",
-   "text": "Thirty downtowns, one walking map each",
+   "text": "From the story to the map: the Philadelphia walk",
    "at": 0
   },
   {
    "n": "02",
-   "text": "Chicago: the Loop to Navy Pier, with 93,671 LiDAR tree crowns",
-   "at": 6.7
+   "text": "Museum of Art to the Liberty Bell, 3 PM on July 15: three routes compared by minutes in direct sun",
+   "at": 2.7
   },
   {
    "n": "03",
-   "text": "Union Station to Cloud Gate",
-   "at": 9.2
+   "text": "Leave later in the afternoon: longer shadows, new routes",
+   "at": 9.6
   },
   {
    "n": "04",
-   "text": "3 PM in July: 4.3 fewer minutes in direct sun for 6 seconds more walking",
-   "at": 15.7
-  },
-  {
-   "n": "05",
-   "text": "Change the departure time and the shadows move with the sun",
-   "at": 21.4
-  },
-  {
-   "n": "06",
-   "text": "Winter flips the goal: the sunniest route",
-   "at": 25.7
+   "text": "Winter flips the goal: the sunniest walk in January",
+   "at": 14.7
   }
  ]
 }

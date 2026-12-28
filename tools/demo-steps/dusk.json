@@ -1,35 +1,45 @@
 {
- "duration": 43.93,
+ "duration": 49.17,
  "steps": [
   {
    "n": "01",
-   "text": "Pick a trip: New York to Tokyo",
+   "text": "Philadelphia is one airport of 283: pick any other",
    "at": 0
   },
   {
    "n": "02",
-   "text": "Compare departure times by the light outside the window",
-   "at": 8.53
+   "text": "Syracuse: three markets have the travelers for a nonstop and none today",
+   "at": 9.17
   },
   {
    "n": "03",
-   "text": "07:00: sunrise on the left, seat 43A",
-   "at": 14.83
+   "text": "Demand: local trips from a 10% sample of airline tickets",
+   "at": 14.37
   },
   {
    "n": "04",
-   "text": "The aircraft flown on this route, in its airline\u2019s livery",
-   "at": 18.83
+   "text": "Supply: every nonstop flown in the latest 12 months",
+   "at": 18.77
   },
   {
    "n": "05",
-   "text": "Walk the 3D cabin to the seat",
-   "at": 22.93
+   "text": "The gap: travelers already making the trip with a connection",
+   "at": 21.97
   },
   {
    "n": "06",
-   "text": "Look out the window from seat 43A at sunrise",
-   "at": 30.33
+   "text": "Is it enough for a plane? Travelers × 7 ÷ (seats × 80% full)",
+   "at": 26.77
+  },
+  {
+   "n": "07",
+   "text": "The analysis page: the same numbers as tables and charts",
+   "at": 30.97
+  },
+  {
+   "n": "08",
+   "text": "Methods: every definition, check and limit",
+   "at": 41.57
   }
  ]
 }
